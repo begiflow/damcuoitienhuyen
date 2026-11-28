@@ -16,7 +16,8 @@ const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.sit
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- không cho phóng to trang (28/11): chạm nhanh 2 lần để lướt màn hay bị phóng to; chữ đã đủ lớn (≥ 15px) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
