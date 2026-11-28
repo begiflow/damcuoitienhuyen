@@ -3,7 +3,7 @@
   var d = document, main = d.querySelector('main'), ds = main.dataset;
   var api = ds.api, gid = ds.g;
 
-  // Màn đang xem: đổi đoạn tiến trình (--i, .c = đoạn đang chạy 15s), màu (.ink), tải trước ảnh màn kế
+  // Màn đang xem: đổi đoạn tiến trình (--i, .c = đoạn đang chạy 10s), màu (.ink), tải trước ảnh màn kế
   var hud = d.querySelector('.hud'), scr = d.querySelectorAll('.scr'), bar = hud.querySelectorAll('.bars i'), cur = -1;
   var pre = function (s) { if (s) s.querySelectorAll('img[loading=lazy]').forEach(function (m) { m.loading = 'eager'; }); };
   var to = function (t) { if (t) t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }); };
@@ -19,7 +19,7 @@
   };
   main.addEventListener('scroll', at);
   at();
-  // Như story: đoạn đang xem chạy đầy 15s (CSS) rồi tự sang màn sau; không tự rời màn hồi âm (có form)
+  // Như story: đoạn đang xem chạy đầy 10s (CSS) rồi tự sang màn sau; không tự rời màn hồi âm (có form)
   // và màn cuối. Giữ ngón tay trên màn (:active), đang gõ, mở quà: CSS tự dừng.
   // (.hud chỉ có animation vô hạn ngoài thanh tiến trình nên animationend chỉ đến từ thanh)
   hud.addEventListener('animationend', function () { if (!scr[cur].querySelector('form')) to(scr[cur + 1]); });
