@@ -369,8 +369,14 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
   transition: opacity 1.8s ease, visibility 0s 1.8s;
 }
 .veil img { position: absolute; inset: -6%; opacity: .92; width: 112%; height: 112%; object-fit: cover; transition: transform 2s cubic-bezier(.3,0,.2,1); }
+.veil .lo {
+  inset: auto -6% -4%; height: 58%; transform: scaleX(-1); opacity: 1;
+  -webkit-mask: linear-gradient(#0000, #000 45%); mask: linear-gradient(#0000, #000 45%);
+}
+.veil::after { content: ''; position: absolute; pointer-events: none; inset: 55% 0 0; background: linear-gradient(#f6f3fa00, rgb(246 243 250 / .55)); }
+.op .veil .lo { transform: scaleX(-1) translateY(18%) scale(1.2); }
 .veil p {
-  position: relative; padding: 70px 90px; color: var(--ink);
+  position: relative; z-index: 1; padding: 70px 90px; color: var(--ink);
   background: radial-gradient(closest-side, rgb(255 255 255 / .85), rgb(255 255 255 / .45) 60%, #fff0); transition: opacity .6s;
 }
 .veil p .hw { display: block; font-size: 38px; line-height: 1.2; transition: opacity .4s; }
