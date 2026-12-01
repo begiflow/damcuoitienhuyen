@@ -14,6 +14,8 @@ export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: 
   const ai = ten ? (xungHo === 'ban' ? ten : `${p.goi} ${ten}`) : '';
   return {
     goi: p.goi,
+    // lớp sương lúc mở thiệp (Story.astro)
+    veil: `${p.le ? 'Kính gửi' : 'Gửi'} ${ai || p.goi}`,
     le: p.le,
     ogTitle: `${ai ? `Gửi ${ai} · ` : ''}${WEDDING.groom} & ${WEDDING.bride} cưới rồi!`,
     ogDescription: `${WEDDING.dateOg} · ${WEDDING.venue.name}`,

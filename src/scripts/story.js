@@ -31,18 +31,21 @@
   if (cover && !cover.complete) { cover.addEventListener('load', fr); cover.addEventListener('error', fr); setTimeout(fr, 2500); } else fr();
 
   // 1. Hiệu ứng nét vẽ: màn nào lộ ≥ 45% thì gắn .in (một lần)
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.45 });
-    scr.forEach(function (s) { io.observe(s); });
-  }
+  //    Bắt đầu theo dõi khi khách vén sương (mục 2) để hình vẽ màn bìa không chạy dưới lớp sương
+  var io = window.IntersectionObserver && new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.45 });
 
-  // 2. Chạm cạnh trái/phải → màn trước/sau. Chạm nút nhạc → bật/tắt; chạm chỗ khác (vd. chạm cạnh)
-  //    → mở khoá âm thanh nếu trình duyệt đã chặn tự phát (biến + hàm nhạc ở mục 6)
+  // 2. Chạm lớp sương → sương tan (.op), nhạc phát, thanh story chạy. Chạm cạnh trái/phải → màn trước/sau.
+  //    Chạm nút nhạc → bật/tắt; chạm chỗ khác → phát tiếp nếu đang bật (biến + hàm nhạc ở mục 6)
   d.addEventListener('click', function (e) {
+    if (e.target.closest('.veil')) {
+      d.documentElement.classList.add('op');
+      if (io) scr.forEach(function (s) { io.observe(s); });
+      return play();
+    }
     if (e.target.closest('[data-mu]')) return pl ? go(0) : play();
     if (on) go(1);
     var b = e.target.closest('[data-go]');
@@ -68,8 +71,7 @@
     setInterval(tick, 1000);
   }
 
-  // 6. Nhạc nền: 2s sau khi mở thì tải + thử phát. Đa số trình duyệt chặn tự phát
-  // → nhạc bật ở lần chạm đầu tiên (mục 2). Nút [data-mu] (dòng nhạc trên cùng, nút nốt nhạc góc dưới)
+  // 6. Nhạc nền: tải + phát khi khách chạm lớp sương (mục 2): trình duyệt cho phát vì khách đã chạm. Nút [data-mu] (dòng nhạc trên cùng, nút nốt nhạc góc dưới)
   // bật/tắt. Rời trang thì dừng, quay lại thì phát tiếp (nếu chưa tắt).
   // Tải cả file thành blob rồi phát bằng <audio>: host tĩnh không trả 206 cho Range nên iPhone không phát
   // thẳng từ URL (blob thì không cần Range); <audio> giải mã dần, không khựng máy như decodeAudioData.
@@ -94,7 +96,6 @@
     go(1);
   };
   if (mus.length) {
-    setTimeout(function () { got || play(); }, 2000); // khách đã tự bật/tắt trong 2s đầu thì thôi
     d.addEventListener('visibilitychange', function () { d.hidden ? au.pause() : on && go(1); });
   }
 
