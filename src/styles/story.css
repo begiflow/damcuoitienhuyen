@@ -52,10 +52,10 @@ img { display: block; }
 .bars i::after { transform-origin: left; transform: scaleX(clamp(0, var(--i) - var(--n), 1)); opacity: .95; }
 /* như story: đoạn đang xem chạy đầy 10s rồi JS chuyển màn (animationend). Tạm dừng khi giữ ngón tay (:active),
    đang gõ lời nhắn, mở quà. Giảm chuyển động: đứng yên nửa đoạn, không tự chuyển */
-.bars i.c::after { animation: bar 10s linear both; }
+.op .bars i.c::after { animation: bar 10s linear both; } /* chỉ chạy khi đã vén sương (.op): bắt đầu animation mới, không dựa vào paused → running (webview có thể không chạy lại) */
 .deck:has(.story:active, textarea:focus, input:focus) .bars i.c::after { animation-play-state: paused; }
 @keyframes bar { from { transform: scaleX(0); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .bars i.c::after { animation: none; transform: scaleX(.5); } }
+@media (prefers-reduced-motion: reduce) { .bars i.c::after, .op .bars i.c::after { animation: none; transform: scaleX(.5); } }
 .hud.ink .bars i::before { opacity: .12; }
 .hud.ink .bars i::after { opacity: .55; }
 
@@ -391,7 +391,6 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .op .veil { opacity: 0; visibility: hidden; pointer-events: none; }
 .op .veil img { transform: scale(1.35); }
 .op .veil p { opacity: 0; }
-.js:not(.op) .bars i.c::after { animation-play-state: paused; }
 .js:not(.op) .nudge { opacity: 0; } /* còn sương thì chưa gợi ý sang màn */
 /* dưới sương vẫn thấy rõ cô dâu chú rể; vén sương thì ảnh bìa mới "rửa" (develop) */
 .js:not(.op) .scr:not(.in) .develop { filter: none; }
