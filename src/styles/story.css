@@ -366,12 +366,12 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .js .veil {
   position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
   border: 0; padding: 0; background: none; overflow: hidden; cursor: pointer;
-  transition: opacity .9s ease, visibility 0s .9s;
+  transition: opacity 1.8s ease, visibility 0s 1.8s;
 }
-.veil img { position: absolute; inset: -6%; opacity: .92; width: 112%; height: 112%; object-fit: cover; transition: transform 1s cubic-bezier(.3,0,.2,1); }
+.veil img { position: absolute; inset: -6%; opacity: .92; width: 112%; height: 112%; object-fit: cover; transition: transform 2s cubic-bezier(.3,0,.2,1); }
 .veil p {
   position: relative; padding: 70px 90px; color: var(--ink);
-  background: radial-gradient(closest-side, rgb(255 255 255 / .85), rgb(255 255 255 / .45) 60%, #fff0); transition: opacity .3s;
+  background: radial-gradient(closest-side, rgb(255 255 255 / .85), rgb(255 255 255 / .45) 60%, #fff0); transition: opacity .6s;
 }
 .veil p .hw { display: block; font-size: 38px; line-height: 1.2; transition: opacity .4s; }
 .js:not(.fr) .veil .hw { opacity: 0; } /* đợi font viết tay (sau ảnh bìa, ≤ 2.5s), khỏi thấy chữ tạm */
@@ -385,5 +385,6 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .op .veil img { transform: scale(1.35); }
 .op .veil p { opacity: 0; }
 .js:not(.op) .bars i.c::after { animation-play-state: paused; }
+.js:not(.op) .nudge { opacity: 0; } /* còn sương thì chưa gợi ý sang màn */
 /* dưới sương vẫn thấy rõ cô dâu chú rể; vén sương thì ảnh bìa mới "rửa" (develop) */
 .js:not(.op) .scr:not(.in) .develop { filter: none; }
