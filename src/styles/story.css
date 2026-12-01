@@ -36,9 +36,10 @@ img { display: block; }
    Trừ ô nhập (iPhone: thiếu user-select:text là không gõ được) và số tài khoản trong thẻ quà (khách cần chép) */
 .deck { -webkit-user-select: none; user-select: none; cursor: default; -webkit-tap-highlight-color: transparent; touch-action: pan-x pan-y; }
 .deck input, .deck textarea, .gift-card p { -webkit-user-select: text; user-select: text; cursor: auto; }
-.tap { position: absolute; top: 40px; bottom: 0; width: 28%; z-index: 1; border: 0; padding: 0; background: transparent; -webkit-tap-highlight-color: transparent; }
+.tap { position: absolute; top: 40px; bottom: 0; width: 50%; z-index: 1; border: 0; padding: 0; background: transparent; -webkit-tap-highlight-color: transparent; }
 .tap.prev { left: 0; }
 .tap.next { right: 0; }
+.tap:only-of-type { width: 100%; } /* màn đầu/cuối: cả màn là 1 vùng chạm */
 
 /* lớp phủ đứng yên: thanh tiến trình mảnh (màn đã qua đầy, màn đang xem chạy 10s) + dòng tài khoản.
    Trắng trên ảnh và nền tím, mực trên màn giấy (.ink) */
