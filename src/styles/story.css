@@ -361,7 +361,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
   color: #fff; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-weight: 500; font-size: 17px; line-height: 1.5; }
 
 /* Lớp sương lúc mở (Story.astro). Chỉ khi có JS; JS gắn .op lên <html> khi khách chạm → sương tan.
-   Chưa mở thì thanh story đứng yên. Chạm đâu cũng được: vòng chạm nhấp nháy lần lượt ở 4 góc. */
+   Chưa mở thì thanh story đứng yên. Icon ngón tay nhấn nhẹ gợi ý chạm (chạm đâu cũng được). */
 .veil { display: none; }
 .js .veil {
   position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
@@ -373,19 +373,14 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
   position: relative; padding: 70px 90px; font-weight: 600; font-size: 13px; line-height: 1.3; letter-spacing: .28em; text-transform: uppercase; color: var(--accent);
   background: radial-gradient(closest-side, rgb(255 255 255 / .85), rgb(255 255 255 / .45) 60%, #fff0); transition: opacity .3s;
 }
-.veil i { position: absolute; width: 44px; height: 44px; margin: -22px; border-radius: 50%; border: 1.5px solid var(--accent); opacity: 0; }
-.veil i::after { content: ''; position: absolute; inset: 14px; border-radius: 50%; background: var(--accent); }
-.veil i:nth-of-type(1) { left: 24%; top: 22%; }
-.veil i:nth-of-type(2) { left: 76%; top: 36%; animation-delay: .9s; }
-.veil i:nth-of-type(3) { left: 68%; top: 76%; animation-delay: 1.8s; }
-.veil i:nth-of-type(4) { left: 22%; top: 64%; animation-delay: 2.7s; }
+.veil svg { display: block; margin: 16px auto 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .veil i { animation: tap 3.6s ease-out infinite; }
+  .veil svg { transform-origin: 50% 20%; animation: tap 1.6s ease-in-out infinite; }
 }
-@keyframes tap { 0% { transform: scale(.5); opacity: 0; } 6% { opacity: .8; } 26% { transform: scale(1.5); opacity: 0; } 100% { opacity: 0; } }
+@keyframes tap { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(3px) scale(.88); } }
 .op .veil { opacity: 0; visibility: hidden; pointer-events: none; }
 .op .veil img { transform: scale(1.35); }
-.op .veil p, .op .veil i { opacity: 0; animation: none; }
+.op .veil p { opacity: 0; }
 .js:not(.op) .bars i.c::after { animation-play-state: paused; }
 /* dưới sương vẫn thấy rõ cô dâu chú rể; vén sương thì ảnh bìa mới "rửa" (develop) */
 .js:not(.op) .scr:not(.in) .develop { filter: none; }
