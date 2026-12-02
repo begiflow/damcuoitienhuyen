@@ -286,12 +286,12 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .f6 .kicker, .f6 .hw { color: var(--soft); }
 .f6 .kicker { opacity: .8; }
 .bye { margin: 10px 0 0; font-size: clamp(34px, 10.5vw, 44px); font-weight: 700; line-height: 1.15; color: #fff; }
-.booth { flex: 1; min-height: 0; width: 100%; margin: 14px 0 10px; container-type: size; }
+.booth { flex: 1; min-height: 0; width: 100%; margin: 6px 0 8px; container-type: size; }
 .booth-in { height: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .s6note { margin: 8px 0 0; font-size: 18px; line-height: 1.4; color: var(--soft); }
 .booth-note { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 112px; }
 .booth-note .hw { font-size: 21px; text-align: center; transform: rotate(-4deg); }
-.strip { height: 100%; max-height: 280px; aspect-ratio: 10 / 27; flex: 0 0 auto; }
+.strip { height: 100%; max-height: 380px; aspect-ratio: 10 / 27; flex: 0 0 auto; } /* 2/12: to hơn (trước tối đa 280px) */
 .strip > div { height: 100%; box-sizing: border-box; transform: rotate(4deg); background: #fff; padding: 6px 6px 18px; display: flex; flex-direction: column; gap: 5px; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
 .strip picture { flex: 1; min-height: 0; display: block; }
 .strip img { width: 100%; height: 100%; object-fit: cover; }

@@ -16,8 +16,8 @@ export const BG = {
 };
 export const BOOTH = {
   formats: ['avif', 'webp'] as Array<'avif' | 'webp'>,
-  widths: [200],
-  sizes: '100px',
+  widths: [280],
+  sizes: '140px',
   quality: 60,
 };
 // Ảnh cưới xem lớn (bấm ảnh nhỏ ở màn ảnh cưới): ~94% bề ngang máy, tối đa 760px để nhẹ
