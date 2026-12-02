@@ -51,6 +51,8 @@
     var b = e.target.closest('[data-go]');
     if (!b) return;
     var s = b.closest('section');
+    // Màn hồi âm chưa chọn tới/không: lần đầu bấm sang màn sau thì không đi, nháy 2 lựa chọn; bấm nữa mới đi
+    if (b.dataset.go > 0 && f && s.contains(f) && !f.querySelector('[name=a]:checked') && !f.hey) return f.hey = 1, f.classList.add('hey');
     to(b.dataset.go > 0 ? s.nextElementSibling : s.previousElementSibling);
   });
 
@@ -111,7 +113,7 @@
     var btn = f.querySelector('.send'), lb = btn.querySelector('span'), st = f.querySelector('[role=status]');
     var key = 'rsvp:' + gid, fd = f.dataset;
     var picked = function () { return f.querySelector('[name=a]:checked'); };
-    var ui = function (state) {
+    var rs = function (state) {
       var a = picked();
       btn.classList.toggle('sent', state == 'sent');
       btn.disabled = !a || state == 'sent' || state == 'busy';
@@ -124,22 +126,22 @@
         f.querySelector('[name=a][value=' + saved.a + ']').checked = true;
         if (saved.n) f.querySelector('[name=n][value="' + saved.n + '"]').checked = true;
         f.m.value = saved.m || '';
-        ui('sent');
+        rs('sent');
       }
     } catch (_) {}
-    f.addEventListener('input', function () { ui(); });
+    f.addEventListener('input', function () { rs(); });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var a = picked();
       if (!a) return;
       var n = a.value == 'yes' ? +f.querySelector('[name=n]:checked').value : 0;
       var m = f.m.value.trim().slice(0, 300);
-      ui('busy');
+      rs('busy');
       post({ action: 'rsvp', guestID: gid, attending: a.value == 'yes', soNguoi: n, ghiChu: m })
         .then(function () {
-          ui('sent');
+          rs('sent');
           try { localStorage.setItem(key, JSON.stringify({ a: a.value, n: n, m: m })); } catch (_) {}
-        }, function () { ui('err'); });
+        }, function () { rs('err'); });
     });
   }
 

@@ -259,6 +259,9 @@ img { display: block; }
 }
 .opt::before { content: ''; flex: none; width: 18px; height: 18px; box-sizing: border-box; border: 1.5px solid var(--accent); border-radius: 50%; }
 input:checked + .opt { background: var(--accent); color: #fff; }
+/* bấm sang màn sau khi chưa chọn: nháy 2 lựa chọn (JS gắn .hey lên form, 1 lần) */
+.hey .opt { animation: hey .3s ease-in-out 4 alternate; }
+@keyframes hey { to { background: var(--accent); color: #fff; transform: scale(1.04); } }
 input:checked + .opt::before { border-color: #fff; background: radial-gradient(circle, #fff 4px, transparent 4.5px); }
 input:focus-visible + .opt, input:focus-visible + .num { outline: 2px solid var(--ink); outline-offset: 2px; }
 .lbl { display: block; margin: 0 0 8px; padding: 0; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }

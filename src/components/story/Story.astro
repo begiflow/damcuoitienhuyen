@@ -20,12 +20,16 @@ interface Props { c: Copy; guest: Guest | null; phone: string }
 const { c, guest, phone } = Astro.props;
 const total = guest ? 6 : 5;
 const api = import.meta.env.PUBLIC_API_URL || '';
-// gửi đi bản bỏ thụt lề + chú thích `// …` (giữ ngân sách 5KB, nguồn vẫn dễ đọc). Không viết `// ` hay `function (` trong chuỗi/regex
+// gửi đi bản bỏ thụt lề + chú thích `// …` (giữ ngân sách 5KB, nguồn vẫn dễ đọc). Không viết `// ` trong chuỗi/regex, regex không chứa dấu cách
 const js = storyJs
   .replace(/^[ \t]*\/\/.*\n/gm, '')
   .replace(/[ \t]+\/\/ [^\n]*$/gm, '')
   .replace(/^[ \t]+/gm, '')
-  .replaceAll('function (', 'function(');
+  .replace(/\n{2,}/g, '\n')
+  // bỏ khoảng trắng quanh dấu (ngoài chuỗi '…'/"…"): `a = b ? c : d` → `a=b?c:d`. Giữ xuống dòng (ASI)
+  .split(/('[^'\n]*'|"[^"\n]*")/)
+  .map((t, i) => (i % 2 ? t : t.replace(/[ \t]*([=+\-*/?:,;{}()<>!&|])[ \t]*/g, '$1')))
+  .join('');
 ---
 <div class="deck">
 <!-- như story: thanh tiến trình + dòng tài khoản đứng yên, chỉ các màn trượt ngang bên dưới.

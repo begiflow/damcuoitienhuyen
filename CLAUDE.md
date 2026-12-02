@@ -55,7 +55,7 @@ src/
   layouts/Base.astro      # head, OG, noindex, preload 1 font Cormorant Garamond, script gắn class js
   components/story/       # Story.astro (ghép màn + inline JS), Screen.astro (khung màn + vùng chạm; .hud nằm ở Story.astro),
                           # Cover, Countdown, Venue, PhotoDump, Rsvp, Farewell, img.ts (widths/sizes)
-  scripts/story.js        # JS duy nhất, inline qua ?raw (Story.astro bỏ thụt lề + dòng chú thích khi inline): IntersectionObserver, chạm cạnh, đếm ngược, nhạc, RSVP, beacon
+  scripts/story.js        # JS duy nhất, inline qua ?raw (Story.astro bỏ thụt lề, chú thích, dấu cách quanh dấu câu ngoài chuỗi khi inline): IntersectionObserver, chạm cạnh, đếm ngược, nhạc, RSVP, beacon
   pages/index.astro       # bản chung (preset ban, 5 màn: không RSVP, không quà, không beacon)
   pages/k/[id].astro
   pages/404.astro
@@ -74,7 +74,7 @@ scripts/subset-fonts.sh  scripts/hw-chars.txt
 apps-script/api/              # web app Anyone: GET guests (token), POST rsvp/view
 apps-script/admin/            # bound vào Sheet: menu Cập nhật khách từ tab "Khách …", Sinh guestID, Build lại thiệp
 ```
-- Quà mừng (27/11): màn cuối xếp **đối xứng** [hộp quà | chữ viết tay ở giữa | dải 3 ảnh] (khách không quà: bó hoa thay hộp). **Hộp quà vẽ tay có màu** (`.gbox` 75px, vùng chạm 84px; thân tím nhạt, nắp tím, ruy băng vàng như băng keo; mảng màu qua tiền tố `lớp|` trong `doodles.ts`; `Doodle still` để không ẩn chờ hiệu ứng; quầng vàng phập phồng + lắc nhẹ mỗi 3s) mở thẻ QR **popover** (`#qua`, không JS, chạm ra ngoài hoặc × để đóng). Chỉ đặt `display` trên `:popover-open` (đặt cho `[popover]` sẽ làm nó luôn hiện). Máy không có popover (iOS < 17): `@supports not selector(:popover-open)` ẩn dải ảnh, thẻ QR hiện thẳng. Nhắc mình + Chỉ đường là 1 hàng nút ở màn cuối (sau hồi âm), màn 2 và 3 không có nút. RSVP dùng radio + label, nút Gửi bật bằng JS.
+- Quà mừng (27/11): màn cuối xếp **đối xứng** [hộp quà | chữ viết tay ở giữa | dải 3 ảnh] (khách không quà: bó hoa thay hộp). **Hộp quà vẽ tay có màu** (`.gbox` 75px, vùng chạm 84px; thân tím nhạt, nắp tím, ruy băng vàng như băng keo; mảng màu qua tiền tố `lớp|` trong `doodles.ts`; `Doodle still` để không ẩn chờ hiệu ứng; quầng vàng phập phồng + lắc nhẹ mỗi 3s) mở thẻ QR **popover** (`#qua`, không JS, chạm ra ngoài hoặc × để đóng). Chỉ đặt `display` trên `:popover-open` (đặt cho `[popover]` sẽ làm nó luôn hiện). Máy không có popover (iOS < 17): `@supports not selector(:popover-open)` ẩn dải ảnh, thẻ QR hiện thẳng. Nhắc mình + Chỉ đường là 1 hàng nút ở màn cuối (sau hồi âm), màn 2 và 3 không có nút. RSVP dùng radio + label, nút Gửi bật bằng JS. Ở màn hồi âm chưa chọn tới/không mà chạm sang màn sau: lần đầu không đi, 2 lựa chọn nháy (`.hey` trên form); chạm nữa mới đi (vuốt thì vẫn đi).
 - Ảnh cưới (màn ảnh cưới, 27/11): 3 ảnh nhỏ là nút (`.zoom`) mở ảnh lớn **popover** (`.lb`, `ZOOM` trong `img.ts`: 480/760px), bấm bất kỳ đâu (cả lên ảnh) là đóng; đang xem thì thanh story dừng (rule `:has(.lb:popover-open)` để **riêng**, gộp chung với selector khác thì máy cũ bỏ cả rule). Máy không có popover: ẩn `.lb`.
 - Câu viết tay (class `hw`) chỉ dùng ký tự trong `scripts/hw-chars.txt`; budget fail nếu lệch.
 
