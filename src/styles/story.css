@@ -16,16 +16,25 @@ img { display: block; }
 .story::-webkit-scrollbar { display: none; }
 /* máy thấp: bỏ lề + bo góc để 1 màn 640px vừa khít, trang không phải cuộn dọc */
 @media (max-height: 671px) { .deck { margin: 0 auto; } .story { border-radius: 0; } }
-/* iPad / màn lớn (2/12, cô dâu báo không full màn như Instagram): phóng cả thiệp theo chiều cao bằng `zoom`
-   (bố cục px giữ nguyên, chỉ to lên), căn giữa dọc. Chỉ máy rộng ≥ 600px: điện thoại cao (430×932) không đụng tới */
-@media (min-width: 600px) and (min-height: 900px) {
-  body { min-height: 100svh; display: grid; align-content: center; }
-  .deck { zoom: 1.13; }
-}
-@media (min-width: 600px) and (min-height: 1000px) { .deck { zoom: 1.26; } }
-@media (min-width: 600px) and (min-height: 1100px) { .deck { zoom: 1.39; } }
-@media (min-width: 740px) and (min-height: 1200px) { .deck { zoom: 1.52; } }
-@media (min-width: 800px) and (min-height: 1300px) { .deck { zoom: 1.65; } }
+/* Điện thoại (2/12: "chưa responsive"): màn cao hơn 760px (412×915, 430×932…) cũng phủ kín chiều cao như story
+   Instagram thay vì dừng ở 760px chừa trống dưới; bỏ lề + bo góc. Nội dung xếp flex đỉnh/đáy nên giãn theo */
+@media (max-width: 599px) { .deck { margin: 0 auto; } .story { border-radius: 0; } .story .scr { height: max(640px, 100svh); } }
+/* iPad / màn lớn (2/12): phóng cả thiệp theo chiều cao bằng `zoom` (bố cục px giữ nguyên, chỉ to lên), căn giữa dọc.
+   Bậc 50px chiều cao: zoom = (cao − 16) / 760; chỉ khi đủ rộng cho 480px × zoom */
+@media (min-width: 600px) and (min-height: 850px) { body { min-height: 100svh; display: grid; align-content: center; } }
+@media (min-width: 600px) and (min-height: 850px) { .deck { zoom: 1.09; } }
+@media (min-width: 600px) and (min-height: 900px) { .deck { zoom: 1.16; } }
+@media (min-width: 600px) and (min-height: 950px) { .deck { zoom: 1.22; } }
+@media (min-width: 620px) and (min-height: 1000px) { .deck { zoom: 1.29; } }
+@media (min-width: 653px) and (min-height: 1050px) { .deck { zoom: 1.36; } }
+@media (min-width: 682px) and (min-height: 1100px) { .deck { zoom: 1.42; } }
+@media (min-width: 716px) and (min-height: 1150px) { .deck { zoom: 1.49; } }
+@media (min-width: 744px) and (min-height: 1200px) { .deck { zoom: 1.55; } }
+@media (min-width: 778px) and (min-height: 1250px) { .deck { zoom: 1.62; } }
+@media (min-width: 807px) and (min-height: 1300px) { .deck { zoom: 1.68; } }
+@media (min-width: 840px) and (min-height: 1350px) { .deck { zoom: 1.75; } }
+@media (min-width: 874px) and (min-height: 1400px) { .deck { zoom: 1.82; } }
+@media (min-width: 903px) and (min-height: 1450px) { .deck { zoom: 1.88; } }
 
 /* ---------- khung màn: nền giấy, căn giữa, 1 điểm nhấn ---------- */
 .scr {
