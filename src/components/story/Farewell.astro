@@ -26,7 +26,7 @@ const h = WEDDING.helper;
   <p class="s6note">{c.s6note}</p>
   <div class="booth">
     <div class="booth-in">
-      <!-- đối xứng: hộp quà (hoặc bó hoa) bên trái · chữ ở giữa · dải ảnh bên phải. Hộp quà bấm → thẻ QR nổi (popover, không JS) -->
+      <!-- 3 ảnh polaroid xoè ở trên (CSS order) · hộp quà (hoặc bó hoa) + câu viết tay ở dưới. Hộp quà bấm → thẻ QR nổi (popover, không JS) -->
       {showGift ? (
         <button class="gbox" type="button" popovertarget="qua" aria-label={c.giftLabel}><Doodle name="gift" w={75} still /></button>
       ) : (
@@ -34,15 +34,9 @@ const h = WEDDING.helper;
       )}
       <div class="booth-note">
         <p class="hw ink" style="animation-delay:1s">{c.boothNote}</p>
-        <svg width="54" height="34" viewBox="0 0 64 40" fill="none" stroke="var(--soft)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path class="draw" pathLength="1" filter="url(#ink)" d="M4 6c18 2 38 10 52 26" style="animation-delay:1.3s"></path>
-          <path class="draw" pathLength="1" filter="url(#ink)" d="M46 31l11 2-1-11" style="animation-delay:1.8s"></path>
-        </svg>
       </div>
       <div class="strip">
-        <div>
-          {[b1, b2, b3].map((src) => <Picture src={src} {...BOOTH} alt="" loading="lazy" />)}
-        </div>
+        {[b1, b2, b3].map((src) => <Picture src={src} {...BOOTH} alt="" loading="lazy" />)}
       </div>
     </div>
   </div>
