@@ -16,6 +16,16 @@ img { display: block; }
 .story::-webkit-scrollbar { display: none; }
 /* máy thấp: bỏ lề + bo góc để 1 màn 640px vừa khít, trang không phải cuộn dọc */
 @media (max-height: 671px) { .deck { margin: 0 auto; } .story { border-radius: 0; } }
+/* iPad / màn lớn (2/12, cô dâu báo không full màn như Instagram): phóng cả thiệp theo chiều cao bằng `zoom`
+   (bố cục px giữ nguyên, chỉ to lên), căn giữa dọc. Chỉ máy rộng ≥ 600px: điện thoại cao (430×932) không đụng tới */
+@media (min-width: 600px) and (min-height: 900px) {
+  body { min-height: 100svh; display: grid; align-content: center; }
+  .deck { zoom: 1.13; }
+}
+@media (min-width: 600px) and (min-height: 1000px) { .deck { zoom: 1.26; } }
+@media (min-width: 600px) and (min-height: 1100px) { .deck { zoom: 1.39; } }
+@media (min-width: 740px) and (min-height: 1200px) { .deck { zoom: 1.52; } }
+@media (min-width: 800px) and (min-height: 1300px) { .deck { zoom: 1.65; } }
 
 /* ---------- khung màn: nền giấy, căn giữa, 1 điểm nhấn ---------- */
 .scr {
