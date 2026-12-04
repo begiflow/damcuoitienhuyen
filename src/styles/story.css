@@ -261,6 +261,9 @@ img { display: block; }
 .lb img { display: block; width: auto; height: auto; max-width: 94vw; max-height: 86dvh; border: 6px solid #fff; box-shadow: 0 16px 50px rgba(0,0,0,.5); }
 /* rule riêng: :popover-open lạ với máy cũ sẽ làm hỏng cả rule nếu gộp chung */
 .deck:has(.lb:popover-open) .bars i.c::after { animation-play-state: paused; }
+/* phim cưới nổi trong thiệp (4/12): khung 16:9, nút × trên góc; chạm ra ngoài cũng đóng (popover) */
+.lb.vid iframe { display: block; width: min(94vw, 760px); aspect-ratio: 16 / 9; height: auto; border: 0; background: #000; box-shadow: 0 16px 50px rgba(0,0,0,.5); }
+.lb .lbx { position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
 /* máy không có popover (iOS < 17): ẩn ảnh lớn (nếu không sẽ hiện thẳng giữa màn), ảnh nhỏ thành ảnh thường */
 @supports not selector(:popover-open) { .lb { display: none; } .grid .zoom { cursor: default; } }
 

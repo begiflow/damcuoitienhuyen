@@ -15,7 +15,8 @@ interface Props { c: Copy; i: number; total: number }
 const { c, i, total } = Astro.props;
 // Phim cưới: ô phimCuoi trong tab Config của Sheet (đọc lúc build). Có phim → ô thứ 3 mở YouTube; chưa có → xem ảnh lớn
 const { phimCuoi } = await loadConfig();
-const yt = phimCuoi ? `https://youtu.be/${phimCuoi}` : '';
+// Phim mở nổi ngay trong thiệp (popover #phim): iframe không có src cho tới khi khách bấm (JS mục 7 gắn data-src)
+const yt = phimCuoi ? `https://www.youtube-nocookie.com/embed/${phimCuoi}?autoplay=1&playsinline=1&rel=0` : '';
 const big = yt ? [p1, p2, p3] : [p1, p2, vid, p3]; // ảnh mở lớn, theo thứ tự ô
 const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
 ---
@@ -29,14 +30,14 @@ const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
     <button class="frame zoom" type="button" popovertarget="anh1" aria-label="Xem ảnh lớn"><span class="tape" aria-hidden="true"></span><span class="ph"><Picture src={p1} {...DUMP} alt={alt} loading="lazy" /></span></button>
     <button class="frame zoom" type="button" popovertarget="anh2" aria-label="Xem ảnh lớn"><span class="tape" aria-hidden="true"></span><span class="ph"><Picture src={p2} {...DUMP} alt={alt} loading="lazy" /></span></button>
     {yt ? (
-      <a class="frame" href={yt} target="_blank" rel="noopener" aria-label="Xem phim cưới trên YouTube">
+      <button class="frame" type="button" popovertarget="phim" aria-label="Xem phim cưới">
         <span class="tape" aria-hidden="true"></span>
         <span class="ph">
           <Picture src={vid} {...DUMP} alt="" loading="lazy" />
           <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#2a2421"></path></svg></span>
         </span>
         <span class="hw cap" aria-hidden="true">phim cưới nè</span>
-      </a>
+      </button>
     ) : (
       <button class="frame zoom" type="button" popovertarget="anh3" aria-label="Xem ảnh lớn"><span class="tape" aria-hidden="true"></span><span class="ph"><Picture src={vid} {...DUMP} alt={alt} loading="lazy" /></span></button>
     )}
@@ -48,6 +49,12 @@ const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
       <button type="button" popovertarget={`anh${k + 1}`} popovertargetaction="hide" aria-label="Đóng ảnh"><Picture src={p} {...ZOOM} alt={alt} loading="lazy" /></button>
     </div>
   ))}
+  {yt && (
+    <div id="phim" popover class="lb vid">
+      <iframe data-src={yt} title="Phim cưới" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <button type="button" class="lbx" popovertarget="phim" popovertargetaction="hide" aria-label="Đóng phim">×</button>
+    </div>
+  )}
   <div class="grow"></div>
   <p class="hw ink dump-note">{c.dumpNote}</p>
 </Screen>

@@ -54,10 +54,11 @@ for (const file of pages) {
   for (const m of html.matchAll(/<(?:img|source|script|link|iframe|video|audio)\b[^>]*>/g)) {
     const tag = m[0];
     if (/^<link/.test(tag) && !/rel="(?:stylesheet|preload|modulepreload|icon|preconnect|dns-prefetch)"/.test(tag)) continue;
-    const refs = [...tag.matchAll(/(?:src|href|srcset)="([^"]+)"/g)].map((x) => x[1]);
+    const refs = [...tag.matchAll(/(?<![\w-])(?:src|href|srcset)="([^"]+)"/g)].map((x) => x[1]); // data-src không tính: chưa tải
     if (refs.some((r) => /(^|,\s*)(https?:)?\/\//.test(r))) errors.push(`${name}: tài nguyên ngoài origin: ${tag.slice(0, 120)}`);
   }
-  if (/<iframe\b/.test(html)) errors.push(`${name}: có iframe`);
+  // iframe duy nhất được phép: phim cưới, chỉ có data-src (tải khi khách bấm ▶, 4/12)
+  if (/<iframe\b(?![^>]*\sdata-src="https:\/\/www\.youtube-nocookie\.com\/embed\/)/.test(html)) errors.push(`${name}: có iframe (ngoài phim cưới tải khi bấm)`);
   if (/<(?:audio|video)\b[^>]*\bautoplay\b/.test(html)) errors.push(`${name}: có autoplay (nhạc nền tự phát qua JS + nút loa, không dùng thuộc tính autoplay)`);
   if (!/<meta name="robots" content="noindex/.test(html)) errors.push(`${name}: thiếu meta noindex`);
 
@@ -99,7 +100,9 @@ for (const f of files.filter((f) => /\.(webm|m4a)$/.test(f))) {
 const sample = readFileSync(join(DIST, 'index.html'), 'utf8');
 if (!/data-helper/.test(sample)) warns.push(`Sheet: ô sdtHoTro (tab Config) trống → thiệp đang ẩn dòng "Lạc đường? Gọi ${WEDDING.helper.name}"`);
 else if (/tel:0900000000/.test(sample)) warns.push('Đang build bằng số mẫu trong fixtures/config.sample.json (chưa nối Sheet)');
-if (!/youtu\.be\//.test(readFileSync(join(DIST, 'index.html'), 'utf8'))) warns.push('Chưa có phim cưới: điền ô phimCuoi trong tab Config của Sheet');
+if (!/youtube-nocookie\.com\/embed\//.test(readFileSync(join(DIST, 'index.html'), 'utf8'))) warns.push('Chưa có phim cưới: điền ô phimCuoi trong tab Config của Sheet');
+// iframe phim chỉ được có data-src: YouTube tải khi khách bấm, không lúc mở thiệp (luật 2)
+for (const f of walk(DIST).filter((f) => f.endsWith('.html'))) if (/<iframe[^>]*\ssrc=/.test(readFileSync(f, 'utf8'))) errors.push(`${f}: iframe có src (phải là data-src, tải khi bấm)`);
 if (/x{3}/i.test(WEDDING.gift.account)) warns.push('wedding.ts: STK quà mừng vẫn là placeholder');
 if (WEDDING.venue.mapsUrl.includes('/maps/search/') && !WEDDING.venue.mapsUrl.includes('query_place_id=')) warns.push('wedding.ts: mapsUrl đang là link tìm kiếm, nên thay bằng link chia sẻ của đúng địa điểm');
 if (strict) errors.push(...warns.splice(0));

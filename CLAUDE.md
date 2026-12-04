@@ -9,7 +9,7 @@ Thiết kế: **6 màn kiểu story** (xem PLAN §4, mockup: `design/story-mocku
 ## Luật cứng (không vi phạm)
 1. Không framework runtime, không hydration. JS chỉ là `<script>` vanilla inline, tổng ≤ 5KB.
 2. **0 request bên thứ 3 trước khi trang hiển thị.** Sheet/Apps Script **chỉ** được đọc lúc build; lúc chạy chỉ gọi khi bấm Gửi RSVP và beacon lượt xem (sau 2s).
-3. Không autoplay video, không iframe, không đăng nhập, không tải file (trừ `.ics`), không xin quyền. Âm thanh **chỉ** có nhạc nền: phát khi khách chạm lớp sương lúc mở thiệp (1/12), luôn có nút nhạc để tắt ở góc dưới phải.
+3. Không autoplay video, không iframe (trừ phim cưới: iframe `youtube-nocookie` chỉ có `data-src`, JS gắn `src` khi khách bấm ▶, đóng thì gỡ; budget kiểm), không đăng nhập, không tải file (trừ `.ics`), không xin quyền. Âm thanh **chỉ** có nhạc nền: phát khi khách chạm lớp sương lúc mở thiệp (1/12), luôn có nút nhạc để tắt ở góc dưới phải.
 4. URL khách trả **200 trực tiếp**: `build.format: 'file'`, `trailingSlash: 'never'`. Không đưa tên hay xưng hô lên query param.
 5. Build output không chứa `sdt`, `nhom` hay cột nội bộ. QR/STK chỉ render khi `showGift === true`.
 6. **guestID bất biến.** Không viết code đổi/sinh lại guestID đã có.
@@ -91,7 +91,7 @@ type Guest = {
   showGift: boolean;
 };
 ```
-Tab `Config` (key/giá trị) → `config: { sdtHoTro, phimCuoi }`. `sdtHoTro` chuẩn hoá về `0xxxxxxxxx`, trống thì ẩn dòng "Lạc đường?". `phimCuoi` (4/12): dán nguyên link YouTube, build tách ra ID 11 ký tự (sai dạng → build lỗi); trống thì ô ảnh thứ 3 ở màn ảnh cưới chỉ để xem ảnh lớn. Thêm key mới phải thêm vào `CONFIG_KEYS` (apps-script/api) rồi deploy lại Apps Script. Không hardcode số điện thoại trong code.
+Tab `Config` (key/giá trị) → `config: { sdtHoTro, phimCuoi }`. `sdtHoTro` chuẩn hoá về `0xxxxxxxxx`, trống thì ẩn dòng "Lạc đường?". `phimCuoi` (4/12): dán nguyên link YouTube, build tách ra ID 11 ký tự (sai dạng → build lỗi); trống thì ô ảnh thứ 3 ở màn ảnh cưới chỉ để xem ảnh lớn; có phim thì ô đó mở phim **nổi trong thiệp** (popover `#phim`, 4/12: đo trình phát YouTube ~1MB nén, 15 request, chỉ tải khi bấm; nhạc nền tạm dừng, thanh story dừng). Thêm key mới phải thêm vào `CONFIG_KEYS` (apps-script/api) rồi deploy lại Apps Script. Không hardcode số điện thoại trong code.
 Host: Cloudflare Workers chỉ phục vụ file tĩnh (`wrangler.jsonc`, `assets.directory: ./dist`). Tên miền chính **tienhuyen.online** (+ www, `routes` custom_domain trong `wrangler.jsonc`); `workers_dev: true` để link `damcuoitienhuyen.chutien-it.workers.dev` đã gửi vẫn chạy. Build variables (Workers Builds): `SHEET_API_URL`, `SHEET_TOKEN` (chỉ lúc build), `PUBLIC_API_URL` (POST RSVP/view). Không env → `fixtures/guests.sample.json` + `fixtures/config.sample.json`. RSVP/view gửi body JSON dạng **text/plain**.
 
 ## Lệnh

@@ -101,6 +101,18 @@
     d.addEventListener('visibilitychange', function () { d.hidden ? au.pause() : on && go(1); });
   }
 
+  // 7. Phim cưới (#phim, popover): YouTube chỉ tải khi khách bấm ▶ (gắn src lúc mở), đóng thì gỡ src để phim dừng.
+  //    Nhạc nền tạm dừng trong lúc xem, đóng phim thì phát lại nếu trước đó đang bật
+  var ph = d.getElementById('phim');
+  if (ph) {
+    var fr = ph.querySelector('iframe'), vm;
+    ph.addEventListener('toggle', function (e) {
+      var o = e.newState == 'open';
+      if (o) { vm = on; go(0); } else if (vm) go(1);
+      fr.src = o ? fr.dataset.src : 'about:blank';
+    });
+  }
+
   var post = function (body) {
     return fetch(api, { method: 'POST', body: JSON.stringify(body) }) // text/plain → không preflight
       .then(function (r) { return r.json(); })
