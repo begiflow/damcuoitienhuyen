@@ -117,7 +117,7 @@
       var a = picked();
       btn.classList.toggle('sent', state == 'sent');
       btn.disabled = !a || state == 'sent' || state == 'busy';
-      lb.textContent = state == 'sent' ? fd.ok : state == 'busy' ? 'Đang gửi…' : state == 'err' ? fd.err : a ? 'Gửi' : fd.pick;
+      lb.textContent = state == 'sent' ? (a && a.value == 'no' ? fd.no : fd.ok) : state == 'busy' ? 'Đang gửi…' : state == 'err' ? fd.err : a ? 'Gửi' : fd.pick;
       if (state == 'sent' || state == 'err') st.textContent = lb.textContent;
     };
     try {

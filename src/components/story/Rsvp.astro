@@ -18,7 +18,7 @@ const defaultCount = guest.diCung || guest.xungHo === 'anhchi' || guest.ten.incl
     <path class="draw" pathLength="1" filter="url(#ink)" d="M2 8 C 20 2, 30 13, 48 7 S 78 2, 96 8 S 128 13, 158 5" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" style="animation-delay:.2s"></path>
   </svg>
   <p class="sub">{c.deadline}</p>
-  <form class="rsvp" id="rsvp" data-pick={c.pickFirst} data-ok={c.thanks} data-err={c.retry}>
+  <form class="rsvp" id="rsvp" data-pick={c.pickFirst} data-ok={c.thanks} data-no={c.thanksNo} data-err={c.retry}>
     <fieldset>
       <legend class="ask">{c.ask}</legend>
       <div class="opts">

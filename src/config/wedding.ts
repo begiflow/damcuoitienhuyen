@@ -11,7 +11,7 @@ export const WEDDING = {
   dateDots: '23.01.2027',
   dateDow: 'Thứ Bảy',
   dateLong: 'Thứ Bảy, 23.01.2027',
-  dateOg: 'Thứ Bảy 23/01/2027',
+  dateOg: 'Thứ Bảy 23.01.2027',
   lunar: 'nhằm 16 tháng Chạp năm Bính Ngọ', // soát lại lịch vạn niên ở M4
   // Dress code (màn 2): tên màu hiện dưới chấm màu
   dressCode: [
@@ -34,11 +34,11 @@ export const WEDDING = {
   // Giờ hiển thị cho khách. Không đại từ ở đây (câu chữ dùng chung cho mọi xưng hô).
   // art: tên hình trong components/story/doodles.ts, vẽ thành cụm phía trên mỗi mục
   schedule: [
-    { t: '16:00', what: 'Teabreak', note: 'Tiệc trà bánh nhẹ', art: ['teabreak'] },
+    { t: '16:00', what: 'Tiệc trà', note: 'Trà, bánh ngọt nhẹ', art: ['teabreak'] },
     { t: '17:00', what: 'Chụp ảnh lưu niệm', note: 'Cùng cô dâu chú rể', art: ['photo'] },
     { t: '18:00', what: 'Lễ thành hôn', note: 'Khai tiệc', art: ['party'] },
   ],
-  rsvpDeadline: '15/01',
+  rsvpDeadline: '15.01',
   parents: { groom: 'Bà Phạm Thị Hoa', bride: 'Bà Dương Thị Mỹ Dung' },
   // Số điện thoại KHÔNG nằm ở đây: điền ô `sdtHoTro` trong tab Config của Sheet (đọc lúc build).
   helper: { name: 'Mai', role: 'bạn cô dâu' },

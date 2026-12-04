@@ -13,7 +13,7 @@ Thiết kế: **6 màn kiểu story** (xem PLAN §4, mockup: `design/story-mocku
 4. URL khách trả **200 trực tiếp**: `build.format: 'file'`, `trailingSlash: 'never'`. Không đưa tên hay xưng hô lên query param.
 5. Build output không chứa `sdt`, `nhom` hay cột nội bộ. QR/STK chỉ render khi `showGift === true`.
 6. **guestID bất biến.** Không viết code đổi/sinh lại guestID đã có.
-7. **Không hardcode đại từ.** Mọi câu chữ hướng tới khách đi qua preset trong `src/config/xungho.ts` (`goi`, `minh`, `le`). Preset có lễ (`co`, `chu`, `thay`) dùng câu lịch sự, không dùng câu đùa.
+7. **Không hardcode đại từ.** Mọi câu chữ hướng tới khách đi qua preset trong `src/config/xungho.ts` (`goi`, `minh`, `le`). Preset có lễ (`co`, `chu`, `thay`, `anhle`, `chile`) dùng câu lịch sự, không dùng câu đùa, không câu ra lệnh ("nhớ…", "báo…"); ảnh xem trước ghi "Kính mời…" (review hành văn 4/12).
 8. Mọi chuỗi từ Sheet `.normalize('NFC')`. Không `set:html` với dữ liệu khách.
 9. `noindex` (meta + `X-Robots-Tag`); robots.txt **không** Disallow. og:image là JPEG tuyệt đối, không chứa QR/STK.
 10. RSVP **mặc định chưa chọn**; nút Gửi khoá tới khi khách chọn. Nhãn số người là "Số người tham dự" (không dùng "Đi mấy người?"). Tiệc mặn, menu cố định: không gợi ý ăn chay hay chọn món ở bất kỳ đâu.
@@ -49,7 +49,7 @@ HTML ≤ 30KB gzip · font ≤ 80KB · ảnh màn 1 ≤ 150KB (eager) · ảnh c
 ```
 src/
   config/wedding.ts       # tên cặp đôi, ngày, âm lịch (hardcode), venue, giờ, song thân, YouTube ID, STK (ô TODO)
-  config/xungho.ts        # 8 preset: ban, anh, chi, anhchi, em, co, chu, thay → { goi, minh, le }
+  config/xungho.ts        # 10 preset: ban, anh, chi, anhchi, em, co, chu, thay, anhle, chile (anh/chị lịch sự: sếp, đồng nghiệp lớn tuổi) → { goi, minh, le }
   lib/guests.ts           # fetch Apps Script lúc build → validate → NFC → handle; không env → fixtures
   lib/copy.ts             # MỌI câu chữ phụ thuộc xưng hô (mention, tiêu đề, câu hỏi, lời cảm ơn, og:title…)
   lib/calendar.ts         # nội dung file .ics "Nhắc mình" (không dùng link Google Calendar: bắt đăng nhập trong Zalo/Messenger)
@@ -75,18 +75,18 @@ scripts/subset-fonts.sh  scripts/hw-chars.txt
 apps-script/api/              # web app Anyone: GET guests (token), POST rsvp/view
 apps-script/admin/            # bound vào Sheet: menu Cập nhật khách từ tab "Khách …", Sinh guestID, Build lại thiệp
 ```
-- Quà mừng (27/11) + ảnh màn cuối (2/12): nền vẫn tím; trên là **3 ảnh polaroid xoè** to (`.strip`, bề ngang theo cả `cqh` để máy thấp không đè chữ), dưới là [hộp quà | chữ viết tay] (khách không quà: bó hoa thay hộp). **Hộp quà vẽ tay có màu** (`.gbox` 75px, vùng chạm 84px; thân tím nhạt, nắp tím, ruy băng vàng như băng keo; mảng màu qua tiền tố `lớp|` trong `doodles.ts`; `Doodle still` để không ẩn chờ hiệu ứng; quầng vàng phập phồng + lắc nhẹ mỗi 3s) mở thẻ QR **popover** (`#qua`, không JS, chạm ra ngoài hoặc × để đóng). Chỉ đặt `display` trên `:popover-open` (đặt cho `[popover]` sẽ làm nó luôn hiện). Máy không có popover (iOS < 17): `@supports not selector(:popover-open)` ẩn dải ảnh, thẻ QR hiện thẳng. Nhắc mình + Chỉ đường là 1 hàng nút ở màn cuối (sau hồi âm), màn 2 và 3 không có nút. RSVP dùng radio + label, nút Gửi bật bằng JS. Ở màn hồi âm chưa chọn tới/không mà chạm sang màn sau: lần đầu không đi, 2 lựa chọn nháy (`.hey` trên form); chạm nữa mới đi (vuốt thì vẫn đi).
+- Quà mừng (27/11) + ảnh màn cuối (2/12): nền vẫn tím; trên là **3 ảnh polaroid xoè** to (`.strip`, bề ngang theo cả `cqh` để máy thấp không đè chữ), dưới là [hộp quà | chữ viết tay] (khách không quà: bó hoa thay hộp). **Hộp quà vẽ tay có màu** (`.gbox` 75px, vùng chạm 84px; thân tím nhạt, nắp tím, ruy băng vàng như băng keo; mảng màu qua tiền tố `lớp|` trong `doodles.ts`; `Doodle still` để không ẩn chờ hiệu ứng; quầng vàng phập phồng + lắc nhẹ mỗi 3s) mở thẻ QR **popover** (`#qua`, không JS, chạm ra ngoài hoặc × để đóng). Chỉ đặt `display` trên `:popover-open` (đặt cho `[popover]` sẽ làm nó luôn hiện). Máy không có popover (iOS < 17): `@supports not selector(:popover-open)` ẩn dải ảnh, thẻ QR hiện thẳng. Lưu vào lịch (.ics) + Chỉ đường là 1 hàng nút ở màn cuối (sau hồi âm), màn 2 và 3 không có nút. RSVP dùng radio + label, nút Gửi bật bằng JS. Ở màn hồi âm chưa chọn tới/không mà chạm sang màn sau: lần đầu không đi, 2 lựa chọn nháy (`.hey` trên form); chạm nữa mới đi (vuốt thì vẫn đi).
 - Ảnh cưới (màn ảnh cưới, 27/11): 3 ảnh nhỏ là nút (`.zoom`) mở ảnh lớn **popover** (`.lb`, `ZOOM` trong `img.ts`: 480/760px), bấm bất kỳ đâu (cả lên ảnh) là đóng; đang xem thì thanh story dừng (rule `:has(.lb:popover-open)` để **riêng**, gộp chung với selector khác thì máy cũ bỏ cả rule). Máy không có popover: ẩn `.lb`.
 - Câu viết tay (class `hw`) chỉ dùng ký tự trong `scripts/hw-chars.txt`; budget fail nếu lệch.
 
 ## Data contract
 ```ts
-type XungHo = 'ban' | 'anh' | 'chi' | 'anhchi' | 'em' | 'co' | 'chu' | 'thay';
+type XungHo = 'ban' | 'anh' | 'chi' | 'anhchi' | 'em' | 'co' | 'chu' | 'thay' | 'anhle' | 'chile';
 type Guest = {
   guestID: string;      // /^[a-z0-9-]{4,40}$/, unique → sai thì fail build
   ten: string;          // chỉ tên gọi: "Tuấn"
   xungHo: XungHo;       // trống/không hợp lệ → 'ban'
-  diCung: string;       // "" | "người thương" | "gia đình"
+  diCung: string;       // "" | "người thương" | "gia đình" (preset lễ: "người thương" hiện thành "gia đình")
   handle?: string;      // trống → tự sinh từ goi + ten ("anh.tuan"), ≤ 22 ký tự
   showGift: boolean;
 };
