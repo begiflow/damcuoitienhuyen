@@ -26,9 +26,8 @@ export const WEDDING = {
   calendar: { start: '20270123T090000Z', end: '20270123T140000Z' },
   venue: {
     name: 'Hidden Haven',
-    address: '393/12 Bình Quới, TP.HCM',
+    address: '393/21 Bình Quới, P. Bình Quới, TP.HCM', // chủ thiệp xác nhận 4/12 (trước ghi nhầm 393/12)
     // Ghim đúng địa điểm bằng place_id của Google (4/12), không phải link tìm kiếm theo địa chỉ.
-    // Google Maps ghi địa chỉ là 393/21 Bình Quới; địa chỉ in trên thiệp đang là 393/12, cần hỏi lại nhà hàng.
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hidden%20Haven&query_place_id=ChIJVZ7OQYwndTERQXsgxGE4oxw',
   },
   // Giờ hiển thị cho khách. Không đại từ ở đây (câu chữ dùng chung cho mọi xưng hô).
