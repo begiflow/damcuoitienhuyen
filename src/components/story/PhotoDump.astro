@@ -31,7 +31,7 @@ const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
         <Picture src={vid} {...DUMP} alt="" loading="lazy" />
         {yt && <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#2a2421"></path></svg></span>}
       </span>
-      <span class="hw cap" aria-hidden="true">{yt ? 'phim cưới nè' : 'phim cưới sắp có'}</span>
+      {yt && <span class="hw cap" aria-hidden="true">phim cưới nè</span>}
     </Tag>
     <button class="frame zoom" type="button" popovertarget="anh3" aria-label="Xem ảnh lớn"><span class="tape" aria-hidden="true"></span><span class="ph"><Picture src={p3} {...DUMP} alt={alt} loading="lazy" /></span></button>
   </div>

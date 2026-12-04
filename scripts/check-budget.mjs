@@ -101,7 +101,7 @@ if (!/data-helper/.test(sample)) warns.push(`Sheet: ô sdtHoTro (tab Config) tr�
 else if (/tel:0900000000/.test(sample)) warns.push('Đang build bằng số mẫu trong fixtures/config.sample.json (chưa nối Sheet)');
 if (!WEDDING.youtubeId) warns.push('wedding.ts: chưa có youtubeId phim cưới');
 if (/x{3}/i.test(WEDDING.gift.account)) warns.push('wedding.ts: STK quà mừng vẫn là placeholder');
-if (WEDDING.venue.mapsUrl.includes('/maps/search/')) warns.push('wedding.ts: mapsUrl đang là link tìm kiếm, nên thay bằng link chia sẻ của đúng địa điểm');
+if (WEDDING.venue.mapsUrl.includes('/maps/search/') && !WEDDING.venue.mapsUrl.includes('query_place_id=')) warns.push('wedding.ts: mapsUrl đang là link tìm kiếm, nên thay bằng link chia sẻ của đúng địa điểm');
 if (strict) errors.push(...warns.splice(0));
 
 console.log(`${pages.length} trang · HTML max ${kb(worst.gz)} gzip · JS max ${kb(worst.js)} · font ${kb(fonts)} · ảnh màn 1 max ${kb(worst.eager)} · ảnh lazy max ${kb(worst.lazy)}`);

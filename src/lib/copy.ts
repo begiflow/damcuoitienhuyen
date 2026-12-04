@@ -16,7 +16,7 @@ export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: 
     goi: p.goi,
     // lớp sương lúc mở thiệp (Story.astro)
     veilHi: p.le ? 'kính gửi' : 'thân gửi', // chữ viết tay (.hw): chỉ ký tự trong hw-chars.txt
-    veilTo: ai || p.goi,
+    veilTo: (ai || p.goi) + (diCung ? ` &\u00a0${diCung}` : ''), // xuống dòng trước &, không bỏ & lẻ cuối dòng
     le: p.le,
     ogTitle: `${ai ? `Gửi ${ai} · ` : ''}${WEDDING.groom} & ${WEDDING.bride} cưới rồi!`,
     ogDescription: `${WEDDING.dateOg} · ${WEDDING.venue.name}`,
@@ -30,7 +30,7 @@ export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: 
     yesLabel: p.le ? 'Có, sẽ tới' : 'Tới chứ!',
     noLabel: p.le ? 'Rất tiếc, không tới được' : 'Tiếc quá, không tới được',
     noteLabel: `Nhắn gì cho ${p.minh}?`,
-    pickFirst: p.le ? 'Chọn có tới hay không ạ' : 'Chọn tới hay không trước nha',
+    pickFirst: p.le ? `${cap(p.goi)} chọn giúp ${p.minh} nhé ạ` : 'Chọn tới hay không trước nha',
     thanks: `Đã gửi, cảm ơn ${p.goi}${p.le ? ' ạ!' : ' nha!'}`,
     retry: `Chưa gửi được, ${p.goi} bấm lại giúp${tail}`,
     bye: `HẸN GẶP ${p.goi.toUpperCase()} TỐI\u00a023.01!`,
