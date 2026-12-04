@@ -41,6 +41,5 @@ export const WEDDING = {
   parents: { groom: 'Bà Phạm Thị Hoa', bride: 'Bà Dương Thị Mỹ Dung' },
   // Số điện thoại KHÔNG nằm ở đây: điền ô `sdtHoTro` trong tab Config của Sheet (đọc lúc build).
   helper: { name: 'Mai', role: 'bạn cô dâu' },
-  youtubeId: '', // TODO: ID video phim cưới (youtu.be/<id>)
   gift: { bank: 'Vietcombank', account: 'xxxx xxxx 1234', holder: 'Tiên (chú rể)' }, // TODO: STK thật + thay src/assets/gift-qr.png
 } as const;

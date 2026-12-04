@@ -9,11 +9,14 @@ import type { Copy } from '../../lib/copy';
 import Doodle from './Doodle.astro';
 import Screen from './Screen.astro';
 import { DUMP, ZOOM } from './img';
+import { loadConfig } from '../../lib/guests';
 
 interface Props { c: Copy; i: number; total: number }
 const { c, i, total } = Astro.props;
-const yt = WEDDING.youtubeId ? `https://youtu.be/${WEDDING.youtubeId}` : '';
-const Tag = yt ? 'a' : 'div';
+// Phim cưới: ô phimCuoi trong tab Config của Sheet (đọc lúc build). Có phim → ô thứ 3 mở YouTube; chưa có → xem ảnh lớn
+const { phimCuoi } = await loadConfig();
+const yt = phimCuoi ? `https://youtu.be/${phimCuoi}` : '';
+const big = yt ? [p1, p2, p3] : [p1, p2, vid, p3]; // ảnh mở lớn, theo thứ tự ô
 const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
 ---
 <Screen i={i} total={total} label="Ảnh cưới" class="soft">
@@ -25,18 +28,22 @@ const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
   <div class="grid">
     <button class="frame zoom" type="button" popovertarget="anh1" aria-label="Xem ảnh lớn"><span class="tape" aria-hidden="true"></span><span class="ph"><Picture src={p1} {...DUMP} alt={alt} loading="lazy" /></span></button>
     <button class="frame zoom" type="button" popovertarget="anh2" aria-label="Xem ảnh lớn"><span class="tape" aria-hidden="true"></span><span class="ph"><Picture src={p2} {...DUMP} alt={alt} loading="lazy" /></span></button>
-    <Tag class="frame" {...(yt ? { href: yt, target: '_blank', rel: 'noopener', 'aria-label': 'Xem phim cưới trên YouTube' } : {})}>
-      <span class="tape" aria-hidden="true"></span>
-      <span class="ph">
-        <Picture src={vid} {...DUMP} alt="" loading="lazy" />
-        {yt && <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#2a2421"></path></svg></span>}
-      </span>
-      {yt && <span class="hw cap" aria-hidden="true">phim cưới nè</span>}
-    </Tag>
-    <button class="frame zoom" type="button" popovertarget="anh3" aria-label="Xem ảnh lớn"><span class="tape" aria-hidden="true"></span><span class="ph"><Picture src={p3} {...DUMP} alt={alt} loading="lazy" /></span></button>
+    {yt ? (
+      <a class="frame" href={yt} target="_blank" rel="noopener" aria-label="Xem phim cưới trên YouTube">
+        <span class="tape" aria-hidden="true"></span>
+        <span class="ph">
+          <Picture src={vid} {...DUMP} alt="" loading="lazy" />
+          <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#2a2421"></path></svg></span>
+        </span>
+        <span class="hw cap" aria-hidden="true">phim cưới nè</span>
+      </a>
+    ) : (
+      <button class="frame zoom" type="button" popovertarget="anh3" aria-label="Xem ảnh lớn"><span class="tape" aria-hidden="true"></span><span class="ph"><Picture src={vid} {...DUMP} alt={alt} loading="lazy" /></span></button>
+    )}
+    <button class="frame zoom" type="button" popovertarget={`anh${big.length}`} aria-label="Xem ảnh lớn"><span class="tape" aria-hidden="true"></span><span class="ph"><Picture src={p3} {...DUMP} alt={alt} loading="lazy" /></span></button>
   </div>
   <!-- bấm ảnh nhỏ → ảnh lớn nổi giữa màn (popover, không JS); bấm bất kỳ đâu, kể cả lên ảnh, là đóng. Đang xem thì thanh story dừng (CSS) -->
-  {[p1, p2, p3].map((p, k) => (
+  {big.map((p, k) => (
     <div id={`anh${k + 1}`} popover class="lb">
       <button type="button" popovertarget={`anh${k + 1}`} popovertargetaction="hide" aria-label="Đóng ảnh"><Picture src={p} {...ZOOM} alt={alt} loading="lazy" /></button>
     </div>

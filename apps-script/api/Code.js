@@ -10,7 +10,7 @@
 var ID_RE = /^[a-z0-9-]{4,40}$/;
 var PUBLIC_COLS = ['guestID', 'ten', 'xungHo', 'diCung', 'handle', 'showGift'];
 var RATE = 10; // request / giờ / guestID / action
-var CONFIG_KEYS = ['sdtHoTro']; // chỉ các ô này của tab Config được đưa vào build
+var CONFIG_KEYS = ['sdtHoTro', 'phimCuoi']; // chỉ các ô này của tab Config được đưa vào build
 
 function doGet(e) {
   var p = (e && e.parameter) || {};

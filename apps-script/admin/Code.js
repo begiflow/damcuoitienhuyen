@@ -10,6 +10,7 @@ var ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'; // bỏ i, l, o, 0, 1 cho dễ
 
 var CONFIG_ROWS = [
   ['sdtHoTro', '', 'Số của Mai (bạn cô dâu), hiện ở màn cuối: "Lạc đường? Gọi Mai". Trống = ẩn dòng này. Sửa xong bấm Build lại thiệp.'],
+  ['phimCuoi', '', 'Link YouTube phim cưới (dán nguyên link, vd. https://youtu.be/abc123). Trống = ô ảnh thứ 3 ở màn Ảnh cưới chỉ để xem ảnh lớn. Sửa xong bấm Build lại thiệp.'],
 ];
 
 function onOpen() {

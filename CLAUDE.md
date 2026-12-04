@@ -48,7 +48,7 @@ HTML ≤ 30KB gzip · font ≤ 80KB · ảnh màn 1 ≤ 150KB (eager) · ảnh c
 ## Cấu trúc
 ```
 src/
-  config/wedding.ts       # tên cặp đôi, ngày, âm lịch (hardcode), venue, giờ, song thân, YouTube ID, STK (ô TODO)
+  config/wedding.ts       # tên cặp đôi, ngày, âm lịch (hardcode), venue, giờ, song thân, STK (ô TODO); phim cưới ở tab Config của Sheet
   config/xungho.ts        # 10 preset: ban, anh, chi, anhchi, em, co, chu, thay, anhle, chile (anh/chị lịch sự: sếp, đồng nghiệp lớn tuổi) → { goi, minh, le }
   lib/guests.ts           # fetch Apps Script lúc build → validate → NFC → handle; không env → fixtures
   lib/copy.ts             # MỌI câu chữ phụ thuộc xưng hô (mention, tiêu đề, câu hỏi, lời cảm ơn, og:title…)
@@ -76,7 +76,7 @@ apps-script/api/              # web app Anyone: GET guests (token), POST rsvp/vi
 apps-script/admin/            # bound vào Sheet: menu Cập nhật khách từ tab "Khách …", Sinh guestID, Build lại thiệp
 ```
 - Quà mừng (27/11) + ảnh màn cuối (2/12): nền vẫn tím; trên là **3 ảnh polaroid xoè** to (`.strip`, bề ngang theo cả `cqh` để máy thấp không đè chữ), dưới là [hộp quà | chữ viết tay] (khách không quà: bó hoa thay hộp). **Hộp quà vẽ tay có màu** (`.gbox` 75px, vùng chạm 84px; thân tím nhạt, nắp tím, ruy băng vàng như băng keo; mảng màu qua tiền tố `lớp|` trong `doodles.ts`; `Doodle still` để không ẩn chờ hiệu ứng; quầng vàng phập phồng + lắc nhẹ mỗi 3s) mở thẻ QR **popover** (`#qua`, không JS, chạm ra ngoài hoặc × để đóng). Chỉ đặt `display` trên `:popover-open` (đặt cho `[popover]` sẽ làm nó luôn hiện). Máy không có popover (iOS < 17): `@supports not selector(:popover-open)` ẩn dải ảnh, thẻ QR hiện thẳng. Lưu vào lịch (.ics) + Chỉ đường là 1 hàng nút ở màn cuối (sau hồi âm), màn 2 và 3 không có nút. RSVP dùng radio + label, nút Gửi bật bằng JS. Ở màn hồi âm chưa chọn tới/không mà chạm sang màn sau: lần đầu không đi, 2 lựa chọn nháy (`.hey` trên form); chạm nữa mới đi (vuốt thì vẫn đi).
-- Ảnh cưới (màn ảnh cưới, 27/11): 3 ảnh nhỏ là nút (`.zoom`) mở ảnh lớn **popover** (`.lb`, `ZOOM` trong `img.ts`: 480/760px), bấm bất kỳ đâu (cả lên ảnh) là đóng; đang xem thì thanh story dừng (rule `:has(.lb:popover-open)` để **riêng**, gộp chung với selector khác thì máy cũ bỏ cả rule). Máy không có popover: ẩn `.lb`.
+- Ảnh cưới (màn ảnh cưới, 27/11): ảnh nhỏ là nút (`.zoom`; 4 ảnh khi chưa có phim, 3 ảnh khi ô thứ 3 là link phim) mở ảnh lớn **popover** (`.lb`, `ZOOM` trong `img.ts`: 480/760px), bấm bất kỳ đâu (cả lên ảnh) là đóng; đang xem thì thanh story dừng (rule `:has(.lb:popover-open)` để **riêng**, gộp chung với selector khác thì máy cũ bỏ cả rule). Máy không có popover: ẩn `.lb`.
 - Câu viết tay (class `hw`) chỉ dùng ký tự trong `scripts/hw-chars.txt`; budget fail nếu lệch.
 
 ## Data contract
@@ -91,7 +91,7 @@ type Guest = {
   showGift: boolean;
 };
 ```
-Tab `Config` (key/giá trị) → `config: { sdtHoTro }`, chuẩn hoá về `0xxxxxxxxx`, trống thì ẩn dòng "Lạc đường?". Không hardcode số điện thoại trong code.
+Tab `Config` (key/giá trị) → `config: { sdtHoTro, phimCuoi }`. `sdtHoTro` chuẩn hoá về `0xxxxxxxxx`, trống thì ẩn dòng "Lạc đường?". `phimCuoi` (4/12): dán nguyên link YouTube, build tách ra ID 11 ký tự (sai dạng → build lỗi); trống thì ô ảnh thứ 3 ở màn ảnh cưới chỉ để xem ảnh lớn. Thêm key mới phải thêm vào `CONFIG_KEYS` (apps-script/api) rồi deploy lại Apps Script. Không hardcode số điện thoại trong code.
 Host: Cloudflare Workers chỉ phục vụ file tĩnh (`wrangler.jsonc`, `assets.directory: ./dist`). Tên miền chính **tienhuyen.online** (+ www, `routes` custom_domain trong `wrangler.jsonc`); `workers_dev: true` để link `damcuoitienhuyen.chutien-it.workers.dev` đã gửi vẫn chạy. Build variables (Workers Builds): `SHEET_API_URL`, `SHEET_TOKEN` (chỉ lúc build), `PUBLIC_API_URL` (POST RSVP/view). Không env → `fixtures/guests.sample.json` + `fixtures/config.sample.json`. RSVP/view gửi body JSON dạng **text/plain**.
 
 ## Lệnh

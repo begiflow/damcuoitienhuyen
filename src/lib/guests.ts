@@ -59,7 +59,17 @@ const env = (k: string): string | undefined => import.meta.env[k] || process.env
 
 export type SheetConfig = {
   sdtHoTro: string; // "" = chưa điền → ẩn dòng "Lạc đường?"
+  phimCuoi: string; // ID YouTube 11 ký tự; "" = chưa có phim
 };
+
+// Ô phimCuoi: nhận nguyên link YouTube (youtu.be/…, watch?v=…, /shorts/…, /live/…) hoặc chỉ ID → ID 11 ký tự.
+export function youtubeId(v: unknown): string {
+  const s = nfc(v);
+  if (!s) return '';
+  const m = s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/) || s.match(/^([\w-]{11})$/);
+  if (!m) throw new Error(`Ô phimCuoi trong tab Config không phải link YouTube: "${s}"`);
+  return m[1];
+}
 
 // Ô số điện thoại có thể bị Sheet hiểu là số và mất số 0 đầu → tự thêm lại.
 export function normalizePhone(v: unknown): string {
@@ -102,7 +112,7 @@ function loadSheet() {
       seen.add(g.guestID);
     }
     const cfg = (raw.config ?? {}) as Record<string, unknown>;
-    const config: SheetConfig = { sdtHoTro: normalizePhone(cfg.sdtHoTro) };
+    const config: SheetConfig = { sdtHoTro: normalizePhone(cfg.sdtHoTro), phimCuoi: youtubeId(cfg.phimCuoi) };
     if (!config.sdtHoTro) console.warn('[guests] Ô sdtHoTro (tab Config) đang trống → ẩn dòng "Lạc đường?"');
     console.log(`[guests] ${guests.length} khách`);
     return { guests, config };
