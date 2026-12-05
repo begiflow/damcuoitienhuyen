@@ -121,7 +121,7 @@ Mỗi màn: cao `clamp(640px, 100svh, 760px)`, rộng bằng khung (≤ 480px); 
 
 | # | Màn | Nội dung | Chức năng |
 |---|---|---|---|
-| 1 | Bìa | Kicker "THIỆP MỜI CƯỚI · 23.01.2027" · ảnh bìa trong khung polaroid + nhãn "@{handle} & {diCung}" · tên "TIÊN & HUYỀN" in hoa serif (dấu & cùng font) · "{TỤI EM} CƯỚI RỒI!" · dòng viết tay · mũi tên › trắng nhún nhẹ ở mép phải | Ảnh duy nhất tải ngay |
+| 1 | Bìa | (5/12, cô dâu chọn bố cục "chữ trên nền trời") Ảnh bìa tràn màn, không tờ giấy · 1 cụm chữ trắng trên bầu trời: "SAVE THE DATE" giãn chữ · "TIÊN & HUYỀN" in hoa serif (dấu & nhỏ) · "23.01.2027" sát dưới tên, không gạch · chân ảnh để trống · không nhãn mention, không hình vẽ (lời gửi theo tên khách nằm trên lớp sương) · mũi tên › trắng nhún nhẹ ở mép phải | Ảnh duy nhất tải ngay |
 | 2 | Đếm ngược | Kicker "TIỆC CƯỚI TIÊN & HUYỀN" · **điểm nhấn ở trên cùng** (QC 26/11): "Thứ Bảy" + **23.01.2027** to tím · **18:00** tím · *Hidden Haven* thư pháp · "nhằm 16 tháng Chạp năm Bính Ngọ" · bên dưới mới tới 4 số ngày/giờ/phút/giây trong vòng vẽ tay nhỏ, nhạt (phụ) · **Dress code** gọn 1 dòng: chấm màu nhỏ kèm tên (Tím · Đỏ · Đen · Xanh lá, trong `wedding.ts`) · tờ giấy thấp để lộ mặt cô dâu chú rể trên ảnh nền | Nút tím **NHẮC MÌNH (LƯU VÀO LỊCH)** = file `.ics` (`/tiec-cuoi.ics`, mở app Lịch của máy, không cần đăng nhập Google; nhắc trước 1 ngày + 3 giờ) |
 | 3 | Lịch trình & địa điểm | Kicker "THỨ BẢY · 23.01.2027" (không tiêu đề) · tờ giấy trong 65% để thấy ảnh phía sau (chữ phụ + giờ đậm hơn cho đủ tương phản) · dòng thời gian zig-zag quanh trục giữa, mỗi mục 1 hình vẽ tay theo việc (khoanh giờ khai tiệc) · *Hidden Haven* thư pháp · địa chỉ (không ảnh địa điểm: timeline nhiều mục không vừa máy 360×640) | Nút tím **CHỈ ĐƯỜNG** (Google Maps) + "bấm vô đây" |
 | 4 | Hồi âm (đặt trước ảnh cưới để khách tới sớm hơn) | Câu hỏi theo xưng hô · hạn 15/01 · giấy trong 65% để thấy ảnh phía sau · 2 lựa chọn dạng nút bo tròn (nền trắng viền tím, vòng tròn chọn kiểu radio, chọn rồi thì nền tím) · "Số người tham dự" 1/2/3/4+ chỉ hiện khi đã chọn "tới" (mặc định 2 nếu có `diCung` hoặc dòng 2 người, 1 nếu không) · ô nhắn gạch chân, gợi ý "Lời chúc, dẫn bé theo…" | **Mặc định chưa chọn**; nút Gửi khoá tới khi chọn; gửi xong đổi "Đã gửi, cảm ơn {goi}!". Tiệc mặn, menu cố định: **không** gợi ý chọn món/ăn chay. (không có nút ghim tắt: hồi âm đã ở màn 4) |
@@ -138,14 +138,14 @@ Mỗi màn: cao `clamp(640px, 100svh, 760px)`, rộng bằng khung (≤ 480px); 
 
 | Token | Giá trị | Dùng cho |
 |---|---|---|
-| `--accent` | `#4E3A7A` (tím oải hương đậm, cô dâu chọn) | Tiêu đề nhấn, giờ, nhãn mention, nền màn 6 (trắng trên nền này ≈ 9.5:1) |
+| `--accent` | `#4E3A7A` (tím oải hương đậm, cô dâu chọn) | Tiêu đề nhấn, giờ, nền màn 6 (trắng trên nền này ≈ 9.5:1) |
 | `--soft` | `#EAE3F5` (tím nhạt) | Nền màn xen kẽ (2, 4) |
 | `--paper` | `#F6F3FA` (trắng ngà ánh tím) | Nền chính |
 | `--ink` | `#241F2E` (mực tím than) | Chữ, nét vẽ tay, nút viền |
 | `--muted` | `#645C73` | Chữ phụ (≥ 5:1 trên paper và soft) |
 | `--bg` | `#1B1822` | Nền giữa các màn |
 
-- **Font** (đổi 25/11 theo thiệp mẫu cô dâu chọn): **Cormorant Garamond 500–700** (serif thanh đậm, 1 file variable ~30KB, số thẳng hàng) cho mọi chữ, kể cả tên cô dâu chú rể in hoa; **Great Vibes** (thư pháp) cho câu viết tay, tên nhà hàng, chữ "Nhà trai/Nhà gái", **subset đúng các ký tự đang dùng** (~17KB). Dòng tài khoản + nhãn mention dùng chữ hệ thống.
+- **Font** (đổi 25/11 theo thiệp mẫu cô dâu chọn): **Cormorant Garamond 500–700** (serif thanh đậm, 1 file variable ~30KB, số thẳng hàng) cho mọi chữ, kể cả tên cô dâu chú rể in hoa; **Great Vibes** (thư pháp) cho câu viết tay, tên nhà hàng, chữ "Nhà trai/Nhà gái", **subset đúng các ký tự đang dùng** (~17KB). Dòng tài khoản dùng chữ hệ thống.
 - **Chữ in hoa tiếng Việt:** `line-height ≥ 1.2` (dưới mức này dấu nặng dòng trên đè dấu sắc dòng dưới).
 - **Chữ trên ảnh:** luôn có lớp phủ tối (trên 130px, dưới 30–58%) + `text-shadow` cho chữ viết tay.
 - **Nhãn kiểu story:** chữ hệ thống đậm trên nền tím, `box-decoration-break: clone`.

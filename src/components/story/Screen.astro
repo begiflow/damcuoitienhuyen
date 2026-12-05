@@ -1,6 +1,7 @@
 ---
 // Khung 1 màn story. Có `bg`: ảnh tràn màn làm nền, nội dung nằm trên tờ giấy xé mép dán băng keo.
 // Không `bg`: cả màn là nền giấy (màn chữ, như màn "Create" của story).
+// `bare` (màn bìa): có ảnh nền nhưng không có tờ giấy, chữ nằm thẳng trên ảnh.
 // Thanh tiến trình + dòng tài khoản không nằm ở đây: là lớp phủ đứng yên trong Story.astro.
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -15,8 +16,9 @@ interface Props {
   label: string;
   class?: string;
   id?: string;
+  bare?: boolean;
 }
-const { i, total, label, class: cls = '', id, bg, eager = false, lqip } = Astro.props;
+const { i, total, label, class: cls = '', id, bg, eager = false, lqip, bare = false } = Astro.props;
 ---
 <section class:list={['scr', cls, { photo: bg }]} aria-label={label} id={id}>
   {bg && (
@@ -26,7 +28,7 @@ const { i, total, label, class: cls = '', id, bg, eager = false, lqip } = Astro.
   {i > 0 && <button type="button" class="tap prev" aria-label="Màn trước" data-go="-1"></button>}
   {i < total - 1 && <button type="button" class="tap next" aria-label="Màn tiếp theo" data-go="1"></button>}
   <slot name="deco" />
-  {bg ? (
+  {bg && !bare ? (
     <div class="body"><div class="sheet-wrap"><span class="tape" aria-hidden="true"></span><div class="sheet"><slot /></div></div></div>
   ) : (
     <div class="body"><slot /></div>

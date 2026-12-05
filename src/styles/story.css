@@ -134,11 +134,6 @@ img { display: block; }
 /* nét vẽ tay & nhãn nằm trên ảnh: nét trắng như bút vẽ của story, bóng nhẹ cho ảnh sáng */
 .dd.w, .dd.w .a { color: #fff; stroke: #fff; }
 .dd.w { filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.45)); }
-.scr.photo > .mention { top: 62px; right: 16px; bottom: auto; transform: rotate(4deg); max-width: 70%; }
-.c-tr { position: absolute; z-index: 2; right: 22px; top: 112px; transform: rotate(8deg); }
-.c-tl { position: absolute; z-index: 2; left: 20px; top: 78px; transform: rotate(-10deg); }
-.c-s1 { position: absolute; z-index: 2; left: 64px; top: 150px; }
-.c-s2 { position: absolute; z-index: 2; right: 74px; top: 168px; }
 
 /* ---------- chữ ---------- */
 .kicker { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
@@ -158,7 +153,7 @@ img { display: block; }
 .f6 .dd { color: var(--soft); }
 .f6 .dd .a { stroke: #fff; color: #fff; }
 /* không để 1 chữ rớt dòng một mình ("RỒI!", "ạ") */
-.cover-title, .title, .hw, .s6note { text-wrap: balance; }
+.title, .hw, .s6note { text-wrap: balance; }
 
 /* nút hành động: nền tím chữ trắng, có bóng (QC 26/11: nút viền mực trông như chữ thường, khách không biết bấm được) */
 .btn {
@@ -175,12 +170,19 @@ img { display: block; }
 .tape { position: absolute; z-index: 2; height: 20px; width: 78px; left: 50%; top: -10px; margin-left: -39px; background: rgba(214,196,170,.75); transform: rotate(-3deg); }
 
 /* ---------- màn 1: bìa ---------- */
-.mention { position: absolute; z-index: 3; right: -14px; bottom: 6px; transform: rotate(4deg); max-width: 92%; padding: 5px 10px; border-radius: 6px; background: var(--accent); color: #fff; font: 800 13px/1.35 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow-wrap: anywhere; text-align: left; }
 /* tên cô dâu chú rể: serif in hoa giãn chữ như thiệp mẫu, dấu & cùng font, nhỏ hơn chút */
-.names { margin: 10px 0 0; font-size: 40px; font-weight: 500; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-.names .amp { font-size: .9em; }
-.cover-title { margin: 6px 0 0; font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: .06em; }
-.cover-title em { font-style: normal; }
+/* màn bìa (5/12): không tờ giấy, 3 dòng chữ trắng gom trên bầu trời. Lớp tối mờ dần ở nửa trên để chữ đọc được
+   (đo trên ảnh thật: chữ nhỏ ≥ 4.5:1, tên ≥ 3:1). Chữ giãn: padding-left bằng letter-spacing để vẫn đúng giữa */
+.scr.cover .body { justify-content: flex-start; gap: 10px; padding-top: clamp(84px, 12cqh, 104px); filter: none; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 0 20px rgb(0 0 0 / .22); }
+.scr.cover .body::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 46cqh; z-index: -1;
+  background: radial-gradient(72% 100px at 50% calc(clamp(84px, 12cqh, 104px) + 60px), rgb(0 0 0 / .36), rgb(0 0 0 / .18) 55%, #0000), linear-gradient(rgb(0 0 0 / .42), rgb(0 0 0 / .3) 40%, rgb(0 0 0 / .1) 75%, #0000); }
+/* dưới lớp sương thì cụm chữ ẩn (sương không che kín, chữ trắng lộ mờ tranh với lời gửi), vén sương thì hiện */
+.js:not(.op) .scr.cover .body { opacity: 0; }
+.scr.cover .body { transition: opacity .8s .3s; }
+.scr.cover .kicker { color: inherit; letter-spacing: .46em; padding-left: .46em; }
+.names { margin: 0; font-size: min(38px, 10.4cqw); font-weight: 500; line-height: 1.2; letter-spacing: .1em; padding-left: .1em; text-transform: uppercase; white-space: nowrap; }
+.names .amp { font-size: .72em; margin: 0 .06em; }
+.cdate { margin: -6px 0 0; font-size: 15px; font-weight: 600; letter-spacing: .36em; padding-left: .36em; }
 .nudge { position: absolute; z-index: 3; right: 8px; top: 50%; margin-top: -14px; color: #fff; filter: drop-shadow(0 1px 3px rgba(0,0,0,.55)); pointer-events: none; }
 
 /* ---------- màn 2: đếm ngược ---------- */
