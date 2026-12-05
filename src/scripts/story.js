@@ -4,12 +4,15 @@
   var api = ds.api, gid = ds.g;
 
   // Màn đang xem: đổi đoạn tiến trình (--i, .c = đoạn đang chạy 10s), màu (.ink), tải trước ảnh màn kế
-  var hud = d.querySelector('.hud'), scr = d.querySelectorAll('.scr'), bar = hud.querySelectorAll('.bars i'), cur = -1;
+  var h = d.documentElement.classList, hud = d.querySelector('.hud'), scr = d.querySelectorAll('.scr'), bar = hud.querySelectorAll('.bars i'), cur = -1, bk;
   var pre = function (s) { if (s) s.querySelectorAll('img[loading=lazy]').forEach(function (m) { m.loading = 'eager'; }); };
   var to = function (t) { if (t) t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }); };
   var at = function () {
-    var i = Math.round(main.scrollLeft / main.clientWidth), s = scr[i];
+    var x = main.scrollLeft, i = Math.round(x / main.clientWidth), s = scr[i];
+    // Đã sang màn sau (bk) rồi cuộn hẳn về màn 1 → sương phủ lại (bỏ .op); vuốt dở rồi thôi thì không
+    if (x < 2 && bk) bk = 0, h.remove('op');
     if (i == cur || !s) return;
+    if (i) bk = 1;
     if (bar[cur]) bar[cur].className = '';
     bar[i].className = 'c';
     cur = i;
@@ -27,7 +30,7 @@
   d.addEventListener('touchstart', function () {}, { passive: true });
 
   // 0. Font viết tay + ảnh màn 2: sau ảnh bìa (tối đa 2.5s)
-  var cover = d.querySelector('.bgp'), fr = function () { d.documentElement.classList.add('fr'); pre(scr[1]); };
+  var cover = d.querySelector('.bgp'), fr = function () { h.add('fr'); pre(scr[1]); };
   if (cover && !cover.complete) { cover.addEventListener('load', fr); cover.addEventListener('error', fr); setTimeout(fr, 2500); } else fr();
 
   // 1. Hiệu ứng nét vẽ: màn nào lộ ≥ 45% thì gắn .in (một lần)
@@ -38,13 +41,13 @@
     });
   }, { threshold: 0.45 });
 
-  // 2. Chạm lớp sương → sương tan (.op), nhạc phát, thanh story chạy. Chạm cạnh trái/phải → màn trước/sau.
+  // 2. Chạm lớp sương → sương tan (.op), nhạc phát, thanh story chạy (về lại màn 1 thì sương phủ lại: at()). Chạm cạnh trái/phải → màn trước/sau.
   //    Chạm nút nhạc → bật/tắt; chạm chỗ khác → phát tiếp nếu đang bật (biến + hàm nhạc ở mục 6)
   d.addEventListener('click', function (e) {
     if (e.target.closest('.veil')) {
-      d.documentElement.classList.add('op');
+      h.add('op');
       if (io) scr.forEach(function (s) { io.observe(s); });
-      return play();
+      return got || play(); // sương phủ lại rồi vén lần nữa: nhạc giữ nguyên (khách đã tắt thì thôi)
     }
     if (e.target.closest('[data-mu]')) return pl ? go(0) : play();
     if (on) go(1);
