@@ -6,7 +6,6 @@ import p3 from '../../assets/photos/04-dump-3.jpg';
 import vid from '../../assets/photos/04-video.jpg';
 import { WEDDING } from '../../config/wedding';
 import type { Copy } from '../../lib/copy';
-import Doodle from './Doodle.astro';
 import Screen from './Screen.astro';
 import { DUMP, ZOOM } from './img';
 import { loadConfig } from '../../lib/guests';
@@ -21,9 +20,6 @@ const big = yt ? [p1, p2, p3] : [p1, p2, vid, p3]; // ảnh mở lớn, theo th�
 const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
 ---
 <Screen i={i} total={total} label="Ảnh cưới" class="soft">
-  <div class="dump-head">
-    <Doodle name="camera" w={40} delay={.2} />
-  </div>
   <div class="grow"></div>
   <div class="grid">
     <button class="frame zoom" type="button" popovertarget="anh1" aria-label="Xem ảnh lớn"><span class="tape" aria-hidden="true"></span><span class="ph"><Picture src={p1} {...DUMP} alt={alt} loading="lazy" /></span></button>
