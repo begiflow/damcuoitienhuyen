@@ -35,6 +35,8 @@ function images(html) {
     const urls = (m[0].match(/srcset="([^"]+)"/)?.[1] ?? m[1]).split(',').map((s) => s.trim().split(/\s+/)[0]);
     out.push({ url: urls.at(-1), bytes: Math.max(...urls.map(size)), eager: /fetchpriority="high"/.test(m[0]), gift: /gift-qr/.test(m[1]) });
   }
+  // ảnh nền CSS trong style (tấm pháo hoa màn cuối): luôn tải sau
+  for (const m of rest.matchAll(/url\((\/_astro\/[^)]+\.(?:webp|avif|png|jpe?g))\)/g)) out.push({ url: m[1], bytes: size(m[1]), eager: false });
   return out;
 }
 

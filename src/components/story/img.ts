@@ -5,7 +5,7 @@ export const DUMP = {
   sizes: '(max-width: 480px) 42vw, 160px',
   quality: 60,
 };
-// Ảnh nền tràn màn (màn 1, 2, 3, 5): rộng 100% màn ≤ 480px. Fallback webp cho nhẹ (mọi trình duyệt hiện nay đều đọc được).
+// Ảnh nền tràn màn (màn 1, 2, 3, 5, 6): rộng 100% màn ≤ 480px. Fallback webp cho nhẹ (mọi trình duyệt hiện nay đều đọc được).
 export const BG = {
   formats: ['avif', 'webp'] as Array<'avif' | 'webp'>,
   fallbackFormat: 'webp' as const,
@@ -13,12 +13,6 @@ export const BG = {
   widths: [480, 760, 960],
   sizes: '(max-width: 480px) 100vw, 480px',
   quality: 50,
-};
-export const BOOTH = {
-  formats: ['avif', 'webp'] as Array<'avif' | 'webp'>,
-  widths: [280],
-  sizes: '140px',
-  quality: 60,
 };
 // Ảnh cưới xem lớn (bấm ảnh nhỏ ở màn ảnh cưới): ~94% bề ngang máy, tối đa 760px để nhẹ
 export const ZOOM = {
