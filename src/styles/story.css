@@ -312,11 +312,17 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .scr.f6 .body { justify-content: flex-start; padding: clamp(70px, 11cqh, 96px) 16px 14px; filter: none; text-shadow: 0 1px 2px rgb(0 0 0 / .35), 0 0 18px rgb(0 0 0 / .3); }
 .scr.f6 .body::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: max(50cqh, 400px); background: linear-gradient(rgb(12 9 20 / 0), rgb(12 9 20 / .58) 40%, rgb(12 9 20 / .82)); }
 .f6 .btn { text-shadow: none; }
-/* Tranh neo mép trên (trời đã nối cao thêm): máy thấp cắt bãi cỏ phía dưới (nằm sau lớp tối + nút), pháo hoa luôn dưới tiêu đề.
-   Khung .fw phủ màn y như ảnh nền (cover, giữa ngang, sát trên; --ar = rộng/cao tranh). Không transform/opacity/z-index
-   trên .fw và div con: tạo lớp chồng riêng thì phép cộng sáng mất nền tranh → hiện ô đen */
-.f6 .bgp { object-position: 50% 0; }
-.fw { position: absolute; top: 0; left: calc(50% - max(100cqw, 100cqh * var(--ar)) / 2); width: max(100cqw, 100cqh * var(--ar)); aspect-ratio: var(--ar); pointer-events: none; }
+/* Tranh 941×1871 (fireworks.json: 200px trên cùng là trời nối thêm). Tỉ lệ như bản J đã duyệt: phủ kín phần tranh gốc 941×1671
+   (--s = px màn / px tranh), rồi kéo tranh lên hết mức để thấy nhiều bãi cỏ, nhưng pháo hoa (từ y 540) luôn dưới tiêu đề
+   (11cqh + 162px); máy thấp thì phần trời nối hiện ra. .bgp và .fw cùng 1 khung nên mảnh pháo hoa khớp tranh.
+   Không transform/opacity/z-index trên .fw và div con: tạo lớp chồng riêng thì phép cộng sáng mất nền tranh → hiện ô đen */
+.fw { display: none; pointer-events: none; }
+@supports (width: 1cqw) {   /* máy cũ không có đơn vị cq (iOS < 16): tranh phủ kiểu cover, không pháo hoa */
+  .f6 { --s: max(100cqw / 941, 100cqh / 1671); }
+  .f6 .bgp, .fw { position: absolute; inset: auto; width: calc(var(--s) * 941); height: calc(var(--s) * 1871); left: calc(50% - var(--s) * 470.5); top: min(0px, max(100cqh - var(--s) * 1871, 11cqh + 162px - var(--s) * 540)); }
+  .f6 .bgp { object-fit: fill; }
+  .fw { display: block; }
+}
 .fw div { position: absolute; inset: 0; }
 .fw i { position: absolute; mix-blend-mode: screen; }
 @supports (mix-blend-mode: plus-lighter) { .fw i { mix-blend-mode: plus-lighter; } }
