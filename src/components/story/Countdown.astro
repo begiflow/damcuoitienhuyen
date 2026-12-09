@@ -8,33 +8,24 @@ import Screen from './Screen.astro';
 interface Props { c: Copy; total: number }
 const { c, total } = Astro.props;
 const units = [['d', 'NGÀY'], ['h', 'GIỜ'], ['m', 'PHÚT'], ['s', 'GIÂY']];
-// mỗi số nằm trong 1 vòng vẽ tay hơi méo, mỗi vòng một dáng
-const rings = [
-  'M50 6 C 76 4, 95 24, 94 50 C 93 77, 72 96, 47 94 C 22 92, 5 72, 7 47 C 9 24, 28 8, 54 7',
-  'M48 5 C 75 6, 96 27, 93 53 C 90 78, 68 95, 44 92 C 20 89, 4 68, 8 44 C 12 21, 31 6, 52 6',
-  'M53 7 C 78 9, 94 30, 92 54 C 90 79, 69 95, 45 93 C 21 91, 6 70, 8 46 C 10 22, 29 5, 50 6',
-  'M47 6 C 73 4, 94 25, 95 51 C 96 76, 75 95, 50 94 C 24 93, 6 74, 6 48 C 6 23, 25 7, 51 8',
-];
+const [day, month, year] = WEDDING.dateDots.split('.');
 ---
+<!-- bố cục "vé mời 2 cột" (9/12, chủ thiệp chọn): điểm nhấn duy nhất là số ngày to; trái ngày tháng năm, phải thứ + giờ + nơi + âm lịch;
+     đếm ngược là thông tin thật (nhãn "CÒN", số tím đậm, vạch ngăn), không vòng tròn -->
 <Screen bg={photo} i={1} total={total} label="Đếm ngược" class="soft">
   <Doodle slot="deco" name="disco" w={42} delay={.3} class="w hang" />
   <Doodle slot="deco" name="spark" w={12} delay={.9} class="w hang-s" />
-  <p class="kicker">Tiệc cưới {WEDDING.groom} &amp; {WEDDING.bride}</p>
-  <!-- điểm nhấn của màn: ngày + giờ + nơi (đếm ngược chỉ là phụ) -->
-  <p class="date">{WEDDING.dateDow} <b>{WEDDING.dateDots}</b></p>
-  <p class="when"><b>{WEDDING.partyStart.slice(11, 16)}</b> · <span class="hw">{WEDDING.venue.name}</span></p>
-  <p class="lunar">{WEDDING.lunar}</p>
-  <!-- đếm ngược: phụ, nằm dưới điểm nhấn ngày giờ (QC 26/11) -->
-  <div class="cd" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ làm lễ và khai tiệc">
-    {units.map(([k, l], n) => (
-      <div>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path class="draw" pathLength="1" filter="url(#ink)" d={rings[n]} fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke" style={`animation-delay:${0.4 + n * 0.15}s`}></path>
-        </svg>
-        <b data-u={k}>–</b><span>{l}</span>
-      </div>
-    ))}
-    <Doodle name="spark" w={14} delay={1} />
+  <div class="tk">
+    <time class="tk-l" datetime={`${year}-${month}-${day}`}><small>Tháng {month}</small><b>{day}</b><small>{year}</small></time>
+    <div class="tk-r">
+      <p class="when">{WEDDING.dateDow} · <b>{WEDDING.partyStart.slice(11, 16)}</b></p>
+      <p class="hw">{WEDDING.venue.name}</p>
+      <p class="lunar">{WEDDING.lunar}</p>
+    </div>
+  </div>
+  <p class="orn" aria-hidden="true">Còn</p>
+  <div class="cd" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">
+    {units.map(([k, l]) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
   </div>
   <div class="dress">
     <p class="kicker">Gợi ý trang phục</p>

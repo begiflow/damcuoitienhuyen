@@ -10,7 +10,7 @@
 
 | Hạng mục | Chốt | Ghi chú |
 |---|---|---|
-| Sự kiện | 1 tiệc chung · **Hidden Haven**, 393/21 Bình Quới, P. Bình Quới, TP.HCM | 16:00 teabreak · 17:00 chụp ảnh lưu niệm cùng cô dâu chú rể · 18:00 lễ thành hôn, khai tiệc |
+| Sự kiện | 1 tiệc chung · **Hidden Haven**, 393/21 Bình Quới, P. Bình Quới, TP.HCM | 16:30 đón khách, tiệc trà (8/12, trước 16:00) · 17:00 chụp ảnh lưu niệm cùng cô dâu chú rể · 18:00 lễ thành hôn, khai tiệc |
 | Đối tượng thiệp online | Chủ yếu bạn bè, đồng nghiệp | Người lớn tuổi nhận thiệp giấy in ngoài |
 | Thiết kế | **Story**: 6 màn trượt ngang, vuốt hoặc chạm cạnh để chuyển · màu **đỏ rượu + kem** | Mockup: canvas "Thiệp cưới online – bản trẻ trung", artboard 1 |
 | Stack | **Astro static + CSS thuần**, 0 framework runtime | Output = HTML tĩnh |
@@ -122,7 +122,7 @@ Mỗi màn: cao `clamp(640px, 100svh, 760px)`, rộng bằng khung (≤ 480px); 
 | # | Màn | Nội dung | Chức năng |
 |---|---|---|---|
 | 1 | Bìa | (5/12, cô dâu chọn bố cục "chữ trên nền trời") Ảnh bìa tràn màn, không tờ giấy · 1 cụm chữ trắng trên bầu trời: "SAVE THE DATE" giãn chữ · "TIÊN & HUYỀN" in hoa serif (dấu & nhỏ) · "23.01.2027" sát dưới tên, không gạch · chân ảnh để trống · không nhãn mention, không hình vẽ (lời gửi theo tên khách nằm trên lớp sương) · mũi tên › trắng nhún nhẹ ở mép phải | Ảnh duy nhất tải ngay |
-| 2 | Đếm ngược | Kicker "TIỆC CƯỚI TIÊN & HUYỀN" · **điểm nhấn ở trên cùng** (QC 26/11): "Thứ Bảy" + **23.01.2027** to tím · **18:00** tím · *Hidden Haven* thư pháp · "nhằm 16 tháng Chạp năm Bính Ngọ" · bên dưới mới tới 4 số ngày/giờ/phút/giây trong vòng vẽ tay nhỏ, nhạt (phụ) · **Dress code** gọn 1 dòng: chấm màu nhỏ kèm tên (Tím · Đỏ · Đen · Xanh lá, trong `wedding.ts`) · tờ giấy thấp để lộ mặt cô dâu chú rể trên ảnh nền | Nút tím **NHẮC MÌNH (LƯU VÀO LỊCH)** = file `.ics` (`/tiec-cuoi.ics`, mở app Lịch của máy, không cần đăng nhập Google; nhắc trước 1 ngày + 3 giờ) |
+| 2 | Đếm ngược | (9/12, chủ thiệp chọn bố cục "vé mời 2 cột") Tờ giấy thấp: **trái** "THÁNG 01" · **23** to tím (điểm nhấn duy nhất) · "2027", vạch dọc, **phải** "Thứ Bảy · **16:30**" (giờ đón khách, tím) · *Hidden Haven* thư pháp · "nhằm 16 tháng Chạp năm Bính Ngọ" · nhãn "CÒN" giữa 2 vạch · 4 ô số ngày/giờ/phút/giây tím đậm ngăn bằng vạch mảnh (không vòng tròn) · **Dress code**: chấm màu nhỏ kèm tên (Tím · Đỏ · Đen · Xanh lá, trong `wedding.ts`) · không còn kicker "TIỆC CƯỚI TIÊN & HUYỀN" | Nút tím **NHẮC MÌNH (LƯU VÀO LỊCH)** = file `.ics` (`/tiec-cuoi.ics`, mở app Lịch của máy, không cần đăng nhập Google; nhắc trước 1 ngày + 3 giờ) |
 | 3 | Lịch trình & địa điểm | Kicker "THỨ BẢY · 23.01.2027" (không tiêu đề) · tờ giấy trong 65% để thấy ảnh phía sau (chữ phụ + giờ đậm hơn cho đủ tương phản) · dòng thời gian zig-zag quanh trục giữa, mỗi mục 1 hình vẽ tay theo việc (khoanh giờ khai tiệc) · *Hidden Haven* thư pháp · địa chỉ (không ảnh địa điểm: timeline nhiều mục không vừa máy 360×640) | Nút tím **CHỈ ĐƯỜNG** (Google Maps) + "bấm vô đây" |
 | 4 | Hồi âm (đặt trước ảnh cưới để khách tới sớm hơn) | Câu hỏi theo xưng hô · hạn 15/01 · giấy trong 65% để thấy ảnh phía sau · 2 lựa chọn dạng nút bo tròn (nền trắng viền tím, vòng tròn chọn kiểu radio, chọn rồi thì nền tím) · "Số người tham dự" 1/2/3/4+ chỉ hiện khi đã chọn "tới" (mặc định 2 nếu có `diCung` hoặc dòng 2 người, 1 nếu không) · ô nhắn gạch chân, gợi ý "Lời chúc, dẫn bé theo…" | **Mặc định chưa chọn**; nút Gửi khoá tới khi chọn; gửi xong đổi "Đã gửi, cảm ơn {goi}!". Tiệc mặn, menu cố định: **không** gợi ý chọn món/ăn chay. (không có nút ghim tắt: hồi âm đã ở màn 4) |
 | 5 | Ảnh cưới | Không tiêu đề, không hình vẽ (bỏ chữ "Ảnh cưới" + máy ảnh 5/12), chỉ lưới ảnh · bấm ảnh nhỏ → xem ảnh lớn nền tối, bấm bất kỳ đâu là đóng, thanh story dừng khi đang xem · lưới 2×2 ảnh polaroid nghiêng nhẹ + băng keo; 1 ô "phim cưới" có nút ▶ | Ảnh video mở `youtu.be/<id>` (không iframe) |
@@ -154,7 +154,7 @@ Mỗi màn: cao `clamp(640px, 100svh, 760px)`, rộng bằng khung (≤ 480px); 
   |---|---|
   | 1 | Ảnh bìa hiện dần như tráng phim (mờ → rõ) · tên "TIÊN & HUYỀN" in hoa serif đầy · ngôi sao lấp lánh vẽ tay · dòng chữ viết tay hiện như mực chảy |
   | 2 | Gạch chân nguệch ngoạc dưới tiêu đề · vòng bút khoanh số ngày |
-  | 3 | Vòng bút khoanh giờ làm lễ & khai tiệc (18:00) · mũi tên tự vẽ tới nút Chỉ đường |
+  | 3 | Vòng bút khoanh giờ đón khách (16:30, mục trùng `partyStart`) · mũi tên tự vẽ tới nút Chỉ đường |
   | 4 | Chữ "photo dump" tự viết · tim + sao vẽ tay quanh ảnh |
   | 5 | Gạch chân dưới tiêu đề · dấu tick tự vẽ khi bấm Gửi |
   | 6 | Hai chiếc nhẫn vẽ nét · mũi tên tới dải photobooth · chữ viết tay hiện dần |

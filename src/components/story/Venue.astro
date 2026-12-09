@@ -8,7 +8,7 @@ import Screen from './Screen.astro';
 interface Props { total: number }
 const { total } = Astro.props;
 const items = WEDDING.schedule;
-// Mục nào trùng partyStart (giờ làm lễ) thì khoanh bút
+// Mục nào trùng partyStart (giờ đón khách) thì khoanh bút
 const main = WEDDING.partyStart.slice(11, 16);
 // cao hình 36px (CSS phóng lên 46px trên màn cao), rộng theo tỉ lệ viewBox
 const iw = (n: DoodleName) => { const [, , w, h] = DOODLES[n].vb.split(' ').map(Number); return Math.round((36 * w) / h); };

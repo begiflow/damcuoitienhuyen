@@ -20,10 +20,11 @@ export const WEDDING = {
     { ten: 'Đen', mau: '#1d1b20' },
     { ten: 'Xanh lá', mau: '#2f5d3a' },
   ],
-  // Đếm ngược tới giờ làm lễ & khai tiệc 18:00 (UTC+7); mục timeline trùng giờ này được khoanh bút
-  partyStart: '2027-01-23T18:00:00+07:00',
-  // Sự kiện lịch: 16:00–21:00 giờ VN
-  calendar: { start: '20270123T090000Z', end: '20270123T140000Z' },
+  // Giờ đón khách 16:30 (UTC+7; 8/12, trước là giờ khai tiệc 18:00): màn 2 hiện giờ này, đếm ngược tới giờ này,
+  // mục timeline trùng giờ này được khoanh bút
+  partyStart: '2027-01-23T16:30:00+07:00',
+  // Sự kiện lịch: 16:30–21:00 giờ VN
+  calendar: { start: '20270123T093000Z', end: '20270123T140000Z' },
   venue: {
     name: 'Hidden Haven',
     address: '393/21 Bình Quới, P. Bình Quới, TP.HCM', // chủ thiệp xác nhận 4/12 (trước ghi nhầm 393/12)
@@ -33,7 +34,7 @@ export const WEDDING = {
   // Giờ hiển thị cho khách. Không đại từ ở đây (câu chữ dùng chung cho mọi xưng hô).
   // art: tên hình trong components/story/doodles.ts, vẽ thành cụm phía trên mỗi mục
   schedule: [
-    { t: '16:00', what: 'Tiệc trà', note: 'Trà, bánh ngọt nhẹ', art: ['teabreak'] },
+    { t: '16:30', what: 'Tiệc trà', note: 'Trà, bánh ngọt nhẹ', art: ['teabreak'] },
     { t: '17:00', what: 'Chụp ảnh lưu niệm', note: 'Cùng cô dâu chú rể', art: ['photo'] },
     { t: '18:00', what: 'Lễ thành hôn', note: 'Khai tiệc', art: ['party'] },
   ],
