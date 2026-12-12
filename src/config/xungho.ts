@@ -1,6 +1,6 @@
 // Bộ xưng hô theo cột `xungHo` trong Sheet. Mọi đại từ hướng tới khách đi qua đây.
 // 12/12: thêm xưng hô cho khách của bố mẹ (bác, cậu, dì, mợ, cô chú, chú thím, ông, bà, ông bà).
-// Mỗi mã thuộc 1 cụm; mỗi cụm có 1 cột câu chữ riêng trong tab CauChu (lib/copy.ts).
+// Mỗi mã thuộc 1 cụm (đặt tên theo khách); mỗi cụm có 1 cột câu chữ riêng trong tab CauChu (lib/copy.ts).
 // Tab XungHo trong Sheet (ma | goi | minh | cum) sửa hoặc thêm được mà không đụng code: build đọc qua Apps Script rồi
 // gộp đè lên bảng dưới (mergePresets).
 
@@ -16,8 +16,8 @@ export const CUM: Record<string, { le: boolean; ten: string }> = {
   em: { le: false, ten: 'em' },
   sep: { le: true, ten: 'anh, chị lịch sự (sếp, đồng nghiệp lớn tuổi)' },
   thay: { le: true, ten: 'thầy' },
-  con: { le: true, ten: 'cô, chú, bác, cậu, dì, mợ, cô chú, chú thím' },
-  chau: { le: true, ten: 'ông, bà, ông bà' },
+  cochubac: { le: true, ten: 'cô, chú, bác, cậu, dì, mợ, cô chú, chú thím' },
+  ongba: { le: true, ten: 'ông, bà, ông bà' },
 };
 export const isLe = (p: Preset) => CUM[p.cum]?.le ?? true;
 
@@ -31,18 +31,18 @@ export const PRESETS: Record<XungHo, Preset> = {
   anhle: { goi: 'anh', minh: 'tụi em', cum: 'sep' },
   chile: { goi: 'chị', minh: 'tụi em', cum: 'sep' },
   thay: { goi: 'thầy', minh: 'chúng em', cum: 'thay' },
-  co: { goi: 'cô', minh: 'tụi con', cum: 'con' },
-  chu: { goi: 'chú', minh: 'tụi con', cum: 'con' },
+  co: { goi: 'cô', minh: 'tụi con', cum: 'cochubac' },
+  chu: { goi: 'chú', minh: 'tụi con', cum: 'cochubac' },
   // khách của bố mẹ (12/12): cô dâu chú rể xưng "tụi con", với ông bà xưng "tụi cháu"
-  bac: { goi: 'bác', minh: 'tụi con', cum: 'con' },
-  cau: { goi: 'cậu', minh: 'tụi con', cum: 'con' },
-  di: { goi: 'dì', minh: 'tụi con', cum: 'con' },
-  mo: { goi: 'mợ', minh: 'tụi con', cum: 'con' },
-  cochu: { goi: 'cô chú', minh: 'tụi con', cum: 'con' },
-  chuthim: { goi: 'chú thím', minh: 'tụi con', cum: 'con' },
-  ong: { goi: 'ông', minh: 'tụi cháu', cum: 'chau' },
-  ba: { goi: 'bà', minh: 'tụi cháu', cum: 'chau' },
-  ongba: { goi: 'ông bà', minh: 'tụi cháu', cum: 'chau' },
+  bac: { goi: 'bác', minh: 'tụi con', cum: 'cochubac' },
+  cau: { goi: 'cậu', minh: 'tụi con', cum: 'cochubac' },
+  di: { goi: 'dì', minh: 'tụi con', cum: 'cochubac' },
+  mo: { goi: 'mợ', minh: 'tụi con', cum: 'cochubac' },
+  cochu: { goi: 'cô chú', minh: 'tụi con', cum: 'cochubac' },
+  chuthim: { goi: 'chú thím', minh: 'tụi con', cum: 'cochubac' },
+  ong: { goi: 'ông', minh: 'tụi cháu', cum: 'ongba' },
+  ba: { goi: 'bà', minh: 'tụi cháu', cum: 'ongba' },
+  ongba: { goi: 'ông bà', minh: 'tụi cháu', cum: 'ongba' },
 };
 
 export const isXungHo = (v: unknown): v is XungHo => typeof v === 'string' && Object.hasOwn(PRESETS, v);

@@ -56,17 +56,17 @@ var XH_ROWS = [
   ['anhle', 'anh', 'tụi em', 'sep', 'Anh cần lịch sự (sếp, đồng nghiệp lớn tuổi)'],
   ['chile', 'chị', 'tụi em', 'sep', 'Chị cần lịch sự'],
   ['thay', 'thầy', 'chúng em', 'thay', ''],
-  ['co', 'cô', 'tụi con', 'con', ''],
-  ['chu', 'chú', 'tụi con', 'con', ''],
-  ['bac', 'bác', 'tụi con', 'con', 'Khách của bố mẹ'],
-  ['cau', 'cậu', 'tụi con', 'con', ''],
-  ['di', 'dì', 'tụi con', 'con', ''],
-  ['mo', 'mợ', 'tụi con', 'con', ''],
-  ['cochu', 'cô chú', 'tụi con', 'con', ''],
-  ['chuthim', 'chú thím', 'tụi con', 'con', ''],
-  ['ong', 'ông', 'tụi cháu', 'chau', ''],
-  ['ba', 'bà', 'tụi cháu', 'chau', ''],
-  ['ongba', 'ông bà', 'tụi cháu', 'chau', ''],
+  ['co', 'cô', 'tụi con', 'cochubac', ''],
+  ['chu', 'chú', 'tụi con', 'cochubac', ''],
+  ['bac', 'bác', 'tụi con', 'cochubac', 'Khách của bố mẹ'],
+  ['cau', 'cậu', 'tụi con', 'cochubac', ''],
+  ['di', 'dì', 'tụi con', 'cochubac', ''],
+  ['mo', 'mợ', 'tụi con', 'cochubac', ''],
+  ['cochu', 'cô chú', 'tụi con', 'cochubac', ''],
+  ['chuthim', 'chú thím', 'tụi con', 'cochubac', ''],
+  ['ong', 'ông', 'tụi cháu', 'ongba', ''],
+  ['ba', 'bà', 'tụi cháu', 'ongba', ''],
+  ['ongba', 'ông bà', 'tụi cháu', 'ongba', ''],
 ];
 
 // Tab bản đầu (12/12: cột le ở XungHo, 2 cột thân / lịch sự ở CauChu) đổi tên thành "… (cũ)" để tạo lại tab mới; chép tay câu đã sửa nếu có.
@@ -85,7 +85,7 @@ function ensureXungHo_() {
   sh.getRange(2, 1, XH_ROWS.length, 5).setValues(XH_ROWS);
   sh.setFrozenRows(1);
   sh.getRange(1, 7, 6, 1).setValues([['ma: chữ a-z không dấu, ghi vào cột xungHo của tab Guests'], ['goi: chữ gọi khách ("bác" → "Bác tới được không ạ?")'],
-    ['minh: chữ cô dâu chú rể tự xưng ("tụi con")'], ['cum: cụm câu chữ = tên 1 cột ở tab CauChu (con, chau…); muốn câu riêng thì đặt cụm mới và thêm cột đó ở CauChu'],
+    ['minh: chữ cô dâu chú rể tự xưng ("tụi con")'], ['cum: cụm câu chữ = tên 1 cột ở tab CauChu (cochubac, ongba…); muốn câu riêng thì đặt cụm mới và thêm cột đó ở CauChu'],
     ['Sửa xong bấm Build lại thiệp.'], ['Dòng sai (ma có dấu, ô trống) bị bỏ qua.']]);
   var g = book.getSheetByName('Guests');
   if (!g) return;
@@ -123,7 +123,7 @@ var CC_ROWS = [
 
 var CUM_COLS = [
   ['ban', 'bạn', false], ['anhchi', 'anh, chị, anh chị', false], ['em', 'em', false], ['sep', 'anh, chị lịch sự (sếp…)', true],
-  ['thay', 'thầy', true], ['con', 'cô, chú, bác, cậu, dì, mợ, cô chú, chú thím', true], ['chau', 'ông, bà, ông bà', true],
+  ['thay', 'thầy', true], ['cochubac', 'cô, chú, bác, cậu, dì, mợ, cô chú, chú thím', true], ['ongba', 'ông, bà, ông bà', true],
 ];
 
 function ensureCauChu_() {

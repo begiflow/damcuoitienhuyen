@@ -13,7 +13,7 @@ Thiết kế: **6 màn kiểu story** (xem PLAN §4, mockup: `design/story-mocku
 4. URL khách trả **200 trực tiếp**: `build.format: 'file'`, `trailingSlash: 'never'`. Không đưa tên hay xưng hô lên query param.
 5. Build output không chứa `sdt`, `nhom` hay cột nội bộ. QR/STK chỉ render khi `showGift === true`.
 6. **guestID bất biến.** Không viết code đổi/sinh lại guestID đã có.
-7. **Không hardcode đại từ.** Mọi câu chữ hướng tới khách đi qua preset trong `src/config/xungho.ts` (`goi`, `minh`, `le`) và câu trong `src/lib/copy.ts` (tab CauChu của Sheet ghi đè theo từng cụm xưng hô, 12/12). Cụm lễ (`sep`, `thay`, `con`, `chau`, cụm mới chỉ có trong Sheet; `CUM` trong xungho.ts) dùng câu lịch sự, không dùng câu đùa, không câu ra lệnh ("nhớ…", "báo…"); ảnh xem trước ghi "Kính mời…" (review hành văn 4/12).
+7. **Không hardcode đại từ.** Mọi câu chữ hướng tới khách đi qua preset trong `src/config/xungho.ts` (`goi`, `minh`, `le`) và câu trong `src/lib/copy.ts` (tab CauChu của Sheet ghi đè theo từng cụm xưng hô, 12/12). Cụm lễ (`sep`, `thay`, `cochubac`, `ongba`, cụm mới chỉ có trong Sheet; `CUM` trong xungho.ts) dùng câu lịch sự, không dùng câu đùa, không câu ra lệnh ("nhớ…", "báo…"); ảnh xem trước ghi "Kính mời…" (review hành văn 4/12).
 8. Mọi chuỗi từ Sheet `.normalize('NFC')`. Không `set:html` với dữ liệu khách.
 9. `noindex` (meta + `X-Robots-Tag`); robots.txt **không** Disallow. og:image là JPEG tuyệt đối, không chứa QR/STK.
 10. RSVP **mặc định chưa chọn**; nút Gửi khoá tới khi khách chọn. Nhãn số người là "Số người tham dự" (không dùng "Đi mấy người?"). Tiệc mặn, menu cố định: không gợi ý ăn chay hay chọn món ở bất kỳ đâu.
@@ -50,7 +50,7 @@ HTML ≤ 30KB gzip · font ≤ 80KB · ảnh màn 1 ≤ 150KB (eager) · ảnh c
 ```
 src/
   config/wedding.ts       # tên cặp đôi, ngày, âm lịch (hardcode), venue, giờ, song thân, STK (ô TODO); phim cưới ở tab Config của Sheet
-  config/xungho.ts        # 19 preset: ban, anh, chi, anhchi, em, co, chu, thay, anhle, chile (anh/chị lịch sự: sếp, đồng nghiệp lớn tuổi), khách của bố mẹ (12/12): bac, cau, di, mo, cochu, chuthim (tụi con), ong, ba, ongba (tụi cháu) → { goi, minh, cum }; 7 cụm (CUM: ban, anhchi, em, sep, thay, con, chau; le = câu mặc định lịch sự); tab XungHo trong Sheet gộp đè / thêm mã (mergePresets)
+  config/xungho.ts        # 19 preset: ban, anh, chi, anhchi, em, co, chu, thay, anhle, chile (anh/chị lịch sự: sếp, đồng nghiệp lớn tuổi), khách của bố mẹ (12/12): bac, cau, di, mo, cochu, chuthim (tụi con), ong, ba, ongba (tụi cháu) → { goi, minh, cum }; 7 cụm đặt tên theo khách (CUM: ban, anhchi, em, sep, thay, cochubac, ongba; le = câu mặc định lịch sự); tab XungHo trong Sheet gộp đè / thêm mã (mergePresets)
   lib/guests.ts           # fetch Apps Script lúc build → validate → NFC → handle; không env → fixtures
   lib/copy.ts             # MỌI câu chữ phụ thuộc xưng hô: câu mặc định [thân, lễ] có chỗ điền {goi} {minh}…; tab CauChu ghi đè theo cột cụm (mergeCopy: câu nào xuống nhiều dòng hơn mặc định trên máy nhỏ thì bỏ, đoán bằng lib/font-widths.json + BOX); byeScale
   lib/font-widths.json    # độ rộng chữ (em) Cormorant 500/600/700 + Great Vibes, sinh bằng scripts/font-widths.py; chỉ dùng lúc build
