@@ -13,7 +13,7 @@ const G = `${WEDDING.groom} & ${WEDDING.bride}`;
 
 // câu mặc định [cụm thân, cụm lễ]
 const T = {
-  veilHi: ['thân gửi', 'kính gửi'], // chữ viết tay
+  veilHi: ['thân gửi', 'kính gửi'], // dòng nhỏ trên tên khách ở lớp sương
   ogTitle: [`Gửi {khach} · ${G} cưới rồi!`, `Kính mời {khach} · Thiệp cưới ${G}`], // ảnh xem trước Zalo/Messenger
   dumpNote: ['còn nhiều ảnh lắm, tới tiệc xem nha', 'còn nhiều ảnh lắm, mời {goi} tới tiệc xem ạ'], // chữ viết tay
   s5title: ['Chốt kèo nha!', 'Hồi âm giúp {minh} ạ'],
@@ -34,7 +34,7 @@ const T = {
 } satisfies Record<string, [string, string]>;
 
 type Key = keyof typeof T;
-const HW = new Set<Key>(['veilHi', 'dumpNote', 'boothNote']); // font viết tay chỉ có ký tự trong scripts/hw-chars.txt
+const HW = new Set<Key>(['dumpNote', 'boothNote']); // font viết tay chỉ có ký tự trong scripts/hw-chars.txt
 const HW_SET = new Set(hwChars.replace(/\n/g, ''));
 const EXTRA: Partial<Record<Key, string[]>> = { ogTitle: ['khach'], retry2: ['nguoi', 'sdt'], helpAsk: ['nguoi', 'vai'] };
 const BASE = ['goi', 'Goi', 'GOI', 'minh', 'Minh', 'MINH', 'han'];
@@ -52,7 +52,7 @@ const vars = (p: { goi: string; minh: string }) => ({
 // [font: 0 = Cormorant 500, 1 = 600, 2 = 700, 3 = viết tay; khung (em); số dòng tối đa; giãn chữ (em); in hoa]
 type Box = [number, number, number, number?, 1?];
 const BOX: Partial<Record<Key, Box>> = {
-  veilHi: [3, 7.1, 1], dumpNote: [3, 13.7, 2], // chữ viết tay nối nét, đo lệch hơn: chừa 3%
+  veilHi: [0, 12.9, 1, 0.04], dumpNote: [3, 13.7, 2], // chữ viết tay nối nét, đo lệch hơn: chừa 3%
   // tiêu đề hồi âm: 1 dòng ở máy thấp (≤ 740px, chữ 29px); máy cao hơn chữ 33px, cho xuống 2 dòng vẫn đủ chỗ
   s5title: [2, 10.4, 1], deadline: [0, 17.88, 1], ask: [1, 15.2, 1], yesLabel: [1, 13.44, 1], noLabel: [1, 13.44, 1], noteLabel: [1, 21.71, 2, 0.14, 1],
   // nút Gửi đổi chữ theo trạng thái, chỗ chừa đủ 3 dòng (lỗi lần 2); đã gửi thì có thêm dấu ✓ nên hẹp hơn

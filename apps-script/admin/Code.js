@@ -101,7 +101,7 @@ function ensureXungHo_() {
 // Câu sai chỗ điền hoặc dài quá chỗ trên điện thoại nhỏ thì build bỏ, giữ câu mặc định, ghi lý do ở /cau-chu.txt.
 // Đổi bộ câu trong copy.ts thì sửa CC_ROWS cho khớp (chỉ dùng khi tạo tab lần đầu).
 var CC_ROWS = [
-  ['veilHi', 'Lớp sương lúc mở thiệp: chữ viết tay trên tên khách (chỉ chữ thường)', 'thân gửi', 'kính gửi'],
+  ['veilHi', 'Lớp sương lúc mở thiệp: dòng nhỏ trên tên khách (1 dòng)', 'thân gửi', 'kính gửi'],
   ['ogTitle', 'Ảnh xem trước khi gửi link Zalo/Messenger. {khach} = "anh Tuấn & người thương". Link đã gửi vẫn giữ câu cũ', 'Gửi {khach} · Tiên & Huyền cưới rồi!', 'Kính mời {khach} · Thiệp cưới Tiên & Huyền'],
   ['dumpNote', 'Màn ảnh cưới: câu viết tay dưới ảnh (chỉ chữ thường)', 'còn nhiều ảnh lắm, tới tiệc xem nha', 'còn nhiều ảnh lắm, mời {goi} tới tiệc xem ạ'],
   ['s5title', 'Màn hồi âm: tiêu đề', 'Chốt kèo nha!', 'Hồi âm giúp {minh} ạ'],
