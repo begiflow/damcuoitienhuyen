@@ -16,7 +16,7 @@ const lqip = (await sharp(join(process.cwd(), 'src/assets/photos/01-cover.jpg'))
 <Screen i={0} total={total} label="Bìa" bg={cover} eager lqip={`data:image/webp;base64,${lqip}`} class="cover" bare>
   <!-- gợi ý sang màn sau: mũi tên trắng nhún nhẹ ở mép phải, đúng chỗ chạm -->
   <svg slot="deco" class="nudge bob" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
-  <p class="kicker">Save the date</p>
+  <p class="kicker">Wedding invitation</p>
   <h1 class="names">{WEDDING.groom} <span class="amp">&amp;</span> {WEDDING.bride}</h1>
   <p class="cdate">{WEDDING.dateDots}</p>
 </Screen>
