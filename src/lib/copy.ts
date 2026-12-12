@@ -1,16 +1,17 @@
 // Ghép câu chữ từng màn theo preset xưng hô. Không viết đại từ ở chỗ khác.
-// Mỗi câu có 2 mẫu [thân, lễ]; chỗ điền {goi} {Goi} {GOI} {minh} {Minh} {MINH} {han} lấy theo preset.
-// Tab CauChu trong Sheet ghi đè từng ô lúc build (mergeCopy); ô trống hoặc sai → giữ mẫu dưới đây.
-// Đổi bộ câu ở đây thì đổi cả CC_ROWS + CC_MAX trong apps-script/admin/Code.js (câu điền sẵn + kiểm khi Build lại).
+// Tab CauChu trong Sheet: mỗi cụm xưng hô (xungho.ts CUM) 1 cột câu riêng, ghi đè lúc build (mergeCopy).
+// Ô trống hoặc sai → câu mặc định dưới đây: mẫu [thân, lễ] chọn theo cụm (CUM.le).
+// Chỗ điền {goi} {Goi} {GOI} {minh} {Minh} {MINH} {han} lấy theo mã xưng hô của khách.
+// Đổi bộ câu ở đây thì đổi cả CC_ROWS trong apps-script/admin/Code.js (câu điền sẵn khi tạo tab).
 
 import hwChars from '../../scripts/hw-chars.txt?raw';
 import FW from './font-widths.json';
 import { WEDDING } from '../config/wedding';
-import { PRESETS, type XungHo } from '../config/xungho';
+import { isLe, PRESETS, type Preset, type XungHo } from '../config/xungho';
 
 const G = `${WEDDING.groom} & ${WEDDING.bride}`;
 
-// [thân, lễ]
+// câu mặc định [cụm thân, cụm lễ]
 const T = {
   veilHi: ['thân gửi', 'kính gửi'], // chữ viết tay
   ogTitle: [`Gửi {khach} · ${G} cưới rồi!`, `Kính mời {khach} · Thiệp cưới ${G}`], // ảnh xem trước Zalo/Messenger
@@ -73,36 +74,39 @@ export function byeScale(s: string): number {
   return 0.6;
 }
 
-const OVR: Partial<Record<Key, [string?, string?]>> = {};
+const OVR: Partial<Record<Key, Record<string, string>>> = {}; // câu → cụm → câu trong Sheet
 
-// Tab CauChu: [{ key, than, le }]. Gọi SAU mergePresets (kiểm độ dài theo cả mã mới thêm trong Sheet). Trả cảnh báo cho log build.
+// Tab CauChu: [{ key, <cụm>: câu… }] (API đọc theo dòng tiêu đề; cột khác tên cụm như "câu ở đâu" bỏ qua, dòng key "#" là dòng chú thích).
+// Gọi SAU mergePresets (cụm và chữ gọi lấy cả mã mới thêm trong Sheet). Trả cảnh báo cho log build + /cau-chu.txt.
 export function mergeCopy(rows: unknown): string[] {
-  const warn: string[] = [];
+  const warn: string[] = [], empty = new Set<string>();
   if (!Array.isArray(rows)) return warn;
   rows.forEach((r, i) => {
     const o = (r ?? {}) as Record<string, unknown>;
     const key = String(o.key ?? '').trim() as Key;
-    if (!key) return;
+    if (!key || key.startsWith('#')) return;
     if (!(key in T)) return void warn.push(`tab CauChu dòng ${i + 2}: không có câu "${key}" → bỏ qua`);
     const ok = new Set([...BASE, ...(EXTRA[key] ?? [])]);
-    (['than', 'le'] as const).forEach((col, side) => {
-      const s = String(o[col] ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
-      if (!s) return;
-      const err = checkCell(key, s, side, ok);
-      if (err) warn.push(`tab CauChu dòng ${i + 2} (${key}, cột ${col}): ${err} → dùng câu mặc định`);
-      else (OVR[key] ??= [])[side] = s;
-    });
+    for (const [cum, v] of Object.entries(o)) {
+      if (cum === 'key' || !/^[a-z]{2,12}$/.test(cum)) continue;
+      const s = String(v ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
+      if (!s) continue;
+      const ps = Object.values(PRESETS).filter((p) => p.cum === cum);
+      if (!ps.length) { if (!empty.has(cum)) empty.add(cum), warn.push(`tab CauChu cột "${cum}": chưa có mã nào thuộc cụm này ở tab XungHo (cột cum) → cột này chưa dùng`); continue; }
+      const err = checkCell(key, s, ps, ok);
+      if (err) warn.push(`tab CauChu dòng ${i + 2} (${key}, cụm ${cum}): ${err} → dùng câu mặc định`);
+      else (OVR[key] ??= {})[cum] = s;
+    }
   });
   return warn;
 }
 
-function checkCell(key: Key, s: string, side: number, ok: Set<string>): string {
+function checkCell(key: Key, s: string, ps: Preset[], ok: Set<string>): string {
   const bad = [...s.matchAll(/\{(\w*)\}/g)].map((m) => m[1]).filter((k) => !ok.has(k));
   if (bad.length) return `chỗ điền không có: ${bad.map((k) => `{${k}}`).join(' ')}`;
   if (/[{}]/.test(s.replace(/\{\w+\}/g, ''))) return 'thiếu dấu { hoặc }';
   const sample = { nguoi: WEDDING.helper.name, vai: WEDDING.helper.role, sdt: '0900000000', khach: '' };
-  for (const p of Object.values(PRESETS)) {
-    if (+p.le !== side) continue;
+  for (const p of ps) {
     const t = fill(s, { ...vars(p), ...sample });
     const box = BOX[key];
     if (key === 'bye') { if (byeScale(t) < 0.7) return `tiêu đề với "${p.goi}" phải thu nhỏ quá nhiều mới vừa 2 dòng, viết ngắn lại`; }
@@ -117,14 +121,13 @@ function checkCell(key: Key, s: string, side: number, ok: Set<string>): string {
 export type CopyInput = { xungHo: XungHo; ten?: string; diCung?: string; handle?: string };
 
 export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: CopyInput) {
-  const p = PRESETS[xungHo];
-  const side = p.le ? 1 : 0;
+  const p = PRESETS[xungHo], le = isLe(p);
   const v = vars(p);
-  const t = (k: Key, x: Record<string, string> = {}) => fill(OVR[k]?.[side] ?? T[k][side], { ...v, ...x });
+  const t = (k: Key, x: Record<string, string> = {}) => fill(OVR[k]?.[p.cum] ?? T[k][le ? 1 : 0], { ...v, ...x });
   // Gọi trong câu: bạn bè gọi tên trống, còn lại "anh Tuấn", "cô Hạnh"
   const ai = ten ? (xungHo === 'ban' ? ten : `${p.goi} ${ten}`) : '';
   // Với người lớn, "người thương" thành "gia đình" (thầy Nghiêm & gia đình)
-  const dc = p.le && diCung === 'người thương' ? 'gia đình' : diCung;
+  const dc = le && diCung === 'người thương' ? 'gia đình' : diCung;
   const kem = dc ? ` & ${dc}` : '';
   const GOI = p.goi.toUpperCase();
   return {
@@ -132,7 +135,6 @@ export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: 
     // lớp sương lúc mở thiệp (Story.astro)
     veilHi: t('veilHi'),
     veilTo: (ai || p.goi) + (dc ? ` & ${dc}` : ''), // xuống dòng trước &, không bỏ & lẻ cuối dòng
-    le: p.le,
     // ảnh xem trước Zalo/Messenger: thứ khách thấy đầu tiên. Bản chung (không tên) giữ câu cố định
     ogTitle: ai ? t('ogTitle', { khach: ai + kem }) : `${G} cưới rồi!`,
     ogDescription: `${WEDDING.dateOg} · ${WEDDING.venue.name}`,
@@ -154,7 +156,7 @@ export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: 
     retry2: (n: string, sdt: string) => t('retry2', { nguoi: n, sdt }),
     bye: t('bye').replace(/ (\S+)$/, ' $1'), // không để chữ cuối đứng 1 mình 1 dòng
     s6note: t('s6note'),
-    giftLabel: p.le ? 'MỪNG CƯỚI TỪ XA' : `QUÀ MỪNG (NẾU ${GOI} MUỐN)`, // chỉ đọc cho máy đọc màn hình
+    giftLabel: le ? 'MỪNG CƯỚI TỪ XA' : `QUÀ MỪNG (NẾU ${GOI} MUỐN)`, // chỉ đọc cho máy đọc màn hình
     // số gọi khi lạc đường (Farewell.astro)
     helpAsk: (n: string, r: string) => t('helpAsk', { nguoi: n, vai: r }),
     boothNote: t('boothNote'),

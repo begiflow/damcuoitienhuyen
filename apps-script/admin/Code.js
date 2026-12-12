@@ -48,38 +48,45 @@ function ensureConfig_() {
 // Tab XungHo (12/12): bộ xưng hô thiệp dùng. Build đọc tab này (qua API) và gộp đè lên bộ có sẵn trong code
 // (src/config/xungho.ts), nên sửa chữ gọi / chữ xưng hay thêm mã mới ở đây là đủ, rồi Build lại thiệp.
 var XH_ROWS = [
-  ['ban', 'bạn', 'tụi mình', false, 'Bạn bè (câu thân mật)'],
-  ['anh', 'anh', 'tụi em', false, ''],
-  ['chi', 'chị', 'tụi em', false, ''],
-  ['anhchi', 'anh chị', 'tụi em', false, 'Cặp anh chị, tên ghi "Nam & Thảo"'],
-  ['em', 'em', 'anh chị', false, ''],
-  ['co', 'cô', 'tụi con', true, 'le = TRUE: câu lịch sự có "ạ", không câu đùa'],
-  ['chu', 'chú', 'tụi con', true, ''],
-  ['thay', 'thầy', 'chúng em', true, ''],
-  ['anhle', 'anh', 'tụi em', true, 'Anh cần lịch sự (sếp, đồng nghiệp lớn tuổi)'],
-  ['chile', 'chị', 'tụi em', true, 'Chị cần lịch sự'],
-  ['bac', 'bác', 'tụi con', true, 'Khách của bố mẹ'],
-  ['cau', 'cậu', 'tụi con', true, ''],
-  ['di', 'dì', 'tụi con', true, ''],
-  ['mo', 'mợ', 'tụi con', true, ''],
-  ['cochu', 'cô chú', 'tụi con', true, ''],
-  ['chuthim', 'chú thím', 'tụi con', true, ''],
-  ['ong', 'ông', 'tụi cháu', true, ''],
-  ['ba', 'bà', 'tụi cháu', true, ''],
-  ['ongba', 'ông bà', 'tụi cháu', true, ''],
+  ['ban', 'bạn', 'tụi mình', 'ban', 'Bạn bè'],
+  ['anh', 'anh', 'tụi em', 'anhchi', ''],
+  ['chi', 'chị', 'tụi em', 'anhchi', ''],
+  ['anhchi', 'anh chị', 'tụi em', 'anhchi', 'Cặp anh chị, tên ghi "Nam & Thảo"'],
+  ['em', 'em', 'anh chị', 'em', ''],
+  ['anhle', 'anh', 'tụi em', 'sep', 'Anh cần lịch sự (sếp, đồng nghiệp lớn tuổi)'],
+  ['chile', 'chị', 'tụi em', 'sep', 'Chị cần lịch sự'],
+  ['thay', 'thầy', 'chúng em', 'thay', ''],
+  ['co', 'cô', 'tụi con', 'con', ''],
+  ['chu', 'chú', 'tụi con', 'con', ''],
+  ['bac', 'bác', 'tụi con', 'con', 'Khách của bố mẹ'],
+  ['cau', 'cậu', 'tụi con', 'con', ''],
+  ['di', 'dì', 'tụi con', 'con', ''],
+  ['mo', 'mợ', 'tụi con', 'con', ''],
+  ['cochu', 'cô chú', 'tụi con', 'con', ''],
+  ['chuthim', 'chú thím', 'tụi con', 'con', ''],
+  ['ong', 'ông', 'tụi cháu', 'chau', ''],
+  ['ba', 'bà', 'tụi cháu', 'chau', ''],
+  ['ongba', 'ông bà', 'tụi cháu', 'chau', ''],
 ];
+
+// Tab bản đầu (12/12: cột le ở XungHo, 2 cột thân / lịch sự ở CauChu) đổi tên thành "… (cũ)" để tạo lại tab mới; chép tay câu đã sửa nếu có.
+function cu_(book, name, cell, old) {
+  var sh = book.getSheetByName(name);
+  if (sh && String(sh.getRange(cell).getValue()).trim() === old) sh.setName(name + ' (cũ)');
+}
 
 /** Tạo tab XungHo nếu chưa có (không đụng tab đã có), kèm danh sách chọn cho cột xungHo ở Guests (chỉ cảnh báo, không chặn). */
 function ensureXungHo_() {
   var book = SpreadsheetApp.getActive();
+  cu_(book, 'XungHo', 'D1', 'le');
   if (book.getSheetByName('XungHo')) return;
   var sh = book.insertSheet('XungHo');
-  sh.getRange(1, 1, 1, 5).setValues([['ma', 'goi', 'minh', 'le', 'ghi chú']]).setFontWeight('bold');
+  sh.getRange(1, 1, 1, 5).setValues([['ma', 'goi', 'minh', 'cum', 'ghi chú']]).setFontWeight('bold');
   sh.getRange(2, 1, XH_ROWS.length, 5).setValues(XH_ROWS);
-  sh.getRange(2, 4, 200, 1).insertCheckboxes();
   sh.setFrozenRows(1);
   sh.getRange(1, 7, 6, 1).setValues([['ma: chữ a-z không dấu, ghi vào cột xungHo của tab Guests'], ['goi: chữ gọi khách ("bác" → "Bác tới được không ạ?")'],
-    ['minh: chữ cô dâu chú rể tự xưng ("tụi con")'], ['le: tích = câu lịch sự có "ạ", không câu đùa'], ['Sửa xong bấm Build lại thiệp.'], ['Dòng sai (ma có dấu, ô trống) bị bỏ qua.']]);
+    ['minh: chữ cô dâu chú rể tự xưng ("tụi con")'], ['cum: cụm câu chữ = tên 1 cột ở tab CauChu (con, chau…); muốn câu riêng thì đặt cụm mới và thêm cột đó ở CauChu'],
+    ['Sửa xong bấm Build lại thiệp.'], ['Dòng sai (ma có dấu, ô trống) bị bỏ qua.']]);
   var g = book.getSheetByName('Guests');
   if (!g) return;
   var c = g.getRange(1, 1, 1, g.getLastColumn()).getValues()[0].map(String).indexOf('xungHo');
@@ -88,8 +95,9 @@ function ensureXungHo_() {
   g.getRange(2, c + 1, Math.max(1, g.getMaxRows() - 1), 1).setDataValidation(rule);
 }
 
-// Tab CauChu (12/12): câu chữ từng màn, 2 kiểu: thân (bạn bè) / lịch sự (người lớn, mã có tích le ở tab XungHo).
+// Tab CauChu (12/12): câu chữ từng màn, mỗi cụm xưng hô 1 cột (cụm của từng mã ở cột cum tab XungHo).
 // Build đọc tab này (qua API) và dùng thay câu mặc định trong code (src/lib/copy.ts). Ô trống = câu mặc định.
+// CC_ROWS: [key, câu ở đâu, câu mặc định cụm thân, câu mặc định cụm lễ]; CUM_COLS: cụm, các mã trong cụm, lễ?
 // Câu sai chỗ điền hoặc dài quá chỗ trên điện thoại nhỏ thì build bỏ, giữ câu mặc định, ghi lý do ở /cau-chu.txt.
 // Đổi bộ câu trong copy.ts thì sửa CC_ROWS cho khớp (chỉ dùng khi tạo tab lần đầu).
 var CC_ROWS = [
@@ -113,17 +121,26 @@ var CC_ROWS = [
   ['helpAsk', 'Màn cuối: dòng gọi khi lạc đường, số điện thoại tự nối sau. {nguoi} ({vai}) = Mai (bạn cô dâu)', 'Lạc đường? Gọi {nguoi} ({vai}):', 'Cần chỉ đường, {goi} gọi {nguoi} ({vai}) ạ:'],
 ];
 
+var CUM_COLS = [
+  ['ban', 'bạn', false], ['anhchi', 'anh, chị, anh chị', false], ['em', 'em', false], ['sep', 'anh, chị lịch sự (sếp…)', true],
+  ['thay', 'thầy', true], ['con', 'cô, chú, bác, cậu, dì, mợ, cô chú, chú thím', true], ['chau', 'ông, bà, ông bà', true],
+];
+
 function ensureCauChu_() {
   var book = SpreadsheetApp.getActive();
+  cu_(book, 'CauChu', 'C1', 'thân (bạn bè)');
   if (book.getSheetByName('CauChu')) return;
-  var sh = book.insertSheet('CauChu');
-  sh.getRange(1, 1, 1, 4).setValues([['key', 'câu ở đâu', 'thân (bạn bè)', 'lịch sự (người lớn)']]).setFontWeight('bold');
-  sh.getRange(2, 1, CC_ROWS.length, 4).setNumberFormat('@').setValues(CC_ROWS).setWrap(true).setVerticalAlignment('top');
-  sh.setFrozenRows(1);
-  sh.setColumnWidth(1, 90).setColumnWidth(2, 240).setColumnWidths(3, 2, 300);
-  sh.getRange(1, 6, 6, 1).setValues([['Sửa cột C, D rồi bấm Build lại thiệp. Ô trống = câu mặc định. Không sửa cột key.'],
+  var sh = book.insertSheet('CauChu'), n = CUM_COLS.length;
+  var rows = [['key', 'câu ở đâu'].concat(CUM_COLS.map(function (c) { return c[0]; })), ['#', 'cụm gồm (tab XungHo, cột cum)'].concat(CUM_COLS.map(function (c) { return c[1]; }))]
+    .concat(CC_ROWS.map(function (r) { return [r[0], r[1]].concat(CUM_COLS.map(function (c) { return c[2] ? r[3] : r[2]; })); }));
+  sh.getRange(1, 1, rows.length, n + 2).setNumberFormat('@').setValues(rows).setWrap(true).setVerticalAlignment('top');
+  sh.getRange(1, 1, 2, n + 2).setFontWeight('bold');
+  sh.setFrozenRows(2);
+  sh.setColumnWidth(1, 90).setColumnWidth(2, 220).setColumnWidths(3, n, 220);
+  // ghi chú dưới bảng, ở cột B (cột key trống nên build bỏ qua); bên phải để trống cho cột cụm mới
+  sh.getRange(rows.length + 2, 2, 6, 1).setValues([['Mỗi cột 1 cụm xưng hô. Sửa câu rồi bấm Build lại thiệp. Ô trống = câu mặc định. Không sửa cột key và dòng 1.'],
     ['Chỗ điền: {goi} chữ gọi khách (anh, cô, chú thím…), {Goi} viết hoa chữ đầu, {GOI} in hoa'], ['{minh} chữ tự xưng (tụi mình, tụi con…), {Minh}, {MINH}; {han} hạn hồi âm'],
-    ['Cột lịch sự: dùng cho xưng hô có tích le (tab XungHo). Không câu đùa, không câu ra lệnh.'],
+    ['Cần câu riêng cho 1 xưng hô: thêm cột mới (tên a-z không dấu, vd. ngoai), rồi ở tab XungHo đổi cột cum của mã đó thành tên cột mới.'],
     ['Câu dài hơn chỗ trên điện thoại nhỏ, gõ sai chỗ điền, chữ hoa trong câu viết tay: build bỏ câu đó, giữ câu mặc định.'],
     ['Câu bị bỏ và lý do: mở tienhuyen.online/cau-chu.txt sau khi thiệp cập nhật.']]);
 }

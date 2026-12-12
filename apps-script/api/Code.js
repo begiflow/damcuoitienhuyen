@@ -20,7 +20,7 @@ function doGet(e) {
   if (p.action !== 'guests') return json_({ ok: false, error: 'bad_action' });
   var token = prop_('TOKEN');
   if (!token || p.token !== token) return json_({ ok: false, error: 'unauthorized' });
-  return json_({ ok: true, guests: readGuests_(), config: readConfig_(), xungHo: readXungHo_(), cauChu: readCauChu_() });
+  return json_({ ok: true, guests: readGuests_(), config: readConfig_(), xungHo: readTab_('XungHo'), cauChu: readTab_('CauChu') });
 }
 
 function doPost(e) {
@@ -97,17 +97,14 @@ function readConfig_() {
 }
 
 // Tab XungHo (ma | goi | minh | le), 12/12: sửa/thêm xưng hô không cần sửa code. Build gộp đè lên bộ có sẵn trong code.
-function readXungHo_() {
-  var sh = book_().getSheetByName('XungHo');
+// Tab XungHo (ma | goi | minh | cum) và CauChu (key | câu ở đâu | <cụm>…): mỗi dòng thành 1 object theo dòng tiêu đề,
+// nên thêm cột (cụm mới) trong Sheet không cần sửa hay deploy lại API.
+function readTab_(name) {
+  var sh = book_().getSheetByName(name);
   if (!sh || sh.getLastRow() < 2) return [];
-  return sh.getRange(2, 1, sh.getLastRow() - 1, 4).getDisplayValues().map(function (r) { return { ma: r[0], goi: r[1], minh: r[2], le: r[3] }; });
-}
-
-// Tab CauChu: key | câu ở đâu | thân | lễ (cột B chỉ để người đọc)
-function readCauChu_() {
-  var sh = book_().getSheetByName('CauChu');
-  if (!sh || sh.getLastRow() < 2) return [];
-  return sh.getRange(2, 1, sh.getLastRow() - 1, 4).getDisplayValues().map(function (r) { return { key: r[0], than: r[2], le: r[3] }; });
+  var v = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getDisplayValues();
+  var head = v.shift().map(function (h) { return String(h).trim(); });
+  return v.map(function (r) { var o = {}; head.forEach(function (h, c) { if (h) o[h] = r[c]; }); return o; });
 }
 
 function book_() { return SpreadsheetApp.openById(prop_('SHEET_ID')); }

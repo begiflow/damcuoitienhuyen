@@ -74,26 +74,21 @@ Hai file: **file danh sách cũ** (các tab "Khách …" mỗi người tự nh�
 
 ### 2.1 Bộ xưng hô (`src/config/xungho.ts`)
 
-| `xungHo` | Gọi khách | Tự xưng | Lễ (`ạ`) | Ví dụ |
+| `xungHo` | Gọi khách | Tự xưng | Cụm (cột câu chữ) | Ví dụ |
 |---|---|---|---|---|
-| `ban` | bạn | tụi mình | – | "Bạn tới được không?" |
-| `anh` | anh | tụi em | – | "HẸN GẶP ANH TỐI 23.01!" |
-| `chi` | chị | tụi em | – | "Chị tới được không?" |
-| `anhchi` | anh chị | tụi em | – | "Nhắn gì cho tụi em?" |
-| `em` | em | anh chị | – | "ANH CHỊ CƯỚI RỒI!" |
-| `co` | cô | tụi con | ✅ | "Cô tới được không ạ?" |
-| `chu` | chú | tụi con | ✅ | "Hồi âm giúp tụi con ạ" |
-| `thay` | thầy | chúng em | ✅ | "Thầy tới được không ạ?" |
-| `anhle` / `chile` | anh / chị | tụi em | ✅ | anh chị cần lịch sự (sếp, đồng nghiệp lớn tuổi) |
-| `bac` · `cau` · `di` · `mo` | bác · cậu · dì · mợ | tụi con | ✅ | "Bác tới được không ạ?" (12/12, khách của bố mẹ) |
-| `cochu` · `chuthim` | cô chú · chú thím | tụi con | ✅ | "MONG ĐƯỢC ĐÓN CÔ CHÚ TỐI 23.01" |
-| `ong` · `ba` · `ongba` | ông · bà · ông bà | tụi cháu | ✅ | "Hồi âm giúp tụi cháu ạ" |
+| `ban` | bạn | tụi mình | `ban` | "Bạn tới được không?" |
+| `anh` · `chi` · `anhchi` | anh · chị · anh chị | tụi em | `anhchi` | "HẸN GẶP ANH TỐI 23.01!" |
+| `em` | em | anh chị | `em` | "ANH CHỊ CƯỚI RỒI!" |
+| `anhle` / `chile` | anh / chị | tụi em | `sep` (lễ) | anh chị cần lịch sự (sếp, đồng nghiệp lớn tuổi) |
+| `thay` | thầy | chúng em | `thay` (lễ) | "Thầy tới được không ạ?" |
+| `co` · `chu` · `bac` · `cau` · `di` · `mo` · `cochu` · `chuthim` | cô · chú · bác · cậu · dì · mợ · cô chú · chú thím | tụi con | `con` (lễ) | "Bác tới được không ạ?" (bác… chú thím: 12/12, khách của bố mẹ) |
+| `ong` · `ba` · `ongba` | ông · bà · ông bà | tụi cháu | `chau` (lễ) | "Hồi âm giúp tụi cháu ạ" |
 
-**Tab `XungHo`** (12/12, admin tự tạo khi mở Sheet): `ma | goi | minh | le | ghi chú`, sẵn đủ bảng trên. Sửa chữ gọi / chữ xưng / lễ, hoặc thêm mã mới (a-z, 2–12 ký tự) rồi **Build lại**: build đọc qua API, gộp đè lên bộ trong code; dòng sai bị bỏ qua (log build). Cột `xungHo` ở Guests có danh sách chọn từ tab này (chỉ cảnh báo). Menu **Đoán xưng hô cho dòng còn trống**: điền `xungHo` + tên gọi theo chữ đầu tên gốc ("Bác Ba" → `bac`, "Ba").
+**Tab `XungHo`** (12/12, admin tự tạo khi mở Sheet): `ma | goi | minh | cum | ghi chú`, sẵn đủ bảng trên. Sửa chữ gọi / chữ xưng / cụm, hoặc thêm mã mới (a-z, 2–12 ký tự) rồi **Build lại**: build đọc qua API, gộp đè lên bộ trong code; dòng sai bị bỏ qua (log build + `/cau-chu.txt`). Cột `xungHo` ở Guests có danh sách chọn từ tab này (chỉ cảnh báo). Menu **Đoán xưng hô cho dòng còn trống**: điền `xungHo` + tên gọi theo chữ đầu tên gốc ("Bác Ba" → `bac`, "Ba").
 
-**Tab `CauChu`** (12/12, admin tự tạo khi mở Sheet, điền sẵn câu hiện tại): `key | câu ở đâu | thân | lễ`, 18 câu (lời gửi trên sương, ảnh xem trước, câu dưới ảnh cưới, màn hồi âm + các trạng thái nút Gửi, màn cuối). Chỗ điền `{goi} {Goi} {GOI} {minh} {Minh} {MINH} {han}` (+ `{khach}` ở ảnh xem trước, `{nguoi} {sdt}` / `{nguoi} {vai}` ở 2 câu nhờ hỗ trợ). Ô trống = câu mặc định trong `lib/copy.ts`. Build kiểm từng ô với mọi mã xưng hô cùng kiểu: sai chỗ điền, chữ hoa trong câu viết tay (font viết tay chỉ có chữ thường), hay **xuống nhiều dòng hơn câu mặc định trên điện thoại nhỏ** (đoán bằng bảng độ rộng chữ `lib/font-widths.json`, khung chữ đo ở máy 360–430px) thì bỏ, giữ câu mặc định; lý do ghi ở `/cau-chu.txt` (không có dữ liệu khách). Tiêu đề màn cuối dài thì tự thu nhỏ vừa 2 dòng (`byeScale`). Không ảnh hưởng tốc độ: chỉ đọc lúc build.
+**Tab `CauChu`** (12/12, admin tự tạo khi mở Sheet, điền sẵn câu hiện tại): `key | câu ở đâu | ban | anhchi | em | sep | thay | con | chau`, dòng 2 (`#`) ghi cụm gồm những ai; **mỗi cụm xưng hô 1 cột câu riêng** (chủ thiệp yêu cầu 12/12, bỏ 2 cột thân / lịch sự). 18 câu (lời gửi trên sương, ảnh xem trước, câu dưới ảnh cưới, màn hồi âm + các trạng thái nút Gửi, màn cuối). Chỗ điền `{goi} {Goi} {GOI} {minh} {Minh} {MINH} {han}` (+ `{khach}` ở ảnh xem trước, `{nguoi} {sdt}` / `{nguoi} {vai}` ở 2 câu nhờ hỗ trợ). Cần câu riêng cho 1 xưng hô: thêm cột tên mới (a-z) rồi đổi cột `cum` của mã đó ở tab XungHo. Ô trống = câu mặc định trong `lib/copy.ts` (mẫu thân cho cụm `ban`/`anhchi`/`em`, mẫu lễ cho các cụm còn lại và cụm mới). Build kiểm từng ô với mọi mã trong cụm: sai chỗ điền, chữ hoa trong câu viết tay (font viết tay chỉ có chữ thường), hay **xuống nhiều dòng hơn câu mặc định trên điện thoại nhỏ** (đoán bằng bảng độ rộng chữ `lib/font-widths.json`, khung chữ đo ở máy 360–430px) thì bỏ, giữ câu mặc định; lý do ghi ở `/cau-chu.txt` (không có dữ liệu khách). Tiêu đề màn cuối dài thì tự thu nhỏ vừa 2 dòng (`byeScale`). Không ảnh hưởng tốc độ: chỉ đọc lúc build. API đọc 2 tab theo dòng tiêu đề nên thêm cột không cần deploy lại API.
 
-Các chỗ đổi theo xưng hô: tiêu đề màn 1 ("TỤI MÌNH/TỤI EM… CƯỚI RỒI!"), dòng viết tay màn 1 + 2, tiêu đề + câu hỏi + hạn trả lời + nút + ô nhắn ở màn 5, tiêu đề + dòng viết tay + nút quà ở màn 6, lời cảm ơn sau khi gửi, og:title, tin nhắn Zalo. Preset có lễ (`co`, `chu`, `thay`, `anhle`, `chile`, các xưng hô với người lớn ở trên và mọi mã có `le` trong tab XungHo) dùng câu chữ lịch sự, bỏ các câu đùa ("chốt kèo", "bụng đói").
+Các chỗ đổi theo xưng hô: tiêu đề màn 1 ("TỤI MÌNH/TỤI EM… CƯỚI RỒI!"), dòng viết tay màn 1 + 2, tiêu đề + câu hỏi + hạn trả lời + nút + ô nhắn ở màn 5, tiêu đề + dòng viết tay + nút quà ở màn 6, lời cảm ơn sau khi gửi, og:title, tin nhắn Zalo. Cụm lễ (`sep`, `thay`, `con`, `chau` và cụm mới chỉ có trong Sheet) dùng câu chữ lịch sự, bỏ các câu đùa ("chốt kèo", "bụng đói").
 
 ### Tab `Config` (admin tự tạo khi mở Sheet)
 
