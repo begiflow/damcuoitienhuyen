@@ -12,6 +12,8 @@ import FW from './fireworks.json';
 interface Props { c: Copy; i: number; total: number; showGift: boolean; phone: string }
 const { c, i, total, showGift, phone } = Astro.props;
 const h = WEDDING.helper;
+// Xưng hô dài ("chú thím", mã mới trong tab XungHo) làm tiêu đề 3 dòng, đẩy câu phụ xuống đè pháo hoa: > 30 ký tự thì thu nhỏ để giữ 2 dòng
+const byeK = c.bye.length > 30 ? +(28.5 / c.bye.length).toFixed(3) : 0;
 // Pháo hoa (9/12): pháo hoa vẽ sẵn trong tranh được tách thành từng mảnh sáng (scripts/fireworks.py), xếp chung 1 tấm.
 // Mỗi mảnh đặt đúng chỗ cũ trên tranh (% theo khung tranh), cộng sáng lên tranh → đứng yên = tranh gốc; CSS cho nổ lần lượt.
 const sheet = await getImage({ src: fwPng, format: 'webp', quality: 80 });
@@ -34,7 +36,7 @@ const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
       </div>
     ))}
   </div>
-  <h2 class="bye">{c.bye}</h2>
+  <h2 class="bye" style={byeK ? `--k:${byeK}` : undefined}>{c.bye}</h2>
   <p class="s6note">{c.s6note}</p>
   <div class="booth">
     <div class="booth-in">

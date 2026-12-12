@@ -2,7 +2,7 @@
  * API thiệp cưới (Web app, Execute as: Me, Who has access: Anyone).
  * Script Properties: SHEET_ID (ID file Google Sheet), TOKEN (chuỗi bí mật, trùng SHEET_TOKEN trên Cloudflare).
  *
- * GET  ?action=guests&token=…              → build đọc danh sách khách (không trả sdt, nhom) + tab Config
+ * GET  ?action=guests&token=…              → build đọc danh sách khách (không trả sdt, nhom) + tab Config + tab XungHo
  * POST {action:"rsvp", guestID, attending, soNguoi, ghiChu}   (text/plain)
  * POST {action:"view", guestID}                               (sendBeacon)
  *
@@ -20,7 +20,7 @@ function doGet(e) {
   if (p.action !== 'guests') return json_({ ok: false, error: 'bad_action' });
   var token = prop_('TOKEN');
   if (!token || p.token !== token) return json_({ ok: false, error: 'unauthorized' });
-  return json_({ ok: true, guests: readGuests_(), config: readConfig_() });
+  return json_({ ok: true, guests: readGuests_(), config: readConfig_(), xungHo: readXungHo_() });
 }
 
 function doPost(e) {
@@ -94,6 +94,13 @@ function readConfig_() {
     if (CONFIG_KEYS.indexOf(k) >= 0) out[k] = String(r[1]).trim();
   });
   return out;
+}
+
+// Tab XungHo (ma | goi | minh | le), 12/12: sửa/thêm xưng hô không cần sửa code. Build gộp đè lên bộ có sẵn trong code.
+function readXungHo_() {
+  var sh = book_().getSheetByName('XungHo');
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 4).getDisplayValues().map(function (r) { return { ma: r[0], goi: r[1], minh: r[2], le: r[3] }; });
 }
 
 function book_() { return SpreadsheetApp.openById(prop_('SHEET_ID')); }

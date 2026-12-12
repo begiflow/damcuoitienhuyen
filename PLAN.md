@@ -83,9 +83,15 @@ Hai file: **file danh sách cũ** (các tab "Khách …" mỗi người tự nh�
 | `em` | em | anh chị | – | "ANH CHỊ CƯỚI RỒI!" |
 | `co` | cô | tụi con | ✅ | "Cô tới được không ạ?" |
 | `chu` | chú | tụi con | ✅ | "Hồi âm giúp tụi con ạ" |
-| `thay` | thầy | tụi em | ✅ | "Thầy tới được không ạ?" |
+| `thay` | thầy | chúng em | ✅ | "Thầy tới được không ạ?" |
+| `anhle` / `chile` | anh / chị | tụi em | ✅ | anh chị cần lịch sự (sếp, đồng nghiệp lớn tuổi) |
+| `bac` · `cau` · `di` · `mo` | bác · cậu · dì · mợ | tụi con | ✅ | "Bác tới được không ạ?" (12/12, khách của bố mẹ) |
+| `cochu` · `chuthim` | cô chú · chú thím | tụi con | ✅ | "MONG ĐƯỢC ĐÓN CÔ CHÚ TỐI 23.01" |
+| `ong` · `ba` · `ongba` | ông · bà · ông bà | tụi cháu | ✅ | "Hồi âm giúp tụi cháu ạ" |
 
-Các chỗ đổi theo xưng hô: tiêu đề màn 1 ("TỤI MÌNH/TỤI EM… CƯỚI RỒI!"), dòng viết tay màn 1 + 2, tiêu đề + câu hỏi + hạn trả lời + nút + ô nhắn ở màn 5, tiêu đề + dòng viết tay + nút quà ở màn 6, lời cảm ơn sau khi gửi, og:title, tin nhắn Zalo. Preset có lễ (`co`, `chu`, `thay`) dùng câu chữ lịch sự, bỏ các câu đùa ("chốt kèo", "bụng đói").
+**Tab `XungHo`** (12/12, admin tự tạo khi mở Sheet): `ma | goi | minh | le | ghi chú`, sẵn đủ bảng trên. Sửa chữ gọi / chữ xưng / lễ, hoặc thêm mã mới (a-z, 2–12 ký tự) rồi **Build lại**: build đọc qua API, gộp đè lên bộ trong code; dòng sai bị bỏ qua (log build). Cột `xungHo` ở Guests có danh sách chọn từ tab này (chỉ cảnh báo). Câu chữ vẫn cố định 2 kiểu thân / lễ (`lib/copy.ts`), chỉ thay chữ gọi và chữ xưng. Menu **Đoán xưng hô cho dòng còn trống**: điền `xungHo` + tên gọi theo chữ đầu tên gốc ("Bác Ba" → `bac`, "Ba"). Tiêu đề màn cuối dài hơn 30 ký tự (xưng hô dài) tự thu nhỏ để giữ 2 dòng.
+
+Các chỗ đổi theo xưng hô: tiêu đề màn 1 ("TỤI MÌNH/TỤI EM… CƯỚI RỒI!"), dòng viết tay màn 1 + 2, tiêu đề + câu hỏi + hạn trả lời + nút + ô nhắn ở màn 5, tiêu đề + dòng viết tay + nút quà ở màn 6, lời cảm ơn sau khi gửi, og:title, tin nhắn Zalo. Preset có lễ (`co`, `chu`, `thay`, `anhle`, `chile`, các xưng hô với người lớn ở trên và mọi mã có `le` trong tab XungHo) dùng câu chữ lịch sự, bỏ các câu đùa ("chốt kèo", "bụng đói").
 
 ### Tab `Config` (admin tự tạo khi mở Sheet)
 

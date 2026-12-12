@@ -15,10 +15,12 @@ var CONFIG_ROWS = [
 
 function onOpen() {
   ensureConfig_();
+  ensureXungHo_();
   SpreadsheetApp.getUi()
     .createMenu('Thiệp cưới')
     .addItem('Cập nhật khách từ danh sách cũ', 'syncGuests')
     .addItem('Sinh guestID cho dòng trống', 'generateIds')
+    .addItem('Đoán xưng hô cho dòng còn trống', 'doanXungHo')
     .addItem('Build lại thiệp', 'rebuild')
     .addItem('Tạo / cập nhật tab TongHopHoiAm', 'tongHop')
     .addToUi();
@@ -40,6 +42,74 @@ function ensureConfig_() {
     sh.getRange(r, 2).setNumberFormat('@'); // dạng chữ: giữ số 0 đầu của số điện thoại
     sh.getRange(r, 1, 1, 3).setValues([row]);
   });
+}
+
+// Tab XungHo (12/12): bộ xưng hô thiệp dùng. Build đọc tab này (qua API) và gộp đè lên bộ có sẵn trong code
+// (src/config/xungho.ts), nên sửa chữ gọi / chữ xưng hay thêm mã mới ở đây là đủ, rồi Build lại thiệp.
+var XH_ROWS = [
+  ['ban', 'bạn', 'tụi mình', false, 'Bạn bè (câu thân mật)'],
+  ['anh', 'anh', 'tụi em', false, ''],
+  ['chi', 'chị', 'tụi em', false, ''],
+  ['anhchi', 'anh chị', 'tụi em', false, 'Cặp anh chị, tên ghi "Nam & Thảo"'],
+  ['em', 'em', 'anh chị', false, ''],
+  ['co', 'cô', 'tụi con', true, 'le = TRUE: câu lịch sự có "ạ", không câu đùa'],
+  ['chu', 'chú', 'tụi con', true, ''],
+  ['thay', 'thầy', 'chúng em', true, ''],
+  ['anhle', 'anh', 'tụi em', true, 'Anh cần lịch sự (sếp, đồng nghiệp lớn tuổi)'],
+  ['chile', 'chị', 'tụi em', true, 'Chị cần lịch sự'],
+  ['bac', 'bác', 'tụi con', true, 'Khách của bố mẹ'],
+  ['cau', 'cậu', 'tụi con', true, ''],
+  ['di', 'dì', 'tụi con', true, ''],
+  ['mo', 'mợ', 'tụi con', true, ''],
+  ['cochu', 'cô chú', 'tụi con', true, ''],
+  ['chuthim', 'chú thím', 'tụi con', true, ''],
+  ['ong', 'ông', 'tụi cháu', true, ''],
+  ['ba', 'bà', 'tụi cháu', true, ''],
+  ['ongba', 'ông bà', 'tụi cháu', true, ''],
+];
+
+/** Tạo tab XungHo nếu chưa có (không đụng tab đã có), kèm danh sách chọn cho cột xungHo ở Guests (chỉ cảnh báo, không chặn). */
+function ensureXungHo_() {
+  var book = SpreadsheetApp.getActive();
+  if (book.getSheetByName('XungHo')) return;
+  var sh = book.insertSheet('XungHo');
+  sh.getRange(1, 1, 1, 5).setValues([['ma', 'goi', 'minh', 'le', 'ghi chú']]).setFontWeight('bold');
+  sh.getRange(2, 1, XH_ROWS.length, 5).setValues(XH_ROWS);
+  sh.getRange(2, 4, 200, 1).insertCheckboxes();
+  sh.setFrozenRows(1);
+  sh.getRange(1, 7, 6, 1).setValues([['ma: chữ a-z không dấu, ghi vào cột xungHo của tab Guests'], ['goi: chữ gọi khách ("bác" → "Bác tới được không ạ?")'],
+    ['minh: chữ cô dâu chú rể tự xưng ("tụi con")'], ['le: tích = câu lịch sự có "ạ", không câu đùa'], ['Sửa xong bấm Build lại thiệp.'], ['Dòng sai (ma có dấu, ô trống) bị bỏ qua.']]);
+  var g = book.getSheetByName('Guests');
+  if (!g) return;
+  var c = g.getRange(1, 1, 1, g.getLastColumn()).getValues()[0].map(String).indexOf('xungHo');
+  if (c < 0) return;
+  var rule = SpreadsheetApp.newDataValidation().requireValueInRange(sh.getRange('A2:A'), true).setAllowInvalid(true).build();
+  g.getRange(2, c + 1, Math.max(1, g.getMaxRows() - 1), 1).setDataValidation(rule);
+}
+
+/** Điền xưng hô + tên gọi cho dòng có cột xungHo còn trống, theo chữ đầu tên gốc ("Bác Ba" → bac, "Ba").
+ *  Chỉ dòng có chữ đầu nhận ra được; ô ten chỉ đổi khi đang trống hoặc còn nguyên tên gốc. Không đụng dòng đã có xưng hô. */
+function doanXungHo() {
+  var g = SpreadsheetApp.getActive().getSheetByName('Guests');
+  var head = g.getRange(1, 1, 1, g.getLastColumn()).getValues()[0].map(String);
+  var cX = head.indexOf('xungHo'), cT = head.indexOf('ten'), cG = head.indexOf('tenGoc');
+  if (cX < 0 || cT < 0 || cG < 0) throw new Error('Tab Guests thiếu cột xungHo, ten hoặc tenGoc');
+  var n = g.getLastRow() - 1;
+  if (n < 1) return;
+  var data = g.getRange(2, 1, n, head.length).getValues(), done = [];
+  data.forEach(function (r) {
+    var goc = nfc_(r[cG]);
+    if (nfc_(r[cX]) || !goc) return;
+    var p = prefix_(goc);
+    if (!p[0]) return;
+    r[cX] = p[0];
+    if (!nfc_(r[cT]) || nfc_(r[cT]) === goc) r[cT] = clean_(p[1])[0] || goc;
+    done.push('• ' + goc + ' → ' + p[0] + ', tên gọi "' + r[cT] + '"');
+  });
+  g.getRange(2, cX + 1, n, 1).setValues(data.map(function (r) { return [r[cX]]; }));
+  g.getRange(2, cT + 1, n, 1).setValues(data.map(function (r) { return [r[cT]]; }));
+  SpreadsheetApp.getUi().alert('Đoán xưng hô', done.length ? 'Đã điền ' + done.length + ' dòng:\n' + done.slice(0, 40).join('\n') + (done.length > 40 ? '\n…' : '') +
+    '\n\nDòng còn trống là tên không có chữ gọi ở đầu (vd. "Gđ…", "Lan"): điền tay mã trong tab XungHo.' : 'Không có dòng nào đoán được.', SpreadsheetApp.getUi().ButtonSet.OK);
 }
 
 /** Chỉ điền ô guestID đang trống. Không bao giờ sửa ID đã có (link đã gửi sẽ chết). */
@@ -278,6 +348,10 @@ var F_NAMES = 'loan dung diệp oanh liên tuyền như yến nhị vi hoa hân 
 var M_NAMES = 'tiễn tài cường công kha hùng tiến thành dũng huy thạnh nam vinh thạch thọ thân hiếu quang khoa thắng tuấn khôi tân phát lập thịnh'.split(' ');
 var M_MID = ['văn', 'quốc', 'mạnh', 'tuấn', 'vinh', 'phong', 'đức', 'hữu', 'công'];
 var PREFIX = [
+  // khách của bố mẹ (12/12); "Cô chú", "Chú thím", "Ông bà" đứng trước "Cô", "Chú", "Ông"
+  [/^(?:Cô chú|cô chú)\s+/, 'cochu'], [/^(?:Chú thím|chú thím)\s+/, 'chuthim'], [/^(?:Ông bà|ông bà)\s+/, 'ongba'],
+  [/^(?:Ông|ông)\s+/, 'ong'], [/^(?:Bà|bà)\s+/, 'ba'], [/^(?:Bác|bác)\s+/, 'bac'], [/^(?:Cậu|cậu)\s+/, 'cau'],
+  [/^(?:Dì|dì|Gì|gì)\s+/, 'di'], [/^(?:Mợ|mợ)\s+/, 'mo'],
   [/^[Bb]ạn thân\s+/, 'ban'], [/^[Bb]ạn\s+/, 'ban'],
   [/^(?:Anh|anh|A|a)\.?\s+/, 'anh'], [/^[Aa]\.(?=\S)/, 'anh'], [/^a(?=[A-ZĐ])/, 'anh'],
   [/^(?:Chị|chị|C|c)\.?\s+/, 'chi'], [/^[Cc]\.(?=\S)/, 'chi'], [/^c(?=[A-ZĐ])/, 'chi'],
@@ -292,7 +366,7 @@ function dongMoi_(s, who, kenh) {
   var raw = s.ten, low = raw.toLowerCase(), flags = [], x = '', ten = raw;
   if (/^khách \d+$/.test(low)) { kenh = ''; flags.push('tên tạm'); }
   else if (ELDER.test(low) || who === 'Mẹ Hoa' || who === 'Mẹ Dung') {
-    if (!ELDER.test(low)) { var p0 = prefix_(raw); x = p0[0]; ten = clean_(p0[1])[0]; }
+    var p0 = prefix_(raw); x = p0[0]; ten = clean_(p0[1])[0] || raw; // 12/12: bác, cậu, dì, ông bà… đã có xưng hô
     if (kenh === 'online' && !x) flags.push('danh xưng chưa có preset');
   } else if (/\+| - /.test(raw)) {
     var names = raw.replace(/^[Bb]ạn( thân)?\s+/, '').split(/\s*(?:\+| - |,)\s*/).filter(String).map(function (p) {

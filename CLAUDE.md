@@ -13,7 +13,7 @@ Thiết kế: **6 màn kiểu story** (xem PLAN §4, mockup: `design/story-mocku
 4. URL khách trả **200 trực tiếp**: `build.format: 'file'`, `trailingSlash: 'never'`. Không đưa tên hay xưng hô lên query param.
 5. Build output không chứa `sdt`, `nhom` hay cột nội bộ. QR/STK chỉ render khi `showGift === true`.
 6. **guestID bất biến.** Không viết code đổi/sinh lại guestID đã có.
-7. **Không hardcode đại từ.** Mọi câu chữ hướng tới khách đi qua preset trong `src/config/xungho.ts` (`goi`, `minh`, `le`). Preset có lễ (`co`, `chu`, `thay`, `anhle`, `chile`) dùng câu lịch sự, không dùng câu đùa, không câu ra lệnh ("nhớ…", "báo…"); ảnh xem trước ghi "Kính mời…" (review hành văn 4/12).
+7. **Không hardcode đại từ.** Mọi câu chữ hướng tới khách đi qua preset trong `src/config/xungho.ts` (`goi`, `minh`, `le`). Preset có lễ (`co`, `chu`, `thay`, `anhle`, `chile`, `bac`, `cau`, `di`, `mo`, `cochu`, `chuthim`, `ong`, `ba`, `ongba` và mã có `le` trong tab XungHo) dùng câu lịch sự, không dùng câu đùa, không câu ra lệnh ("nhớ…", "báo…"); ảnh xem trước ghi "Kính mời…" (review hành văn 4/12).
 8. Mọi chuỗi từ Sheet `.normalize('NFC')`. Không `set:html` với dữ liệu khách.
 9. `noindex` (meta + `X-Robots-Tag`); robots.txt **không** Disallow. og:image là JPEG tuyệt đối, không chứa QR/STK.
 10. RSVP **mặc định chưa chọn**; nút Gửi khoá tới khi khách chọn. Nhãn số người là "Số người tham dự" (không dùng "Đi mấy người?"). Tiệc mặn, menu cố định: không gợi ý ăn chay hay chọn món ở bất kỳ đâu.
@@ -49,7 +49,7 @@ HTML ≤ 30KB gzip · font ≤ 80KB · ảnh màn 1 ≤ 150KB (eager) · ảnh c
 ```
 src/
   config/wedding.ts       # tên cặp đôi, ngày, âm lịch (hardcode), venue, giờ, song thân, STK (ô TODO); phim cưới ở tab Config của Sheet
-  config/xungho.ts        # 10 preset: ban, anh, chi, anhchi, em, co, chu, thay, anhle, chile (anh/chị lịch sự: sếp, đồng nghiệp lớn tuổi) → { goi, minh, le }
+  config/xungho.ts        # 19 preset: ban, anh, chi, anhchi, em, co, chu, thay, anhle, chile (anh/chị lịch sự: sếp, đồng nghiệp lớn tuổi), khách của bố mẹ (12/12): bac, cau, di, mo, cochu, chuthim (tụi con), ong, ba, ongba (tụi cháu) → { goi, minh, le }; tab XungHo trong Sheet gộp đè / thêm mã (mergePresets)
   lib/guests.ts           # fetch Apps Script lúc build → validate → NFC → handle; không env → fixtures
   lib/copy.ts             # MỌI câu chữ phụ thuộc xưng hô (mention, tiêu đề, câu hỏi, lời cảm ơn, og:title…)
   lib/calendar.ts         # nội dung file .ics "Nhắc mình" (không dùng link Google Calendar: bắt đăng nhập trong Zalo/Messenger)
@@ -70,11 +70,11 @@ src/
   assets/music/           # song.webm (Opus 32k) + song.m4a (AAC 64k dự phòng), import ?url
 public/  _headers  robots.txt  og.jpg (bản sao ảnh xem trước: link đã gửi trước 26/11 Zalo/Messenger còn lưu og:image = /og.jpg, xoá là mất ảnh)
 src/assets/og.jpg       # ảnh xem trước 1200×630 JPEG, import ?url → /_astro/og.<hash>.jpg
-fixtures/guests.sample.json   # 6 khách: anh / ban (showGift) / co / anhchi / chu / thay
+fixtures/guests.sample.json   # 7 khách: anh / ban (showGift) / co / anhchi / chu / thay / bac
 scripts/check-budget.mjs      # --strict: ô TODO trong wedding.ts thành lỗi
 scripts/subset-fonts.sh  scripts/hw-chars.txt
-apps-script/api/              # web app Anyone: GET guests (token), POST rsvp/view (view chỉ ghi thêm dòng tab Views, không khoá, không ghi tab Guests; rsvp khoá tryLock 15s, bận → {error:'busy'})
-apps-script/admin/            # bound vào Sheet: menu Cập nhật khách từ tab "Khách …", Sinh guestID, Build lại thiệp, Tạo tab TongHopHoiAm (công thức: sẽ tới, tổng người, đã xem chưa hồi âm…)
+apps-script/api/              # web app Anyone: GET guests (token) + tab Config + tab XungHo, POST rsvp/view (view chỉ ghi thêm dòng tab Views, không khoá, không ghi tab Guests; rsvp khoá tryLock 15s, bận → {error:'busy'})
+apps-script/admin/            # bound vào Sheet: menu Cập nhật khách từ tab "Khách …", Sinh guestID, Build lại thiệp, Tạo tab TongHopHoiAm (công thức: sẽ tới, tổng người, đã xem chưa hồi âm…), Đoán xưng hô cho dòng còn trống ("Bác Ba" → bac), tự tạo tab XungHo (ma | goi | minh | le) khi mở Sheet
 ```
 - **Màn cuối (9/12, chủ thiệp duyệt bản J trên canvas):** nền là tranh màu nước Hidden Haven bên sông (chủ thiệp tạo bằng AI, `Screen bg bare`). **Tỉ lệ tranh như bản J** (9/12, chủ thiệp báo bản đầu nhỏ hơn J): `--s` phủ kín phần tranh gốc 941×1671, kéo lên hết mức để thấy bãi cỏ nhưng pháo hoa luôn dưới câu phụ (`11cqh + 162px`); `.bgp` và `.fw` cùng 1 khung (đặt bằng tay, không `object-fit: cover`), trong `@supports (width: 1cqw)`, chữ thẳng trên tranh, nửa dưới phủ tối dần (`.scr.f6 .body::before`, cao `max(50cqh, 400px)`) để chữ ≥ 4.5:1 (đo bằng `review/fwc.js`, máy 360×640 sát ngưỡng nhất). Không còn dải 3 ảnh polaroid, hình nhẫn, tia lấp lánh. **Pháo hoa:** 4 quả vẽ sẵn trong tranh được `scripts/fireworks.py` tách ra (tranh sạch + lớp sáng từng quả, nối thêm 200px trời phía trên để pháo hoa luôn nằm dưới tiêu đề); mỗi mảnh là `<i>` trong `.fw` đặt đúng chỗ cũ (% theo khung tranh), `mix-blend-mode: plus-lighter` (dự phòng `screen`) nên đứng yên = tranh gốc. CSS cho nổ lần lượt dưới `.js .scr.in` + `prefers-reduced-motion: no-preference`: vệt bay lên lộ dần, nổ bung từ tâm + chớp sáng, rơi nhẹ rồi tắt, ánh hắt lên trời + mặt sông, kim tuyến; chu kỳ mỗi quả khác nhau. **Không** đặt transform/opacity/z-index trên `.fw` và div con (tạo lớp chồng riêng thì phép cộng sáng mất nền → ô đen). Tấm pháo hoa là ảnh nền CSS, budget có đếm. Đổi tranh: chạy lại `scripts/fireworks.py` (sửa tâm/bán kính trong file). Dưới tiêu đề là [hộp quà | chữ viết tay] sát hàng nút (khách không quà: bó hoa thay hộp). **Hộp quà vẽ tay có màu** (`.gbox` 75px, vùng chạm 84px; thân tím nhạt, nắp tím, ruy băng vàng như băng keo; mảng màu qua tiền tố `lớp|` trong `doodles.ts`; `Doodle still` để không ẩn chờ hiệu ứng; quầng vàng phập phồng + lắc nhẹ mỗi 3s) mở thẻ QR **popover** (`#qua`, không JS, chạm ra ngoài hoặc × để đóng). Chỉ đặt `display` trên `:popover-open` (đặt cho `[popover]` sẽ làm nó luôn hiện). Máy không có popover (iOS < 17): `@supports not selector(:popover-open)` ẩn hộp quà, thẻ QR hiện thẳng. Lưu vào lịch (.ics) + Chỉ đường là 1 hàng nút ở màn cuối (sau hồi âm), màn 2 và 3 không có nút. RSVP dùng radio + label, nút Gửi bật bằng JS. Ở màn hồi âm **chưa gửi** mà chạm sang màn sau: lần đầu không đi, chưa chọn thì 2 lựa chọn nháy, chọn rồi mà chưa bấm Gửi thì nút Gửi nháy (`.hey` trên form, 12/12: trước chỉ chặn khi chưa chọn nên khách chọn xong vuốt đi là mất hồi âm); chạm nữa mới đi, đổi lựa chọn thì chặn lại 1 lần nữa (vuốt thì vẫn đi). **Hồi âm chắc chắn (12/12):** số người 1–6 đúng số (bỏ "4+"); quá 20s chưa trả lời thì báo lỗi để bấm lại; lỗi lần 2 kèm số người hỗ trợ (`c.retry2`, số ở ô `sdtHoTro`); nhãn nút lấy từ `data-*` của form (`busy`, `err`, `err2`). JS sát trần 5KB (5.07KB): thêm gì vào `story.js` phải bớt chỗ khác.
 - Ảnh cưới (màn ảnh cưới, 27/11): ảnh nhỏ là nút (`.zoom`; 4 ảnh khi chưa có phim, 3 ảnh khi ô thứ 3 là link phim) mở ảnh lớn **popover** (`.lb`, `ZOOM` trong `img.ts`: 480/760px), bấm bất kỳ đâu (cả lên ảnh) là đóng; đang xem thì thanh story dừng (rule `:has(.lb:popover-open)` để **riêng**, gộp chung với selector khác thì máy cũ bỏ cả rule). Máy không có popover: ẩn `.lb`.
@@ -82,11 +82,11 @@ apps-script/admin/            # bound vào Sheet: menu Cập nhật khách từ 
 
 ## Data contract
 ```ts
-type XungHo = 'ban' | 'anh' | 'chi' | 'anhchi' | 'em' | 'co' | 'chu' | 'thay' | 'anhle' | 'chile';
+type XungHo = string;   // mã trong PRESETS (xungho.ts) hoặc tab XungHo của Sheet (12/12)
 type Guest = {
   guestID: string;      // /^[a-z0-9-]{4,40}$/, unique → sai thì fail build
   ten: string;          // chỉ tên gọi: "Tuấn"
-  xungHo: XungHo;       // trống/không hợp lệ → 'ban'
+  xungHo: XungHo;       // trống/không hợp lệ → 'ban' (khách người lớn mà trống xưng hô sẽ thành "bạn": dùng menu Đoán xưng hô)
   diCung: string;       // "" | "người thương" | "gia đình" (preset lễ: "người thương" hiện thành "gia đình")
   handle?: string;      // trống → tự sinh từ goi + ten ("anh.tuan"), ≤ 22 ký tự
   showGift: boolean;
