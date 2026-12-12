@@ -154,7 +154,7 @@ Mỗi màn: cao `clamp(640px, 100svh, 760px)`, rộng bằng khung (≤ 480px); 
   |---|---|
   | 1 | Ảnh bìa hiện dần như tráng phim (mờ → rõ) · tên "TIÊN & HUYỀN" in hoa serif đầy · ngôi sao lấp lánh vẽ tay · dòng chữ viết tay hiện như mực chảy |
   | 2 | Gạch chân nguệch ngoạc dưới tiêu đề · vòng bút khoanh số ngày |
-  | 3 | Vòng bút khoanh giờ đón khách (16:30, mục trùng `partyStart`) · mũi tên tự vẽ tới nút Chỉ đường |
+  | 3 | Từng mục lần lượt (12/12): hiện giờ → vòng bút khoanh quanh giờ → khoanh xong hiện chữ + vẽ hình → mục sau (mỗi mục 0.85s, xong chữ mục cuối ~4.6s) |
   | 4 | Chữ "photo dump" tự viết · tim + sao vẽ tay quanh ảnh |
   | 5 | Gạch chân dưới tiêu đề · dấu tick tự vẽ khi bấm Gửi |
   | 6 | Pháo hoa trong tranh nổ lần lượt (vệt bay lên, nổ, rơi, tắt; ánh hắt mặt sông) · chữ viết tay hiện dần |
