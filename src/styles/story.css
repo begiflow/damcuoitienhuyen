@@ -216,8 +216,8 @@ img { display: block; }
 
 /* ---------- màn 3: tối hôm ấy ---------- */
 /* timeline zig-zag: trục giữa, mục lẻ bên trái (hình ở mép ngoài), mục chẵn bên phải, xen kẽ so le */
-.tl { --ih: 36px; position: relative; width: 100%; max-width: 320px; margin: 18px 0 0; padding: 0; list-style: none; }
-@container (min-height: 700px) { .tl { --ih: 46px; } }
+/* cỡ hình theo chiều cao màn: 5 mục + tên nhà hàng phải vừa tờ giấy (máy cao 661–780px từng tràn tới 76px, 12/12) */
+.tl { --ih: clamp(28px, 36px + (100cqh - 714px) / 7, 46px); position: relative; width: 100%; max-width: 320px; margin: 18px 0 0; padding: 0; list-style: none; }
 .tl .art { display: flex; align-items: flex-end; gap: 6px; }
 .tl .art .dd { height: var(--ih); width: auto; }
 /* cảnh có người (1 hình/mục) nhiều chi tiết hơn icon nên to hơn */
@@ -299,7 +299,9 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .rsvp .count, .rsvp .note { margin-top: 22px; }
 .rsvp:not(:has(#a-yes:checked)) .count { display: none; }
 /* máy thấp: bỏ kicker "HỒI ÂM" (tiêu đề đã nói) để nút Gửi không sát mép giấy khi hiện thêm số người */
-@container (max-height: 660px) { #hoi-am .kicker { display: none; } }
+/* máy thấp (360×640 tới 360×740, gồm cả máy 360×800 trong Zalo còn ~700): khách chọn "có" thì hiện thêm hàng số người,
+   nút Gửi bị đẩy khỏi tờ giấy (thầy: tiêu đề 2 dòng; lỗi lần 2: nút 3 dòng) → gọn lại */
+@container (max-height: 740px) { #hoi-am .kicker { display: none; } #hoi-am .title { font-size: 29px; } .rsvp { margin-top: 10px; } .rsvp .count, .rsvp .note { margin-top: 12px; } .opts { gap: 8px; } .opt { min-height: 44px; } .send { margin-top: 12px; } }
 .note input { display: block; width: 100%; box-sizing: border-box; height: 44px; padding: 0 2px; border: 0; border-bottom: 1.5px dashed var(--line); border-radius: 0; background: transparent; font-size: 18px; color: var(--ink); outline: none; }
 .note input:focus { border-bottom-color: var(--accent); }
 .send { width: min(100%, 280px); margin-top: 20px; font-weight: 700; }

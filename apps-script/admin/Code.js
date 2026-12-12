@@ -16,6 +16,7 @@ var CONFIG_ROWS = [
 function onOpen() {
   ensureConfig_();
   ensureXungHo_();
+  ensureCauChu_();
   SpreadsheetApp.getUi()
     .createMenu('Thiệp cưới')
     .addItem('Cập nhật khách từ danh sách cũ', 'syncGuests')
@@ -87,6 +88,46 @@ function ensureXungHo_() {
   g.getRange(2, c + 1, Math.max(1, g.getMaxRows() - 1), 1).setDataValidation(rule);
 }
 
+// Tab CauChu (12/12): câu chữ từng màn, 2 kiểu: thân (bạn bè) / lịch sự (người lớn, mã có tích le ở tab XungHo).
+// Build đọc tab này (qua API) và dùng thay câu mặc định trong code (src/lib/copy.ts). Ô trống = câu mặc định.
+// Câu sai chỗ điền hoặc dài quá chỗ trên điện thoại nhỏ thì build bỏ, giữ câu mặc định, ghi lý do ở /cau-chu.txt.
+// Đổi bộ câu trong copy.ts thì sửa CC_ROWS cho khớp (chỉ dùng khi tạo tab lần đầu).
+var CC_ROWS = [
+  ['veilHi', 'Lớp sương lúc mở thiệp: chữ viết tay trên tên khách (chỉ chữ thường)', 'thân gửi', 'kính gửi'],
+  ['ogTitle', 'Ảnh xem trước khi gửi link Zalo/Messenger. {khach} = "anh Tuấn & người thương". Link đã gửi vẫn giữ câu cũ', 'Gửi {khach} · Tiên & Huyền cưới rồi!', 'Kính mời {khach} · Thiệp cưới Tiên & Huyền'],
+  ['dumpNote', 'Màn ảnh cưới: câu viết tay dưới ảnh (chỉ chữ thường)', 'còn nhiều ảnh lắm, tới tiệc xem nha', 'còn nhiều ảnh lắm, mời {goi} tới tiệc xem ạ'],
+  ['s5title', 'Màn hồi âm: tiêu đề', 'Chốt kèo nha!', 'Hồi âm giúp {minh} ạ'],
+  ['deadline', 'Màn hồi âm: dòng hạn trả lời. {han} = 15.01', 'Báo {minh} trước {han} nha', '{Goi} báo giúp {minh} trước {han} nhé ạ'],
+  ['ask', 'Màn hồi âm: câu hỏi', '{Goi} tới được không?', '{Goi} tới được không ạ?'],
+  ['yesLabel', 'Màn hồi âm: nút chọn sẽ tới', 'Tới chứ!', 'Có, sẽ tới'],
+  ['noLabel', 'Màn hồi âm: nút chọn không tới', 'Tiếc quá, không tới được', 'Rất tiếc, không tới được'],
+  ['noteLabel', 'Màn hồi âm: nhãn ô lời nhắn (hiện in hoa)', 'Nhắn gì cho {minh}?', '{Goi} có lời nhắn gì cho {minh} không ạ?'],
+  ['pickFirst', 'Nút Gửi khi chưa chọn tới hay không', 'Chọn tới hay không trước nha', '{Goi} chọn giúp {minh} nhé ạ'],
+  ['thanks', 'Nút Gửi sau khi gửi (sẽ tới)', 'Đã gửi, cảm ơn {goi} nha!', 'Đã gửi, cảm ơn {goi} ạ!'],
+  ['thanksNo', 'Nút Gửi sau khi gửi (không tới)', 'Tiếc ghê, cảm ơn {goi} đã báo nha!', 'Tiếc quá, cảm ơn {goi} đã báo {minh} ạ'],
+  ['retry', 'Nút Gửi khi gửi lỗi lần 1', 'Chưa gửi được, {goi} bấm lại giúp nha', 'Chưa gửi được, nhờ {goi} bấm lại giúp {minh} ạ'],
+  ['retry2', 'Nút Gửi khi lỗi lần 2. {nguoi} = Mai, {sdt} = số ở tab Config', 'Vẫn chưa gửi được, {goi} nhắn {nguoi} số {sdt} giúp nha', 'Vẫn chưa gửi được, nhờ {goi} nhắn {nguoi} số {sdt} giúp {minh} ạ'],
+  ['bye', 'Màn cuối: tiêu đề (viết in hoa; dài thì tự thu nhỏ cho vừa 2 dòng)', 'HẸN GẶP {GOI} TỐI 23.01!', 'MONG ĐƯỢC ĐÓN {GOI} TỐI 23.01'],
+  ['s6note', 'Màn cuối: câu dưới tiêu đề (1 dòng)', 'nhớ mang theo cái bụng đói', 'rất mong {goi} ghé chung vui ạ'],
+  ['boothNote', 'Màn cuối: câu viết tay cạnh hộp quà (chỉ chữ thường)', 'hẹn chụp chung một tấm nha!', 'hẹn {goi} chụp chung một tấm ạ'],
+  ['helpAsk', 'Màn cuối: dòng gọi khi lạc đường, số điện thoại tự nối sau. {nguoi} ({vai}) = Mai (bạn cô dâu)', 'Lạc đường? Gọi {nguoi} ({vai}):', 'Cần chỉ đường, {goi} gọi {nguoi} ({vai}) ạ:'],
+];
+
+function ensureCauChu_() {
+  var book = SpreadsheetApp.getActive();
+  if (book.getSheetByName('CauChu')) return;
+  var sh = book.insertSheet('CauChu');
+  sh.getRange(1, 1, 1, 4).setValues([['key', 'câu ở đâu', 'thân (bạn bè)', 'lịch sự (người lớn)']]).setFontWeight('bold');
+  sh.getRange(2, 1, CC_ROWS.length, 4).setNumberFormat('@').setValues(CC_ROWS).setWrap(true).setVerticalAlignment('top');
+  sh.setFrozenRows(1);
+  sh.setColumnWidth(1, 90).setColumnWidth(2, 240).setColumnWidths(3, 2, 300);
+  sh.getRange(1, 6, 6, 1).setValues([['Sửa cột C, D rồi bấm Build lại thiệp. Ô trống = câu mặc định. Không sửa cột key.'],
+    ['Chỗ điền: {goi} chữ gọi khách (anh, cô, chú thím…), {Goi} viết hoa chữ đầu, {GOI} in hoa'], ['{minh} chữ tự xưng (tụi mình, tụi con…), {Minh}, {MINH}; {han} hạn hồi âm'],
+    ['Cột lịch sự: dùng cho xưng hô có tích le (tab XungHo). Không câu đùa, không câu ra lệnh.'],
+    ['Câu dài hơn chỗ trên điện thoại nhỏ, gõ sai chỗ điền, chữ hoa trong câu viết tay: build bỏ câu đó, giữ câu mặc định.'],
+    ['Câu bị bỏ và lý do: mở tienhuyen.online/cau-chu.txt sau khi thiệp cập nhật.']]);
+}
+
 /** Điền xưng hô + tên gọi cho dòng có cột xungHo còn trống, theo chữ đầu tên gốc ("Bác Ba" → bac, "Ba").
  *  Chỉ dòng có chữ đầu nhận ra được; ô ten chỉ đổi khi đang trống hoặc còn nguyên tên gốc. Không đụng dòng đã có xưng hô. */
 function doanXungHo() {
@@ -145,7 +186,7 @@ function rebuild() {
   if (!hook) throw new Error('Chưa đặt DEPLOY_HOOK trong Script Properties');
   var res = UrlFetchApp.fetch(hook, { method: 'post', muteHttpExceptions: true });
   var ok = res.getResponseCode() < 300;
-  SpreadsheetApp.getActive().toast(ok ? 'Đã gửi lệnh build. 1–2 phút nữa thiệp cập nhật.' : 'Build lỗi: HTTP ' + res.getResponseCode(), 'Thiệp cưới');
+  SpreadsheetApp.getActive().toast(ok ? 'Đã gửi lệnh build. Vài phút nữa thiệp cập nhật. Câu chữ bị bỏ (nếu có): tienhuyen.online/cau-chu.txt' : 'Build lỗi: HTTP ' + res.getResponseCode(), 'Thiệp cưới', 15);
 }
 
 /**

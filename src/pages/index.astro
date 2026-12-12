@@ -5,8 +5,8 @@ import Base from '../layouts/Base.astro';
 import { buildCopy } from '../lib/copy';
 import { loadConfig } from '../lib/guests';
 
+const { sdtHoTro } = await loadConfig(); // đọc Sheet trước: câu chữ tab CauChu gộp lúc đọc
 const c = buildCopy({ xungHo: 'ban', handle: 'ban.be' });
-const { sdtHoTro } = await loadConfig();
 ---
 <Base title={c.ogTitle} description={c.ogDescription}>
   <Story c={c} guest={null} phone={sdtHoTro} />

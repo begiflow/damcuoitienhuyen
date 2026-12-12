@@ -5,6 +5,7 @@
 import fixtures from '../../fixtures/guests.sample.json';
 import fixtureConfig from '../../fixtures/config.sample.json';
 import { isXungHo, mergePresets, PRESETS, type XungHo } from '../config/xungho';
+import { mergeCopy } from './copy';
 
 export type Guest = {
   guestID: string;
@@ -81,7 +82,7 @@ export function normalizePhone(v: unknown): string {
   return s;
 }
 
-type Raw = { guests: unknown; config: unknown; xungHo?: unknown };
+type Raw = { guests: unknown; config: unknown; xungHo?: unknown; cauChu?: unknown };
 
 async function fetchSheet(): Promise<Raw> {
   const url = env('SHEET_API_URL');
@@ -93,10 +94,13 @@ async function fetchSheet(): Promise<Raw> {
   if (!token) throw new Error('Có SHEET_API_URL nhưng thiếu SHEET_TOKEN.');
   const res = await fetch(`${url}?action=guests&token=${encodeURIComponent(token)}`, { redirect: 'follow' });
   if (!res.ok) throw new Error(`Apps Script trả HTTP ${res.status}.`);
-  const body = (await res.json()) as { ok?: boolean; guests?: unknown; config?: unknown; xungHo?: unknown; error?: string };
+  const body = (await res.json()) as { ok?: boolean; guests?: unknown; config?: unknown; xungHo?: unknown; cauChu?: unknown; error?: string };
   if (!body.ok) throw new Error(`Apps Script từ chối: ${body.error ?? 'không rõ lỗi'}.`);
-  return { guests: body.guests, config: body.config, xungHo: body.xungHo }; // xungHo: tab XungHo (Apps Script cũ không trả → chỉ dùng bộ trong code)
+  return { guests: body.guests, config: body.config, xungHo: body.xungHo, cauChu: body.cauChu }; // tab XungHo, CauChu (Apps Script cũ không trả → chỉ dùng bộ trong code)
 }
+
+// Dòng tab XungHo / CauChu bị bỏ lúc build: in ra /cau-chu.txt cho chủ thiệp xem (không có dữ liệu khách)
+export const sheetWarnings: string[] = [];
 
 let cache: Promise<{ guests: Guest[]; config: SheetConfig }> | undefined;
 
@@ -104,7 +108,9 @@ function loadSheet() {
   cache ??= (async () => {
     const raw = await fetchSheet();
     // Xưng hô từ tab XungHo phải gộp trước khi đọc khách (khách dùng mã mới thêm trong Sheet)
-    mergePresets(raw.xungHo).forEach((w) => console.warn(`[xungHo] ${w}`));
+    for (const w of mergePresets(raw.xungHo)) sheetWarnings.push(w), console.warn(`[xungHo] ${w}`);
+    // Câu chữ từ tab CauChu: sau XungHo (kiểm độ dài cả với mã mới), trước khi trang nào gọi buildCopy
+    for (const w of mergeCopy(raw.cauChu)) sheetWarnings.push(w), console.warn(`[cauChu] ${w}`);
     const rows = raw.guests;
     if (!Array.isArray(rows)) throw new Error('Danh sách khách không phải mảng.');
     const guests = rows.map((r, i) => toGuest(r as Record<string, unknown>, i));
