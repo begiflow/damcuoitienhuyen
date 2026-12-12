@@ -1,13 +1,15 @@
 ---
 import type { Copy } from '../../lib/copy';
 import type { Guest } from '../../lib/guests';
+import { WEDDING } from '../../config/wedding';
 import Doodle from './Doodle.astro';
 import photo from '../../assets/photos/05-rsvp.jpg';
 import Screen from './Screen.astro';
 
-interface Props { c: Copy; i: number; total: number; guest: Guest }
-const { c, i, total, guest } = Astro.props;
-// Mặc định 2 người nếu có "đi cùng" hoặc dòng ghi 2 người ("Dũng & Ngân", xưng hô anh chị), còn lại 1. 4 = "4+".
+interface Props { c: Copy; i: number; total: number; guest: Guest; phone: string }
+const { c, i, total, guest, phone } = Astro.props;
+// Mặc định 2 người nếu có "đi cùng" hoặc dòng ghi 2 người ("Dũng & Ngân", xưng hô anh chị), còn lại 1.
+// 1–6 người đúng số (12/12, trước là "4+" lưu thành 4: tiệc mặn đặt suất theo bàn nên cần số thật; Apps Script cũng chặn ở 6).
 const defaultCount = guest.diCung || guest.xungHo === 'anhchi' || guest.ten.includes('&') ? 2 : 1;
 ---
 <Screen bg={photo} i={i} total={total} label="Xác nhận tham dự" id="hoi-am">
@@ -18,7 +20,7 @@ const defaultCount = guest.diCung || guest.xungHo === 'anhchi' || guest.ten.incl
     <path class="draw" pathLength="1" filter="url(#ink)" d="M2 8 C 20 2, 30 13, 48 7 S 78 2, 96 8 S 128 13, 158 5" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" style="animation-delay:.2s"></path>
   </svg>
   <p class="sub">{c.deadline}</p>
-  <form class="rsvp" id="rsvp" data-pick={c.pickFirst} data-ok={c.thanks} data-no={c.thanksNo} data-err={c.retry}>
+  <form class="rsvp" id="rsvp" data-pick={c.pickFirst} data-ok={c.thanks} data-no={c.thanksNo} data-err={c.retry} data-err2={phone ? c.retry2(WEDDING.helper.name, phone) : undefined} data-busy="Đang gửi…">
     <fieldset>
       <legend class="ask">{c.ask}</legend>
       <div class="opts">
@@ -29,8 +31,8 @@ const defaultCount = guest.diCung || guest.xungHo === 'anhchi' || guest.ten.incl
     <fieldset class="count">
       <legend class="lbl">Số người tham dự</legend>
       <div class="nums">
-        {[1, 2, 3, 4].map((n) => (
-          <><input class="sr" type="radio" name="n" value={n} id={`n-${n}`} checked={n === defaultCount} /><label class="num" for={`n-${n}`}>{n === 4 ? '4+' : n}</label></>
+        {[1, 2, 3, 4, 5, 6].map((n) => (
+          <><input class="sr" type="radio" name="n" value={n} id={`n-${n}`} checked={n === defaultCount} /><label class="num" for={`n-${n}`}>{n}</label></>
         ))}
       </div>
     </fieldset>

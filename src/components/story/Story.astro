@@ -54,7 +54,7 @@ const js = storyJs
   <Cover c={c} total={total} />
   <Countdown c={c} total={total} />
   <Venue total={total} />
-  {guest && <Rsvp c={c} i={3} total={total} guest={guest} />}
+  {guest && <Rsvp c={c} i={3} total={total} guest={guest} phone={phone} />}
   <PhotoDump c={c} i={guest ? 4 : 3} total={total} />
   <Farewell c={c} i={total - 1} total={total} showGift={!!guest?.showGift} phone={phone} />
 </main>

@@ -5,6 +5,9 @@
  * GET  ?action=guests&token=…              → build đọc danh sách khách (không trả sdt, nhom) + tab Config
  * POST {action:"rsvp", guestID, attending, soNguoi, ghiChu}   (text/plain)
  * POST {action:"view", guestID}                               (sendBeacon)
+ *
+ * 12/12: lượt xem chỉ ghi thêm 1 dòng vào tab Views, không khoá, không ghi vào tab Guests (cột views/lastSeen cũ thôi cập nhật;
+ * số lượt xem tính ở tab TongHopHoiAm, menu admin tạo). Nhờ vậy gửi Zalo hàng loạt, lượt xem dồn về không bắt hồi âm xếp hàng chờ khoá.
  */
 
 var ID_RE = /^[a-z0-9-]{4,40}$/;
@@ -28,27 +31,28 @@ function doPost(e) {
   if (b.action !== 'rsvp' && b.action !== 'view') return json_({ ok: false, error: 'bad_action' });
   if (!allow_(b.action, id)) return json_({ ok: false, error: 'rate_limited' });
 
+  if (b.action === 'view') {
+    log_('Views', ['ts', 'guestID'], [new Date(), id]); // appendRow tự an toàn khi nhiều người ghi cùng lúc
+    return json_({ ok: true });
+  }
+
+  // Hồi âm: khoá để ghi đúng dòng khách. Chờ khoá quá 15s thì trả lỗi dạng JSON (trang thiệp hiện "bấm lại"), không để Apps Script trả trang lỗi
   var lock = LockService.getScriptLock();
-  lock.waitLock(10000);
+  if (!lock.tryLock(15000)) return json_({ ok: false, error: 'busy' });
   try {
     var g = guestsSheet_();
     var row = findRow_(g.sheet, g.head, id);
     if (!row) return json_({ ok: false, error: 'unknown_id' });
-    var now = new Date();
-    if (b.action === 'view') {
-      log_('Views', ['ts', 'guestID'], [now, id]);
-      var vc = g.head.indexOf('views');
-      if (vc >= 0) { var cell = g.sheet.getRange(row, vc + 1); cell.setValue((Number(cell.getValue()) || 0) + 1); }
-      setIf_(g, row, 'lastSeen', now);
-    } else {
-      var attending = b.attending === true;
-      var n = attending ? Math.min(6, Math.max(1, Math.floor(Number(b.soNguoi)) || 1)) : 0;
-      var note = safe_(String(b.ghiChu || '').slice(0, 300));
-      log_('RSVP', ['ts', 'guestID', 'attending', 'soNguoi', 'ghiChu'], [now, id, attending ? 'co' : 'khong', n, note]);
-      setIf_(g, row, 'rsvp', attending ? 'co' : 'khong');
-      setIf_(g, row, 'soNguoi', n);
-      setIf_(g, row, 'ghiChu', note);
-    }
+    var attending = b.attending === true;
+    var val = attending ? 'co' : 'khong';
+    var n = attending ? Math.min(6, Math.max(1, Math.floor(Number(b.soNguoi)) || 1)) : 0;
+    var note = safe_(String(b.ghiChu || '').slice(0, 300));
+    log_('RSVP', ['ts', 'guestID', 'attending', 'soNguoi', 'ghiChu'], [new Date(), id, val, n, note]);
+    var prev = getIf_(g, row, 'rsvp');
+    setIf_(g, row, 'rsvp', val);
+    setIf_(g, row, 'soNguoi', n);
+    // Gửi lại cùng câu trả lời mà để trống lời nhắn (vd. từ máy khác) thì giữ lời nhắn cũ; đổi câu trả lời thì ghi đè
+    if (note || prev !== val) setIf_(g, row, 'ghiChu', note);
     return json_({ ok: true });
   } finally {
     lock.releaseLock();
@@ -108,6 +112,11 @@ function findRow_(sheet, head, id) {
   var ids = sheet.getRange(2, c + 1, last - 1, 1).getValues();
   for (var i = 0; i < ids.length; i++) if (String(ids[i][0]).trim() === id) return i + 2;
   return 0;
+}
+
+function getIf_(g, row, col) {
+  var c = g.head.indexOf(col);
+  return c < 0 ? '' : String(g.sheet.getRange(row, c + 1).getValue());
 }
 
 function setIf_(g, row, col, v) {

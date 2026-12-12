@@ -20,6 +20,7 @@ function onOpen() {
     .addItem('Cập nhật khách từ danh sách cũ', 'syncGuests')
     .addItem('Sinh guestID cho dòng trống', 'generateIds')
     .addItem('Build lại thiệp', 'rebuild')
+    .addItem('Tạo / cập nhật tab TongHopHoiAm', 'tongHop')
     .addToUi();
 }
 
@@ -75,6 +76,56 @@ function rebuild() {
   var res = UrlFetchApp.fetch(hook, { method: 'post', muteHttpExceptions: true });
   var ok = res.getResponseCode() < 300;
   SpreadsheetApp.getActive().toast(ok ? 'Đã gửi lệnh build. 1–2 phút nữa thiệp cập nhật.' : 'Build lỗi: HTTP ' + res.getResponseCode(), 'Thiệp cưới');
+}
+
+/**
+ * Tab "TongHopHoiAm" (12/12, khác tab TongHop đếm khách dự kiến): chỉ công thức, tự tính từ tab Guests (cột rsvp, soNguoi, ghiChu do API ghi) + tab Views (lượt xem).
+ * Chạy lại lúc nào cũng được: chỉ xoá và viết lại tab này. Thiếu cột rsvp/soNguoi/ghiChu ở Guests thì thêm vào cuối hàng tiêu đề.
+ */
+function tongHop() {
+  var b = SpreadsheetApp.getActive();
+  [['RSVP', ['ts', 'guestID', 'attending', 'soNguoi', 'ghiChu']], ['Views', ['ts', 'guestID']]].forEach(function (t) {
+    var sh = b.getSheetByName(t[0]) || b.insertSheet(t[0]);
+    if (sh.getLastRow() === 0) sh.appendRow(t[1]);
+  });
+  var g = b.getSheetByName('Guests');
+  var head = g.getRange(1, 1, 1, g.getLastColumn()).getValues()[0].map(String);
+  ['rsvp', 'soNguoi', 'ghiChu'].forEach(function (k) {
+    if (head.indexOf(k) < 0) { head.push(k); g.getRange(1, head.length).setValue(k); }
+  });
+  var col = function (k) { var c = letter_(head.indexOf(k) + 1); return 'Guests!' + c + '2:' + c; };
+  var id = col('guestID'), r = col('rsvp'), n = col('soNguoi'), m = col('ghiChu');
+  var ten = col(head.indexOf('tenGoc') >= 0 ? 'tenGoc' : 'ten');
+  var xem = 'COUNTIF(Views!B2:B,' + id + ')';
+  var sh = b.getSheetByName('TongHopHoiAm') || b.insertSheet('TongHopHoiAm');
+  sh.clear();
+  sh.getRange(1, 1, 7, 2).setValues([
+    ['Tổng hợp hồi âm (tự tính từ tab Guests + Views, đừng sửa tay)', ''],
+    ['', ''],
+    ['Khách có link', '=COUNTIF(' + id + ',"?*")'],
+    ['Sẽ tới', '=COUNTIF(' + r + ',"co")'],
+    ['Tổng số người sẽ tới', '=SUMIF(' + r + ',"co",' + n + ')'],
+    ['Không tới', '=COUNTIF(' + r + ',"khong")'],
+    ['Chưa hồi âm', '=COUNTIFS(' + id + ',"?*",' + r + ',"")'],
+  ]);
+  sh.getRange(9, 1, 2, 5).setValues([
+    ['Đã xem thiệp, chưa hồi âm (nên nhắc)', '', 'Chưa mở thiệp', '', 'Lời nhắn của khách'],
+    ['=IFERROR(FILTER(' + ten + ',' + id + '<>"",' + r + '="",' + xem + '>0),"Không có")', '',
+     '=IFERROR(FILTER(' + ten + ',' + id + '<>"",' + r + '="",' + xem + '=0),"Không có")', '',
+     '=IFERROR(FILTER({' + ten + ',' + m + '},' + m + '<>""),"Chưa có")'],
+  ]);
+  sh.getRange('A1').setFontWeight('bold');
+  sh.getRange(9, 1, 1, 5).setFontWeight('bold');
+  sh.setColumnWidths(1, 6, 200);
+  b.setActiveSheet(sh);
+  b.toast('Đã tạo tab TongHopHoiAm', 'Thiệp cưới');
+}
+
+// 1 → A, 27 → AA
+function letter_(c) {
+  var s = '';
+  while (c > 0) { var k = (c - 1) % 26; s = String.fromCharCode(65 + k) + s; c = (c - k - 1) / 26; }
+  return s;
 }
 
 function slug_(s) {

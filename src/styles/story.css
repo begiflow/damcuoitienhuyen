@@ -284,13 +284,15 @@ img { display: block; }
 }
 .opt::before { content: ''; flex: none; width: 18px; height: 18px; box-sizing: border-box; border: 1.5px solid var(--accent); border-radius: 50%; }
 input:checked + .opt { background: var(--accent); color: #fff; }
-/* bấm sang màn sau khi chưa chọn: nháy 2 lựa chọn (JS gắn .hey lên form, 1 lần) */
-.hey .opt { animation: hey .3s ease-in-out 4 alternate; }
+/* bấm sang màn sau khi chưa gửi (JS gắn .hey lên form): chưa chọn thì nháy 2 lựa chọn, chọn rồi thì nháy nút Gửi (12/12) */
+.hey:not(:has([name=a]:checked)) .opt { animation: hey .3s ease-in-out 4 alternate; }
+.hey:has([name=a]:checked) .send { animation: heyb .3s ease-in-out 4 alternate; }
 @keyframes hey { to { background: var(--accent); color: #fff; transform: scale(1.04); } }
+@keyframes heyb { to { transform: scale(1.06); box-shadow: 0 0 0 6px rgb(61 43 102 / .25); } }
 input:checked + .opt::before { border-color: #fff; background: radial-gradient(circle, #fff 4px, transparent 4.5px); }
 input:focus-visible + .opt, input:focus-visible + .num { outline: 2px solid var(--ink); outline-offset: 2px; }
 .lbl { display: block; margin: 0 0 8px; padding: 0; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.nums { display: flex; gap: 10px; }
+.nums { display: flex; justify-content: space-between; max-width: 314px; } /* 6 nút 44px vừa cả máy 360 */
 .num { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--accent); background: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; cursor: pointer; }
 input:checked + .num { border-color: var(--accent); background: var(--accent); color: #fff; }
 /* giãn nhóm; số người chỉ hiện khi đã chọn "tới" (bớt rối lúc đầu) */

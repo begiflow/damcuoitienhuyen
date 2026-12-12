@@ -54,8 +54,9 @@
     var b = e.target.closest('[data-go]');
     if (!b) return;
     var s = b.closest('section');
-    // Màn hồi âm chưa chọn tới/không: lần đầu bấm sang màn sau thì không đi, nháy 2 lựa chọn; bấm nữa mới đi
-    if (b.dataset.go > 0 && f && s.contains(f) && !f.querySelector('[name=a]:checked') && !f.hey) return f.hey = 1, f.classList.add('hey');
+    // Màn hồi âm chưa gửi: lần đầu bấm sang màn sau thì không đi, nháy 2 lựa chọn (chưa chọn) hoặc nút Gửi (chọn rồi mà chưa gửi, 12/12);
+    // bấm nữa mới đi. Khách đổi lựa chọn thì chặn lại được 1 lần nữa (f.hey = 0 ở trình nghe input)
+    if (b.dataset.go > 0 && f && s.contains(f) && !f.querySelector('.sent') && !f.hey) return f.hey = 1, f.classList.add('hey');
     to(b.dataset.go > 0 ? s.nextElementSibling : s.previousElementSibling);
   });
 
@@ -116,24 +117,27 @@
     });
   }
 
+  // Quá 20s chưa trả lời thì coi là lỗi để khách bấm lại (Apps Script khởi động nguội + chờ khoá có lúc lâu, 4G yếu)
   var post = function (body) {
-    return fetch(api, { method: 'POST', body: JSON.stringify(body) }) // text/plain → không preflight
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j.ok) throw 0; });
+    return Promise.race([
+      fetch(api, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.json(); }), // text/plain → không preflight
+      new Promise(function (_, no) { setTimeout(no, 2e4); })
+    ]).then(function (j) { if (!j.ok) throw 0; });
   };
 
   // 4. Xác nhận tham dự
   var f = d.getElementById('rsvp');
   if (f && api && gid) {
     var btn = f.querySelector('.send'), lb = btn.querySelector('span'), st = f.querySelector('[role=status]');
-    var key = 'rsvp:' + gid, fd = f.dataset;
+    var key = 'rsvp:' + gid, fd = f.dataset, ne = 0;
     var picked = function () { return f.querySelector('[name=a]:checked'); };
     var rs = function (state) {
       var a = picked();
       btn.classList.toggle('sent', state == 'sent');
       btn.disabled = !a || state == 'sent' || state == 'busy';
-      lb.textContent = state == 'sent' ? (a && a.value == 'no' ? fd.no : fd.ok) : state == 'busy' ? 'Đang gửi…' : state == 'err' ? fd.err : a ? 'Gửi' : fd.pick;
-      if (state == 'sent' || state == 'err') st.textContent = lb.textContent;
+      // nhãn theo trạng thái lấy từ data-* của form (busy, err, err2)
+      lb.textContent = state == 'sent' ? (a && a.value == 'no' ? fd.no : fd.ok) : fd[state] || (a ? 'Gửi' : fd.pick);
+      if (state) st.textContent = lb.textContent;
     };
     try {
       var saved = JSON.parse(localStorage.getItem(key));
@@ -144,7 +148,7 @@
         rs('sent');
       }
     } catch (_) {}
-    f.addEventListener('input', function () { rs(); });
+    f.addEventListener('input', function () { f.hey = 0; f.classList.remove('hey'); rs(); });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var a = picked();
@@ -156,7 +160,7 @@
         .then(function () {
           rs('sent');
           try { localStorage.setItem(key, JSON.stringify({ a: a.value, n: n, m: m })); } catch (_) {}
-        }, function () { rs('err'); });
+        }, function () { rs(++ne > 1 && fd.err2 ? 'err2' : 'err'); }); // lỗi lần 2: kèm số người hỗ trợ (nếu có)
     });
   }
 

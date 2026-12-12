@@ -41,6 +41,8 @@ export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: 
     // khách chọn không tới: lời cảm ơn khác (data-no trong Rsvp.astro)
     thanksNo: p.le ? `Tiếc quá, cảm ơn ${p.goi} đã báo ${p.minh} ạ` : `Tiếc ghê, cảm ơn ${p.goi} đã báo nha!`,
     retry: p.le ? `Chưa gửi được, nhờ ${p.goi} bấm lại giúp ${p.minh} ạ` : `Chưa gửi được, ${p.goi} bấm lại giúp nha`,
+    // lỗi lần 2 trở đi (bấm lại cũng vô ích khi link không còn trong Sheet / gửi quá nhiều lần): nhắn người hỗ trợ (số ở tab Config)
+    retry2: (n: string, sdt: string) => (p.le ? `Vẫn chưa gửi được, nhờ ${p.goi} nhắn ${n} số ${sdt} giúp ${p.minh} ạ` : `Vẫn chưa gửi được, ${p.goi} nhắn ${n} số ${sdt} giúp nha`),
     bye: p.le ? `MONG ĐƯỢC ĐÓN ${GOI} TỐI\u00a023.01` : `HẸN GẶP ${GOI} TỐI\u00a023.01!`,
     s6note: p.le ? `rất mong ${p.goi} ghé chung vui ạ` : 'nhớ mang theo cái bụng đói',
     giftLabel: p.le ? 'MỪNG CƯỚI TỪ XA' : `QUÀ MỪNG (NẾU ${GOI} MUỐN)`,
