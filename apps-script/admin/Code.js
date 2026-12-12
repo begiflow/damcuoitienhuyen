@@ -147,9 +147,10 @@ function rand_(n) {
  *  - khách mới   → thêm dòng (đoán tên gọi, xưng hô, đi cùng, kênh), rồi sinh guestID cho dòng online
  *  - khách cũ    → chỉ cập nhật nhom, duKien, soDiCung. KHÔNG đụng ten, xungHo, diCung, kenh, guestID, showGift…
  *  - khách bị xoá ở tab gốc → không xoá dòng (link có thể đã gửi), chỉ ghi vào canXem
- *  - khách đổi tên ở tab gốc (12/12) → tên mới không khớp dòng nào, dòng cũ cũng không còn khớp. Nếu cùng người mời và tên gần
- *    giống (bỏ dấu, ≥ 50% giống, cùng ghi chú thì dễ hơn) → hỏi "cùng 1 người đổi tên?". Có: giữ dòng + guestID (link đã gửi
- *    vẫn chạy), cập nhật tenGoc; ten/xungHo chỉ đổi khi còn đúng như đoán từ tên cũ (chưa ai sửa tay). Không: như cũ.
+ *  - khách đổi tên ở tab gốc (12/12) → tên mới không khớp dòng nào, dòng cũ cũng không còn khớp. Cặp nào cùng người mời và tên
+ *    gần giống (bỏ dấu, ≥ 40%, cùng ghi chú cộng 20%) hiện chung 1 hộp thoại, mỗi cặp 1 ô tích (≥ 60% tích sẵn), bấm Cập nhật 1 lần.
+ *    Tích: giữ dòng + guestID (link đã gửi vẫn chạy), cập nhật tenGoc; ten/xungHo chỉ đổi khi còn đúng như đoán từ tên cũ (chưa ai
+ *    sửa tay). Không tích: như cũ (thêm khách mới, dòng cũ ghi "không còn"). Đóng hộp thoại = chưa ghi gì.
  * Khớp dòng theo (người mời, ghi chú, tên); đổi ghi chú vẫn khớp nếu tên là duy nhất.
  */
 var NGUON = {
@@ -162,7 +163,13 @@ var NGUON = {
 var CO_LAI = 'không còn trong danh sách cũ';
 var CAN_COT = ['guestID', 'ten', 'xungHo', 'diCung', 'kenh', 'nguoiMoi', 'nhom', 'tenGoc', 'duKien', 'soDiCung', 'canXem'];
 
-function syncGuests() {
+function syncGuests() { return dongBo_(null); }
+
+// Hộp thoại đổi tên gọi lại với các cặp được tích; chạy lại toàn bộ đồng bộ (rẻ) rồi trả câu tóm tắt cho hộp thoại hiện
+function syncGuestsApply(keys) { return dongBo_(keys || []).msg; }
+
+// accept: null = lần bấm menu (có cặp đổi tên thì mở hộp thoại, chưa ghi gì); mảng = các cặp người dùng đã tích
+function dongBo_(accept) {
   var book = SpreadsheetApp.getActive();
   var id = PropertiesService.getScriptProperties().getProperty('NGUON_SHEET_ID');
   var src = id ? SpreadsheetApp.openById(id) : book;
@@ -211,33 +218,37 @@ function syncGuests() {
     });
   });
 
-  // Đổi tên ở tab gốc: ghép tên mới chưa khớp với dòng cũ chưa khớp (cùng người mời, tên gần giống), hỏi từng cặp, giống nhất hỏi trước
+  // Đổi tên ở tab gốc: ghép tên mới chưa khớp với dòng cũ chưa khớp (cùng người mời, tên gần giống), giống nhất ghép trước, 1–1
+  var cand = [], pairs = [], usedP = {}, usedR = {};
+  pending.forEach(function (p, pi) {
+    data.forEach(function (r, i) {
+      if (matched[i] || nfc_(r[c.nguoiMoi]) !== p.who || !nfc_(r[c.tenGoc])) return;
+      var sc = giong_(nfc_(r[c.tenGoc]), p.s.ten) + (p.s.nhom && p.s.nhom === nfc_(r[c.nhom]) ? 0.2 : 0);
+      if (sc >= 0.4) cand.push({ sc: Math.min(1, sc), pi: pi, i: i });
+    });
+  });
+  cand.sort(function (a, b) { return b.sc - a.sc; });
+  cand.forEach(function (x) {
+    if (usedP[x.pi] || usedR[x.i]) return;
+    usedP[x.pi] = usedR[x.i] = true;
+    var p = pending[x.pi];
+    x.who = p.who; x.cu = nfc_(data[x.i][c.tenGoc]); x.moi = p.s.ten; x.key = x.who + '|' + x.cu + '|' + x.moi;
+    pairs.push(x);
+  });
   var ui = null;
   try { ui = SpreadsheetApp.getUi(); } catch (_) {}
-  if (ui && pending.length) {
-    var pairs = [], usedP = {};
-    pending.forEach(function (p, pi) {
-      data.forEach(function (r, i) {
-        if (matched[i] || nfc_(r[c.nguoiMoi]) !== p.who || !nfc_(r[c.tenGoc])) return;
-        var sc = giong_(nfc_(r[c.tenGoc]), p.s.ten) + (p.s.nhom && p.s.nhom === nfc_(r[c.nhom]) ? 0.2 : 0);
-        if (sc >= 0.5) pairs.push([sc, pi, i]);
-      });
-    });
-    pairs.sort(function (a, b) { return b[0] - a[0]; });
-    pairs.forEach(function (x) {
-      var p = pending[x[1]], i = x[2], cu = nfc_(data[i][c.tenGoc]);
-      if (usedP[x[1]] || matched[i]) return;
-      var hoi = ui.alert('Khách đổi tên?', p.who + '\n\nDanh sách cũ không còn: ' + cu + '\nMới có thêm: ' + p.s.ten +
-        '\n\nCó phải cùng một người đổi tên?\nYes: giữ dòng cũ và link đã gửi, cập nhật tên\nNo: thêm thành khách mới', ui.ButtonSet.YES_NO);
-      if (hoi !== ui.Button.YES) return;
-      usedP[x[1]] = true;
-      doiTen_(data[i], c, p.s, p.who, p.kenh);
-      capNhat(i, p.s);
-      renamed++;
-    });
-    pending = pending.filter(function (_, pi) { return !usedP[pi]; });
-  }
-  pending.forEach(function (p) { added.push(dongMoi_(p.s, p.who, p.kenh)); });
+  if (accept === null && pairs.length && ui) { hopDoiTen_(pairs); return { pairs: pairs.length }; }
+  var ok = {}, doi = {};
+  (accept || []).forEach(function (k) { ok[k] = true; });
+  pairs.forEach(function (x) {
+    if (!ok[x.key]) return;
+    var p = pending[x.pi];
+    doi[x.pi] = true;
+    doiTen_(data[x.i], c, p.s, p.who, p.kenh);
+    capNhat(x.i, p.s);
+    renamed++;
+  });
+  pending.forEach(function (p, pi) { if (!doi[pi]) added.push(dongMoi_(p.s, p.who, p.kenh)); });
 
   var gone = [];
   data.forEach(function (r, i) {
@@ -281,8 +292,31 @@ function syncGuests() {
   if (added.length) msg += '\n\nKhách mới:\n' + added.map(function (a) { return '• ' + a.tenGoc + ' (' + a.nguoiMoi + ')'; }).join('\n');
   if (gone.length) msg += '\n\nKhông còn ở danh sách cũ (dòng vẫn giữ, xem cột canXem):\n' + gone.map(function (t) { return '• ' + t; }).join('\n');
   msg += '\n\nXem các dòng có canXem rồi bấm Build lại thiệp.';
-  try { SpreadsheetApp.getUi().alert('Cập nhật khách', msg, SpreadsheetApp.getUi().ButtonSet.OK); } catch (_) { Logger.log(msg); }
-  return { added: added.length, changed: changed, renamed: renamed, gone: gone.length, ids: ids };
+  if (accept === null) { try { ui.alert('Cập nhật khách', msg, ui.ButtonSet.OK); } catch (_) { Logger.log(msg); } }
+  return { added: added.length, changed: changed, renamed: renamed, gone: gone.length, ids: ids, msg: msg };
+}
+
+// 1 hộp thoại cho mọi cặp đổi tên: mỗi cặp 1 ô tích (≥ 60% giống thì tích sẵn), bấm Cập nhật 1 lần → syncGuestsApply
+function hopDoiTen_(pairs) {
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); };
+  var rows = pairs.map(function (p, k) {
+    return '<tr><td><input type="checkbox" id="k' + k + '" value="' + esc(p.key) + '"' + (p.sc >= 0.6 ? ' checked' : '') + '></td>' +
+      '<td><label for="k' + k + '">' + esc(p.cu) + ' → <b>' + esc(p.moi) + '</b></label></td><td>' + esc(p.who) + '</td><td>' + Math.round(p.sc * 100) + '%</td></tr>';
+  }).join('');
+  var html = '<style>body{font:14px Arial,sans-serif;margin:0;color:#222}p{margin:0 0 10px}table{border-collapse:collapse;width:100%}' +
+    'th,td{padding:7px 6px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{font-weight:600;color:#555}label{cursor:pointer}' +
+    '.bar{position:sticky;bottom:0;background:#fff;padding:12px 0 4px;display:flex;gap:10px;align-items:center}button{padding:8px 16px;font-size:14px}a{color:#1a73e8}</style>' +
+    '<p>Các tên cũ dưới đây không còn trong danh sách cũ, và có tên mới gần giống.</p>' +
+    '<p><b>Tích</b> = cùng một người đổi tên: giữ dòng cũ và link đã gửi, chỉ cập nhật tên. <b>Không tích</b> = thêm thành khách mới.</p>' +
+    '<p><a href="#" onclick="return chon(1)">Tích hết</a> · <a href="#" onclick="return chon(0)">Bỏ hết</a></p>' +
+    '<table><tr><th></th><th>Tên cũ → tên mới</th><th>Người mời</th><th>Giống</th></tr>' + rows + '</table>' +
+    '<div class="bar"><button id="ok" onclick="go()">Cập nhật</button><span id="st"></span></div>' +
+    '<script>function chon(v){document.querySelectorAll("input").forEach(function(x){x.checked=!!v});return false}' +
+    'function go(){var k=[].map.call(document.querySelectorAll("input:checked"),function(x){return x.value});' +
+    'document.getElementById("ok").disabled=true;document.getElementById("st").textContent="Đang cập nhật…";' +
+    'google.script.run.withSuccessHandler(function(m){document.body.innerHTML="<pre style=\'white-space:pre-wrap;font:14px Arial,sans-serif\'></pre><button onclick=\'google.script.host.close()\'>Đóng</button>";document.querySelector("pre").textContent=m})' +
+    '.withFailureHandler(function(e){document.getElementById("st").textContent="Lỗi: "+e.message;document.getElementById("ok").disabled=false}).syncGuestsApply(k)}</script>';
+  SpreadsheetApp.getUi().showModalDialog(HtmlService.createHtmlOutput(html).setWidth(680).setHeight(560), 'Khách đổi tên? (' + pairs.length + ' cặp)');
 }
 
 // Khách đổi tên: tenGoc theo tên mới. ten (tên gọi trên thiệp) và xungHo chỉ đổi khi còn đúng như đoán từ tên cũ,
