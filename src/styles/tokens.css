@@ -13,6 +13,13 @@
   font-display: swap;
   src: url('../assets/fonts/greatvibes-400.woff2') format('woff2');
 }
+/* Dancing Script 600 (13/12, chủ thiệp chọn theo mẫu): chữ viết tay màn hồi âm (.ds) */
+@font-face {
+  font-family: 'Dancing Script';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/dancingscript-600.woff2') format('woff2');
+}
 
 :root {
   --accent: #4e3a7a; /* tím oải hương đậm (cô dâu chọn, phương án D) */

@@ -15,4 +15,7 @@ pyftsubset "$SRC/CormorantGaramond-500-700.ttf" --unicodes="$U" --flavor=woff2 -
 # Chữ viết tay (Great Vibes) chỉ dùng chữ thường → subset theo scripts/hw-chars.txt.
 # npm run budget sẽ báo nếu câu viết tay dùng ký tự ngoài file này.
 pyftsubset "$SRC/GreatVibes-Regular.ttf" --text-file=scripts/hw-chars.txt --flavor=woff2 --layout-features='*' --no-hinting --desubroutinize --output-file="$OUT/greatvibes-400.woff2"
+# Dancing Script 600 (13/12): chữ viết tay màn hồi âm (.ds), cùng bộ ký tự hw-chars
+python3 -c "from fontTools.ttLib import TTFont; from fontTools.varLib import instancer; f=TTFont('$SRC/DancingScript.ttf'); instancer.instantiateVariableFont(f,{'wght':600},inplace=True); f.save('/tmp/ds600.ttf')"
+pyftsubset /tmp/ds600.ttf --text-file=scripts/hw-chars.txt --flavor=woff2 --layout-features='*' --no-hinting --desubroutinize --output-file="$OUT/dancingscript-600.woff2"
 ls -l "$OUT"

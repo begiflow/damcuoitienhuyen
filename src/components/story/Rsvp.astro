@@ -14,7 +14,7 @@ const defaultCount = guest.diCung || guest.xungHo === 'anhchi' || guest.ten.incl
 ---
 <Screen bg={photo} i={i} total={total} label="Xác nhận tham dự" id="hoi-am">
   <Doodle slot="deco" name="envelope" w={46} delay={.3} class="w corner" />
-  <p slot="above" class="rsvp-hi hw">{c.rsvpAsk}</p>
+  <p slot="above" class="rsvp-hi hw ds">{c.rsvpAsk}</p>
   <form class="rsvp" id="rsvp" data-pick={c.pickFirst} data-ok={c.thanks} data-no={c.thanksNo} data-err={c.retry} data-err2={phone ? c.retry2(WEDDING.helper.name, phone) : undefined} data-busy="Đang gửi…">
     <fieldset>
       <legend class="sr">Xác nhận tham dự</legend>
@@ -32,7 +32,7 @@ const defaultCount = guest.diCung || guest.xungHo === 'anhchi' || guest.ten.incl
       </div>
     </fieldset>
     <div class="note">
-      <label class="hw note-hw" for="m">{c.noteLabel}</label>
+      <label class="hw ds note-hw" for="m">{c.noteLabel}</label>
       <input id="m" name="m" type="text" maxlength="300" autocomplete="off" />
     </div>
     <button type="submit" class="btn send" disabled>
