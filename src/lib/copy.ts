@@ -28,13 +28,11 @@ const T = {
   retry: ['Chưa gửi được, {goi} bấm lại giúp nha', 'Chưa gửi được, nhờ {goi} bấm lại giúp {minh} ạ'],
   retry2: ['Vẫn chưa gửi được, {goi} nhắn {nguoi} số {sdt} giúp nha', 'Vẫn chưa gửi được, nhờ {goi} nhắn {nguoi} số {sdt} giúp {minh} ạ'],
   bye: ['HẸN GẶP {GOI} TỐI 23.01!', 'MONG ĐƯỢC ĐÓN {GOI} TỐI 23.01'], // dài thì tự thu nhỏ vừa 2 dòng (byeScale)
-  s6note: ['nhớ mang theo cái bụng đói', 'rất mong {goi} ghé chung vui ạ'],
-  boothNote: ['hẹn chụp chung một tấm nha!', 'hẹn {goi} chụp chung một tấm ạ'], // chữ viết tay, cạnh hộp quà
   helpAsk: ['Lạc đường? Gọi {nguoi} ({vai}):', 'Cần chỉ đường, {goi} gọi {nguoi} ({vai}) ạ:'],
 } satisfies Record<string, [string, string]>;
 
 type Key = keyof typeof T;
-const HW = new Set<Key>(['dumpNote', 'boothNote']); // font viết tay chỉ có ký tự trong scripts/hw-chars.txt
+const HW = new Set<Key>(['dumpNote']); // font viết tay chỉ có ký tự trong scripts/hw-chars.txt
 const HW_SET = new Set(hwChars.replace(/\n/g, ''));
 const EXTRA: Partial<Record<Key, string[]>> = { ogTitle: ['khach'], retry2: ['nguoi', 'sdt'], helpAsk: ['nguoi', 'vai'] };
 const BASE = ['goi', 'Goi', 'GOI', 'minh', 'Minh', 'MINH', 'han'];
@@ -57,7 +55,7 @@ const BOX: Partial<Record<Key, Box>> = {
   s5title: [2, 10.4, 1], deadline: [0, 17.88, 1], ask: [1, 15.2, 1], yesLabel: [1, 13.44, 1], noLabel: [1, 13.44, 1], noteLabel: [1, 21.71, 2, 0.14, 1],
   // nút Gửi đổi chữ theo trạng thái, chỗ chừa đủ 3 dòng (lỗi lần 2); đã gửi thì có thêm dấu ✓ nên hẹp hơn
   pickFirst: [2, 15.73, 3, 0.06], retry: [2, 15.73, 3, 0.06], retry2: [2, 15.73, 3, 0.06], thanks: [2, 14, 3, 0.06], thanksNo: [2, 14, 3, 0.06],
-  bye: [2, 8.67, 2], s6note: [0, 18.22, 1], boothNote: [3, 6.9, 2], helpAsk: [0, 21.86, 2],
+  bye: [2, 8.67, 2], helpAsk: [0, 21.86, 2],
 };
 const W = FW as Record<string, number[]>;
 function lines(s: string, [f, cap, , ls = 0, up]: Box): number {
@@ -155,11 +153,9 @@ export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: 
     // lỗi lần 2 trở đi (bấm lại cũng vô ích khi link không còn trong Sheet / gửi quá nhiều lần): nhắn người hỗ trợ (số ở tab Config)
     retry2: (n: string, sdt: string) => t('retry2', { nguoi: n, sdt }),
     bye: t('bye').replace(/ (\S+)$/, ' $1'), // không để chữ cuối đứng 1 mình 1 dòng
-    s6note: t('s6note'),
     giftLabel: le ? 'MỪNG CƯỚI TỪ XA' : `QUÀ MỪNG (NẾU ${GOI} MUỐN)`, // chỉ đọc cho máy đọc màn hình
     // số gọi khi lạc đường (Farewell.astro)
     helpAsk: (n: string, r: string) => t('helpAsk', { nguoi: n, vai: r }),
-    boothNote: t('boothNote'),
   };
 }
 

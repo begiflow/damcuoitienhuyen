@@ -116,8 +116,6 @@ var CC_ROWS = [
   ['retry', 'Nút Gửi khi gửi lỗi lần 1', 'Chưa gửi được, {goi} bấm lại giúp nha', 'Chưa gửi được, nhờ {goi} bấm lại giúp {minh} ạ'],
   ['retry2', 'Nút Gửi khi lỗi lần 2. {nguoi} = Mai, {sdt} = số ở tab Config', 'Vẫn chưa gửi được, {goi} nhắn {nguoi} số {sdt} giúp nha', 'Vẫn chưa gửi được, nhờ {goi} nhắn {nguoi} số {sdt} giúp {minh} ạ'],
   ['bye', 'Màn cuối: tiêu đề (viết in hoa; dài thì tự thu nhỏ cho vừa 2 dòng)', 'HẸN GẶP {GOI} TỐI 23.01!', 'MONG ĐƯỢC ĐÓN {GOI} TỐI 23.01'],
-  ['s6note', 'Màn cuối: câu dưới tiêu đề (1 dòng)', 'nhớ mang theo cái bụng đói', 'rất mong {goi} ghé chung vui ạ'],
-  ['boothNote', 'Màn cuối: câu viết tay cạnh hộp quà (chỉ chữ thường)', 'hẹn chụp chung một tấm nha!', 'hẹn {goi} chụp chung một tấm ạ'],
   ['helpAsk', 'Màn cuối: dòng gọi khi lạc đường, số điện thoại tự nối sau. {nguoi} ({vai}) = Mai (bạn cô dâu)', 'Lạc đường? Gọi {nguoi} ({vai}):', 'Cần chỉ đường, {goi} gọi {nguoi} ({vai}) ạ:'],
 ];
 

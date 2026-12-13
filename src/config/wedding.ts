@@ -36,7 +36,6 @@ export const WEDDING = {
     { t: '19:30 – 21:30', what: 'Âm nhạc & Trò chơi', art: ['dj', 'smile'] },
   ],
   rsvpDeadline: '15.01',
-  parents: { groom: 'Bà Phạm Thị Hoa', bride: 'Bà Dương Thị Mỹ Dung' },
   // Số điện thoại KHÔNG nằm ở đây: điền ô `sdtHoTro` trong tab Config của Sheet (đọc lúc build).
   helper: { name: 'Mai', role: 'bạn cô dâu' },
   gift: { bank: 'Vietcombank', account: 'xxxx xxxx 1234', holder: 'Tiên (chú rể)' }, // TODO: STK thật + thay src/assets/gift-qr.png
