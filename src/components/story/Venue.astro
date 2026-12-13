@@ -19,15 +19,17 @@ const iw = (k: DoodleName) => { const [, , w, h] = DOODLES[k].vb.split(' ').map(
 // → sang mục sau. t0: giờ hiện, t0 + .1: bắt đầu khoanh (.55s), t1: chữ + hình. Không JS / giảm chuyển động: hiện sẵn hết.
 const S = 0.85;
 const at = (k: number) => ({ t0: +(0.2 + k * S).toFixed(2), t1: +(0.85 + k * S).toFixed(2) });
-// Đường cong chữ S (toạ độ 300×600 ≈ tỉ lệ khung thật, giãn nhẹ theo máy): đi qua phía đối diện mỗi mục, tiếp tuyến dọc ở mỗi đỉnh.
-// Không dùng vector-effect non-scaling-stroke: Chrome tính sai nét đứt pathLength → đường vẽ dần bị đứt khúc.
-const X = 3, Y = 6;
-const pts = items.map((_, k) => [(k % 2 ? 10 : 90) * X, ((k + 0.5) / n) * 100 * Y]);
-const dy = (100 / n) * Y;
-let d = `M${100 * X + 6} -4 C ${96 * X} 0, ${pts[0][0]} ${pts[0][1] - dy * 0.5}, ${pts[0][0]} ${pts[0][1]}`;   // vào từ mép phải dưới tiêu đề, không cắt mục đầu
-for (let k = 1; k < n; k++) d += ` C ${pts[k - 1][0]} ${pts[k - 1][1] + dy * 0.28}, ${pts[k][0]} ${pts[k][1] - dy * 0.28}, ${pts[k][0]} ${pts[k][1]}`;
+// Đường cong như mẫu "Тайминг" (13/12, dò theo ảnh mẫu): vào từ mép trái ngay dưới tiêu đề, chéo xuống sang phải,
+// rồi uốn chữ S mềm, đỉnh phải ~86% / đáy trái ~14% ngang tầm từng mục (mục ở phía đối diện), ra ở đáy.
+// Toạ độ 300×600 ≈ tỉ lệ khung thật. Không dùng vector-effect non-scaling-stroke: Chrome tính sai nét đứt pathLength → đứt khúc.
+const X = 3, Y = 6, LEAD = 0.55;                       // LEAD: khoảng đầu (theo đơn vị 1 hàng) cho đoạn chéo vào, như mẫu
+const rows = n + LEAD;
+const pts = items.map((_, k) => [(k % 2 ? 14 : 86) * X, ((LEAD + k + 0.5) / rows) * 100 * Y]);
+const dy = (100 / rows) * Y;
+let d = `M-4 0 C ${30 * X} ${dy * 0.15}, ${pts[0][0]} ${pts[0][1] - dy * 0.75}, ${pts[0][0]} ${pts[0][1]}`;
+for (let k = 1; k < n; k++) d += ` C ${pts[k - 1][0]} ${pts[k - 1][1] + dy * 0.5}, ${pts[k][0]} ${pts[k][1] - dy * 0.5}, ${pts[k][0]} ${pts[k][1]}`;
 const [lx, ly] = pts[n - 1];
-d += ` C ${lx} ${ly + dy * 0.6}, ${60 * X} ${104 * Y}, ${30 * X} ${108 * Y}`;
+d += ` C ${lx} ${ly + dy * 0.5}, ${55 * X} ${100 * Y}, ${20 * X} ${104 * Y}`;
 ---
 <Screen i={2} total={total} label="Lịch trình" class="soft split tmn">
   <Picture slot="deco" src={photo} {...BG} alt="" class="sp-bg" loading="lazy" />
@@ -38,7 +40,7 @@ d += ` C ${lx} ${ly + dy * 0.6}, ${60 * X} ${104 * Y}, ${30 * X} ${108 * Y}`;
         <path class="draw" pathLength="1" d={d} fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
       </svg>
       {items.map(({ t, what, art }, k) => (
-        <li class={k % 2 ? 'r' : 'l'} style={`--t0:${at(k).t0}s;--t1:${at(k).t1}s`}>
+        <li class={k % 2 ? 'r' : 'l'} style={`grid-row:${k + 2};--t0:${at(k).t0}s;--t1:${at(k).t1}s`}>
           <span class="art">{(art as readonly DoodleName[]).map((a, j) => <Doodle name={a} w={iw(a)} delay={+(at(k).t1 + j * 0.15).toFixed(2)} />)}</span>
           <span class="what hw">{what}</span>
           <time><span class="circ">{t}
