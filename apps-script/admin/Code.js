@@ -106,7 +106,6 @@ var CC_ROWS = [
   ['dumpNote', 'Màn ảnh cưới: câu viết tay dưới ảnh (chỉ chữ thường)', 'còn nhiều ảnh lắm, tới tiệc xem nha', 'còn nhiều ảnh lắm, mời {goi} tới tiệc xem ạ'],
   ['rsvpAsk', 'Màn hồi âm: câu viết tay trên ảnh, trên tờ giấy (chữ thường, chỉ hoa V K L H N)', 'Vui lòng xác nhận tham gia để {minh} có thể chuẩn bị đón tiếp {goi} thật chu đáo', 'Kính mong {goi} xác nhận tham dự để {minh} chuẩn bị đón tiếp {goi} thật chu đáo ạ'],
   ['yesLabel', 'Màn hồi âm: nút chọn sẽ tới', 'Tới chứ!', 'Có, sẽ tới'],
-  ['noLabel', 'Màn hồi âm: nút chọn không tới', 'Tiếc quá, không tới được', 'Rất tiếc, không tới được'],
   ['noteLabel', 'Màn hồi âm: câu viết tay ở ô lời nhắn (tối đa 2 dòng)', 'Lời nhắn nhủ (lời chúc, đăng kí hát một bài, đi cùng...)', 'Lời nhắn (lời chúc, người đi cùng...)'],
   ['pickFirst', 'Nút Gửi khi chưa chọn tới hay không', 'Chọn tới hay không trước nha', '{Goi} chọn giúp {minh} nhé ạ'],
   ['thanks', 'Nút Gửi sau khi gửi (sẽ tới)', 'Đã gửi, cảm ơn {goi} nha!', 'Đã gửi, cảm ơn {goi} ạ!'],

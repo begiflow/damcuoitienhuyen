@@ -19,7 +19,6 @@ const T = {
   // 13/12 chủ thiệp: câu viết tay trên ảnh, ngay trên tờ giấy hồi âm (thay kicker + tiêu đề + hạn + câu hỏi)
   rsvpAsk: ['Vui lòng xác nhận tham gia để {minh} có thể chuẩn bị đón tiếp {goi} thật chu đáo', 'Kính mong {goi} xác nhận tham dự để {minh} chuẩn bị đón tiếp {goi} thật chu đáo ạ'],
   yesLabel: ['Tới chứ!', 'Có, sẽ tới'],
-  noLabel: ['Tiếc quá, không tới được', 'Rất tiếc, không tới được'],
   noteLabel: ['Lời nhắn nhủ (lời chúc, đăng kí hát một bài, đi cùng...)', 'Lời nhắn (lời chúc, người đi cùng...)'], // viết tay, thay nhãn in hoa + gợi ý ô nhắn
   pickFirst: ['Chọn tới hay không trước nha', '{Goi} chọn giúp {minh} nhé ạ'],
   thanks: ['Đã gửi, cảm ơn {goi} nha!', 'Đã gửi, cảm ơn {goi} ạ!'],
@@ -49,7 +48,7 @@ type Box = [number, number, number, number?, 1?];
 const BOX: Partial<Record<Key, Box>> = {
   veilHi: [0, 12.9, 1, 0.04], dumpNote: [3, 13.7, 2], // chữ viết tay nối nét, đo lệch hơn: chừa 3%
   // tiêu đề hồi âm: 1 dòng ở máy thấp (≤ 740px, chữ 29px); máy cao hơn chữ 33px, cho xuống 2 dòng vẫn đủ chỗ
-  rsvpAsk: [4, 12.2, 3], yesLabel: [1, 13.44, 1], noLabel: [1, 13.44, 1], noteLabel: [4, 19.9, 2],
+  rsvpAsk: [4, 12.2, 3], yesLabel: [1, 13.44, 1], noteLabel: [4, 19.9, 2],
   // nút Gửi đổi chữ theo trạng thái, chỗ chừa đủ 3 dòng (lỗi lần 2); đã gửi thì có thêm dấu ✓ nên hẹp hơn
   pickFirst: [2, 15.73, 3, 0.06], retry: [2, 15.73, 3, 0.06], retry2: [2, 15.73, 3, 0.06], thanks: [2, 14, 3, 0.06], thanksNo: [2, 14, 3, 0.06],
   helpAsk: [0, 21.86, 2],
@@ -131,7 +130,6 @@ export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: 
     dumpNote: t('dumpNote'),
     rsvpAsk: t('rsvpAsk'),
     yesLabel: t('yesLabel'),
-    noLabel: t('noLabel'),
     noteLabel: t('noteLabel'),
     pickFirst: t('pickFirst'),
     thanks: t('thanks'),
