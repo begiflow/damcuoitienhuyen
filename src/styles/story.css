@@ -326,7 +326,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .f6 .kicker, .f6 .hw { color: var(--soft); }
 .f6 .kicker { opacity: .8; }
 .bye { margin: 10px 0 0; font-size: clamp(34px, 10.5vw, 44px); font-weight: 700; line-height: 1.15; color: #fff; }
-.booth { flex: 1; min-height: 0; width: 100%; margin: 6px 0 8px; display: flex; justify-content: center; align-items: flex-end; }
+.booth { flex: 1; min-height: 0; width: 100%; margin: 6px 0 4px; display: flex; justify-content: flex-start; align-items: flex-end; } /* hộp quà căn trái (13/12) */
 /* màn cuối: nút trên nền tím = nền --soft chữ tím; Nhắc mình + Chỉ đường cùng 1 hàng */
 .f6 .btn { background: var(--soft); color: var(--accent); box-shadow: 0 4px 14px rgba(0,0,0,.25); }
 .acts { display: flex; justify-content: center; gap: 10px; width: 100%; margin-top: 10px; }
@@ -348,19 +348,19 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 @supports not selector(:popover-open) { .gbox, .f6 .booth { display: none; } .gift-card { display: flex; margin-top: 12px; } .gift-card .x { display: none; } }
 /* hộp quà = nút (75px, vùng chạm 84px), có màu theo tông thiệp: thân tím nhạt, nắp tím, ruy băng vàng như băng keo.
    Biết bấm được: quầng vàng phập phồng phía sau + lắc nhẹ mỗi 3s (tắt khi giảm chuyển động) */
-.gbox { position: relative; pointer-events: auto; width: 156px; height: auto; flex: none; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gbox { position: relative; pointer-events: auto; width: 187px; height: auto; flex: none; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .gbox::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: radial-gradient(circle, rgba(232,194,122,.6), rgba(232,194,122,0) 68%); }
 .gbox svg { position: relative; }
 /* hộp quà 3D (GiftBox.astro): ruy băng tím nhạt hợp tông thiệp; hộp nhỏ + lấp lánh bay nhẹ */
-.g3 { display: block; width: 156px; height: auto; overflow: visible; --rb: #a99cc4; --rb2: #8d7fb0; --rb3: #bdb2d6; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .25)); }
-.g3-tap { display: block; margin-top: -2px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: #fff; text-shadow: 0 1px 4px rgb(0 0 0 / .6); }
+.g3 { display: block; width: 187px; height: auto; overflow: visible; --rb: #a99cc4; --rb2: #8d7fb0; --rb3: #bdb2d6; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .25)); }
 @media (prefers-reduced-motion: no-preference) {
   .gbox::before { animation: halo 2.4s ease-in-out infinite; }
-  .g3-main { animation: g3f 3.2s ease-in-out infinite; }
+  .g3-main { transform-box: fill-box; transform-origin: 50% 100%; animation: g3b 2.6s ease-in-out infinite; } /* nhún nhảy: nén xuống, bật lên, rơi lại */
   .g3-m { animation: g3f 4s ease-in-out infinite; } .g3-m.m2 { animation-delay: -1s; } .g3-m.m3 { animation-delay: -2s; } .g3-m.m4 { animation-delay: -3s; }
   .g3-s { animation: g3tw 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; } .g3-s.s2 { animation-delay: -.8s; } .g3-s.s3 { animation-delay: -1.6s; }
 }
 @keyframes halo { 0%, 100% { transform: scale(.8); opacity: .45; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes g3b { 0%, 55%, 100% { translate: 0 0; scale: 1; } 64% { translate: 0 0; scale: 1.06 .92; } 74% { translate: 0 -10px; scale: .97 1.04; } 84% { translate: 0 0; scale: 1.03 .96; } 92% { scale: 1; } }
 @keyframes g3f { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
 @keyframes g3tw { 0%, 100% { opacity: .3; scale: .7; } 50% { opacity: 1; scale: 1; } }
 @keyframes wig { 0%, 78%, 100% { transform: rotate(0); } 84% { transform: rotate(-10deg); } 90% { transform: rotate(9deg); } 95% { transform: rotate(-4deg); } }

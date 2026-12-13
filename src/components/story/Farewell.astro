@@ -39,7 +39,7 @@ const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
   <h2 class="bye">SAVE THE DATE<br />{WEDDING.dateDots}</h2>
   <!-- hộp quà sát hàng nút, chừa giữa màn cho tranh; bấm → thẻ QR nổi (popover, không JS). 13/12: bỏ bó hoa + câu viết tay -->
   {showGift && (
-    <div class="booth"><button class="gbox" type="button" popovertarget="qua" aria-label={c.giftLabel}><GiftBox /><span class="g3-tap">Nhấn để mở</span></button></div>
+    <div class="booth"><button class="gbox" type="button" popovertarget="qua" aria-label={c.giftLabel}><GiftBox /></button></div>
   )}
   <!-- 2 nút dẫn ra ngoài (app Lịch, bản đồ) đặt ở màn cuối, sau hồi âm: khách không rời thiệp trước khi hồi âm (27/11) -->
   <div class="acts">
