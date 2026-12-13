@@ -270,7 +270,7 @@ function rand_(n) {
 /* ===================== Đồng bộ từ các tab "Khách …" =====================
  * Tab "Khách …" (mỗi người tự nhập) là nơi thêm/sửa khách. Nút này đưa thay đổi sang tab Guests:
  *  - khách mới   → thêm dòng (đoán tên gọi, xưng hô, đi cùng, kênh), rồi sinh guestID cho dòng online
- *  - khách cũ    → chỉ cập nhật nhom, duKien, soDiCung. KHÔNG đụng ten, xungHo, diCung, kenh, guestID, showGift…
+ *  - khách cũ    → chỉ cập nhật nhom, duKien, soDiCung, showGift (theo Trạng thái, xem qua_). KHÔNG đụng ten, xungHo, diCung, kenh, guestID…
  *  - khách bị xoá ở tab gốc → không xoá dòng (link có thể đã gửi), chỉ ghi vào canXem
  *  - khách đổi tên ở tab gốc (12/12) → tên mới không khớp dòng nào, dòng cũ cũng không còn khớp. Cặp nào cùng người mời và tên
  *    gần giống (bỏ dấu, ≥ 40%, cùng ghi chú cộng 20%) hiện chung 1 hộp thoại, mỗi cặp 1 ô tích (≥ 60% tích sẵn), bấm Cập nhật 1 lần.
@@ -286,7 +286,16 @@ var NGUON = {
   'Khách Anh Hiếu Bác Cúc': ['Anh Hiếu - Bác Cúc', 'giay'],
 }; // tab mới tên "Khách X" → người mời X, thiệp giấy
 var CO_LAI = 'không còn trong danh sách cũ';
-var CAN_COT = ['guestID', 'ten', 'xungHo', 'diCung', 'kenh', 'nguoiMoi', 'nhom', 'tenGoc', 'duKien', 'soDiCung', 'canXem'];
+var CAN_COT = ['guestID', 'ten', 'xungHo', 'diCung', 'kenh', 'nguoiMoi', 'nhom', 'tenGoc', 'duKien', 'soDiCung', 'canXem', 'showGift'];
+
+// showGift theo cột "Trạng thái" ở tab gốc (13/12 chủ thiệp): "Có thể đi" / "Không đi" → có hộp quà (mừng từ xa);
+// "Chắc chắn đi" → không (mừng trực tiếp ở tiệc). Trạng thái trống hoặc chữ khác → giữ nguyên ô (khách mới: không quà).
+function qua_(duKien, cu) {
+  var t = String(duKien || '').toLowerCase();
+  if (/chắc chắn/.test(t)) return false;
+  if (/có thể|không/.test(t)) return true;
+  return cu === true;
+}
 
 function syncGuests() { return dongBo_(null); }
 
@@ -322,6 +331,7 @@ function dongBo_(accept) {
     r[c.nhom] = s.nhom;
     r[c.duKien] = s.duKien;
     r[c.soDiCung] = s.soDiCung;
+    r[c.showGift] = qua_(s.duKien, r[c.showGift]);
     if (oldDi !== s.soDiCung) addFlag_(flags, 'đi cùng đổi ' + oldDi + '→' + s.soDiCung + ', kiểm diCung');
     delFlag_(flags, CO_LAI);
     r[c.canXem] = flags.join('; ');
@@ -383,7 +393,7 @@ function dongBo_(accept) {
   });
 
   // Ghi lại đúng các cột đồng bộ phụ trách (API đang ghi views/rsvp… ở cột khác, không bị đè)
-  if (n > 0) ['nhom', 'duKien', 'soDiCung', 'canXem'].concat(renamed ? ['tenGoc', 'ten', 'xungHo'] : []).forEach(function (k) {
+  if (n > 0) ['nhom', 'duKien', 'soDiCung', 'showGift', 'canXem'].concat(renamed ? ['tenGoc', 'ten', 'xungHo'] : []).forEach(function (k) {
     g.getRange(2, c[k] + 1, n, 1).setValues(data.map(function (r) { return [r[c[k]]]; }));
   });
 
@@ -396,7 +406,8 @@ function dongBo_(accept) {
       if (seen[k]) a.flags.push('có thể trùng người');
       seen[k] = true;
       a.canXem = a.flags.join('; ');
-      return head.map(function (h) { return h in a ? a[h] : (h === 'showGift' || h === 'daGui' ? false : ''); });
+      a.showGift = qua_(a.duKien, false);
+      return head.map(function (h) { return h in a ? a[h] : (h === 'daGui' ? false : ''); });
     });
     // Dòng cuối có dữ liệu thật (cột hộp kiểm làm getLastRow() tính cả dòng trống chỉ có FALSE)
     var last = 0;
