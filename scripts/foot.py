@@ -1,5 +1,5 @@
 # Chân tờ giấy màn 2 (13/12, theo mẫu thư mời) → src/assets/photos/02-foot.jpg
-# Mép giấy xé dạng bậc thang lên đỉnh rồi xuống, viền xơ trắng; bên dưới là cỏ (02-grass.jpg).
+# Mép giấy xé dò theo mẫu (scripts/tear-profile.json), viền xơ trắng; bên dưới là cỏ (02-grass.jpg).
 # Bên phải đỉnh: mép giấy như bị gió thổi mạnh từ bên trong, nhoè ngang (motion blur thật trên ảnh, không giả bằng CSS).
 # Ảnh vẽ ở 2x cho khung 400×150 CSS px, hiển thị giãn ngang 100% bề rộng thẻ.
 # Chạy lại: python3 scripts/foot.py
@@ -11,18 +11,13 @@ S = 2
 W, H, GRASS = 400 * S, 150 * S, 84 * S          # khung, phần cỏ (chiều cao từ đáy)
 PAPER = (250, 243, 246)                          # --paper #f6f3fa (BGR)
 r = random.Random(5)
-ctrl = [(0,6),(6,7),(6.3,16),(12,18),(12.3,27),(18,28),(18.3,37),(23,38),(23.3,45),(29,47),(29.3,55),(35,56),(35.3,62),(42,63),(46,66),(52,67),(55,64),(58,56),(62,50),(68,46),(74,42),(80,38),(88,35),(100,32)]
-def cut(xp):
-    for (x0, y0), (x1, y1) in zip(ctrl, ctrl[1:]):
-        if x0 <= xp <= x1:
-            return y0 + (y1 - y0) * ((xp - x0) / (x1 - x0) if x1 > x0 else 0)
-    return ctrl[-1][1]
-# mép (px từ đáy khung): cỏ cao GRASS, giấy phủ xuống tới GRASS - 68 + cut
+import json
+prof = json.load(open('scripts/tear-profile.json'))           # mép xé dò theo mẫu chủ thiệp gửi (px CSS, 0 = điểm cao nhất)
+bp = np.array(prof['bottom'], np.float32); PEAK = prof['peak']
 xs = np.arange(W)
-edge = np.array([(GRASS - (68 - cut(x * 100 / (W - 1))) * S / 1) for x in xs], dtype=np.float32)
-edge = edge + np.array([r.uniform(-1.1, 1.1) * S for _ in xs])
-edge = cv2.GaussianBlur(edge.reshape(1, -1), (1, 3), 0).ravel()
-ytop = H - edge                                   # y (từ trên) của mép giấy
+ytop = (30 + np.interp(xs / (W - 1) * (len(bp) - 1), np.arange(len(bp)), bp)) * S    # y (từ trên) của mép giấy
+ytop = ytop + np.array([r.uniform(-.9, .9) * S for _ in xs])                        # răng cưa li ti
+                                   # y (từ trên) của mép giấy
 
 grass = cv2.imread('src/assets/photos/02-grass.jpg')
 grass = cv2.resize(grass, (W, GRASS + 60 * S), interpolation=cv2.INTER_AREA)
@@ -38,6 +33,25 @@ shadow = cv2.GaussianBlur(((yy >= ytop[None, :] + 2 * S) & (yy < ytop[None, :] +
 out = out * (1 - 0.25 * shadow[..., None])
 out = out * (1 - paper_mask[..., None]) + np.array(PAPER, np.float32) * paper_mask[..., None]
 
+# mép giấy bên phải bị gió lật lên: phần mặt dưới tờ giấy (xám nhạt, tối dần xuống) lộ ra giữa mép cũ và mép bị nhấc,
+# mép bị nhấc lượn sóng; rồi cả vùng bị nhoè ngang mạnh như ảnh chụp lúc gió thổi
+xn = xs / (W - 1)
+ipk = int(PEAK * (W - 1)); ypk = ytop[ipk]                              # đỉnh dốc
+on = np.clip((xn - PEAK) / 0.06, 0, 1)                                  # từ đỉnh sang phải
+yflap = np.where(xn > PEAK, ypk - (9 + 5 * np.sin(xn * 13 + .5) + 3 * np.sin(xn * 37 + 1)) * S * on, ytop)
+yflap = np.minimum(yflap, ytop)
+ybot = ytop + (16 + 10 * np.sin(xn * 11 + 2)) * S * on                    # tờ giấy bay phủ xuống cả phần cỏ bên phải
+t = np.clip((yy - yflap[None, :]) / np.maximum((ybot - yflap)[None, :], 1), 0, 1)
+# mặt dưới tờ giấy lật lên: sát mép bị nhấc xám đậm, nhạt dần, gần mép cũ có vệt trắng sáng
+c0, c1, c2 = np.array([136, 142, 148], np.float32), np.array([196, 202, 208], np.float32), np.array([246, 247, 250], np.float32)
+under = np.where(t[..., None] < 0.6, c0 + (c1 - c0) * (t[..., None] / 0.6), c1 + (c2 - c1) * ((t[..., None] - 0.6) / 0.4))
+flap = cv2.GaussianBlur(((yy >= yflap[None, :]) & (yy < ybot[None, :])).astype(np.float32), (0, 0), 1.5 * S)
+out = out * (1 - flap[..., None]) + under * flap[..., None]
+# cỏ ngay dưới mép bên phải mờ sương (giấy bay che một phần)
+haze = np.clip(1 - (yy - ytop[None, :]) / (50 * S), 0, 1) * (yy >= ytop[None, :]) * on[None, :] * 0.5
+out = out * (1 - haze[..., None]) + np.array([236, 236, 238], np.float32) * haze[..., None]
+ymid = (ybot + yflap) / 2                                               # tâm vùng gió: giữa mép cũ và mép bị nhấc
+
 # gió: nhoè ngang mạnh bên phải đỉnh, hơi chếch lên, quanh mép giấy
 def motion(im, length, angle):
     k = np.zeros((length, length), np.float32); k[length // 2, :] = 1
@@ -46,13 +60,14 @@ def motion(im, length, angle):
     return cv2.filter2D(im, -1, k, borderType=cv2.BORDER_REPLICATE)
 src = out * (1 - 0.35 * shadow[..., None])                             # bóng mép đậm hơn trước khi nhoè → vệt xám như mẫu
 rows = cv2.GaussianBlur(np.random.default_rng(7).normal(0, 1, (H, 1)).astype(np.float32), (1, 0), sigmaX=0, sigmaY=1.6 * S)
-src = src * (1 + 0.16 * rows[..., None] / rows.std())                    # vệt sáng tối theo hàng → nhoè ra thành sọc gió
-blur = motion(src, 140 * S + 1, 5)
+below = cv2.GaussianBlur((yy >= yflap[None, :] - 2 * S).astype(np.float32), (0, 0), 3 * S)   # chỉ vùng giấy bị lật + cỏ, không làm tối giấy phía trên
+src = src * (1 + 0.30 * (rows / rows.std())[..., None] * below[..., None])                    # vệt sáng tối theo hàng → nhoè ra thành sọc gió
+blur = motion(src, 170 * S + 1, 4)
 blur2 = motion(src, 70 * S + 1, -4)
-x_ramp = np.clip((xs / W - 0.50) / 0.14, 0, 1)                         # bắt đầu sau đỉnh
+x_ramp = np.clip((xs / W - PEAK + 0.02) / 0.10, 0, 1)                         # bắt đầu sau đỉnh
 dist = np.abs(yy - ytop[None, :])                                       # gần mép thì nhoè mạnh
-d = (yy - ytop[None, :]).astype(np.float32)                              # âm: trên mép (giấy), dương: dưới mép (cỏ)
-band = np.exp(-(d / np.where(d < 0, 34 * S, 26 * S)) ** 2)
+d = (yy - ymid[None, :]).astype(np.float32)                              # âm: trên mép (giấy), dương: dưới mép (cỏ)
+band = np.exp(-(d / np.where(d < 0, 40 * S, 48 * S)) ** 2)
 m = (band * x_ramp[None, :]).astype(np.float32)
 mix = 0.55 * blur + 0.45 * blur2
 out = out * (1 - m[..., None]) + mix * m[..., None]
