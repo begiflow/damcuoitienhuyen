@@ -40,7 +40,8 @@ ipk = int(PEAK * (W - 1)); ypk = ytop[ipk]                              # đỉn
 on = np.clip((xn - PEAK) / 0.06, 0, 1)                                  # từ đỉnh sang phải
 yflap = np.where(xn > PEAK, ypk - (9 + 5 * np.sin(xn * 13 + .5) + 3 * np.sin(xn * 37 + 1)) * S * on, ytop)
 yflap = np.minimum(yflap, ytop)
-ybot = ytop + (26 + 10 * np.sin(xn * 11 + 2)) * S * on                    # tờ giấy bay phủ xuống cả phần cỏ bên phải
+wedge = np.clip((xn - PEAK) / (1 - PEAK), 0, 1)                         # 0 ở đỉnh → 1 ở mép phải
+ybot = ytop + (4 + 80 * wedge ** 1.1) * S * on                           # như mẫu: vùng gió là tam giác, hẹp ở đỉnh, mở rộng xuống dần về bên phải
 t = np.clip((yy - yflap[None, :]) / np.maximum((ybot - yflap)[None, :], 1), 0, 1)
 # mặt dưới tờ giấy lật lên: sát mép bị nhấc xám đậm, nhạt dần, gần mép cũ có vệt trắng sáng
 c0, c1, c2 = np.array([160, 166, 172], np.float32), np.array([214, 219, 224], np.float32), np.array([246, 247, 250], np.float32)
@@ -67,7 +68,8 @@ blur2 = motion(src, 70 * S + 1, -4)
 x_ramp = np.clip((xs / W - PEAK + 0.02) / 0.10, 0, 1)                         # bắt đầu sau đỉnh
 dist = np.abs(yy - ytop[None, :])                                       # gần mép thì nhoè mạnh
 d = (yy - ymid[None, :]).astype(np.float32)                              # âm: trên mép (giấy), dương: dưới mép (cỏ)
-band = np.exp(-(d / np.where(d < 0, 40 * S, 48 * S)) ** 2)
+# vùng nhoè hình tam giác: từ mép bị nhấc xuống tới cạnh chéo ybot, mép chéo hơi mềm
+band = cv2.GaussianBlur(((yy >= yflap[None, :] - 3 * S) & (yy < ybot[None, :])).astype(np.float32), (0, 0), 7 * S)
 m = (band * x_ramp[None, :]).astype(np.float32)
 mix = 0.55 * blur + 0.45 * blur2
 out = out * (1 - m[..., None]) + mix * m[..., None]
