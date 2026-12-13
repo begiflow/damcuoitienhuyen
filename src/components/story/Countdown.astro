@@ -14,48 +14,20 @@ const units = [['d', 'NGÀY'], ['h', 'GIỜ'], ['m', 'PHÚT'], ['s', 'GIÂY']];
 const [day, month, year] = WEDDING.dateDots.split('.');
 const time = WEDDING.partyStart.slice(11, 16);
 const cd = units.map(([k, l]) => ({ k, l }));
-// THỬ 3 nội dung trên giấy (13/12): build với M2V=b|c; trống = A (vé mời 2 cột)
-const V = process.env.M2V ?? '';
 ---
-<!-- khung theo mẫu thư mời (13/12): ảnh chỉ ở nửa trên → tờ giấy xé 2 mép (vé mời 2 cột) → dải cỏ dưới cùng (ghép từ cỏ của ảnh trên) -->
+<!-- khung theo mẫu thư mời (13/12): ảnh chỉ ở nửa trên → tờ giấy xé 2 mép (chữ bố cục như mẫu: đếm ngược, HẸN NGÀY canh phải, chi tiết + ngày canh trái) → dải cỏ dưới cùng (ghép từ cỏ của ảnh trên) -->
 <Screen i={1} total={total} label="Đếm ngược" class="soft split">
   <div class="sp-ph"><Picture src={photo} {...BG} alt={`Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`} loading="lazy" /></div>
-  <div class:list={['sp-paper', V && `sp-${V}`]}>
-{V === '' && (<>
-    <div class="tk">
-      <time class="tk-l" datetime={`${year}-${month}-${day}`}><small>Tháng {month}</small><b>{day}</b><small>{year}</small></time>
-      <div class="tk-r">
-        <p class="when">{WEDDING.dateDow} · <b>{time}</b></p>
-        <p class="hw">{WEDDING.venue.name}</p>
-        <p class="lunar">{WEDDING.lunar}</p>
-      </div>
-    </div>
-    <p class="orn" aria-hidden="true">Còn</p>
-    <div class="cd" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">
-      {cd.map(({ k, l }) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
-    </div>
-  </>)}
-{V === 'b' && (<>
+  <div class="sp-paper">
+    <p class="cdl" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">còn
+      {cd.map(({ k, l }) => <span><b data-u={k}>–</b> {l.toLowerCase()}</span>)}</p>
     <h2 class="dc"><span class="hw" aria-hidden="true">H</span><span class="sr">H</span>ẸN NGÀY</h2>
-    <p class="dsub">{WEDDING.dateDow.toLowerCase()} · {WEDDING.dateDots}</p>
+    <p class="dsub hw">{WEDDING.venue.name}</p>
     <div class="dtx">
-      <p>Đón khách lúc <b>{time}</b> tại</p>
-      <p class="hw">{WEDDING.venue.name}</p>
+      <p>Đón khách lúc <b>{time}</b></p>
       <p class="lunar">{WEDDING.lunar}</p>
     </div>
-    <p class="cd cdl" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">còn
-      {cd.map(({ k, l }) => <span><b data-u={k}>–</b> {l.toLowerCase()}</span>)}</p>
-  </>)}
-{V === 'c' && (<>
-    <p class="kicker">{WEDDING.dateDow}</p>
-    <p class="bigd">{day}<i>·</i>{month}<i>·</i>{year}</p>
-    <p class="when">Đón khách <b>{time}</b></p>
-    <p class="hw">{WEDDING.venue.name}</p>
-    <p class="lunar">{WEDDING.lunar}</p>
-    <div class="cd" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">
-      {cd.map(({ k, l }) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
-    </div>
-  </>)}
+    <p class="ddate"><time datetime={`${year}-${month}-${day}`}>{WEDDING.dateDow} · {WEDDING.dateDots}</time></p>
   </div>
   <div class="sp-grass" aria-hidden="true"><Picture src={grass} widths={[480, 760, 1067]} sizes="(max-width: 480px) 100vw, 480px" formats={['avif', 'webp']} alt="" loading="lazy" /></div>
 </Screen>
