@@ -8,17 +8,12 @@ import { DOODLES, type DoodleName } from './doodles';
 import Screen from './Screen.astro';
 import { Picture } from 'astro:assets';
 import { BG } from './img';
+import DC from './dresscode.json';
 
 interface Props { total: number }
 const { total } = Astro.props;
 const items = WEDDING.schedule;
-// dáng áo/đầm tô đặc (viewBox 40×60), nét phụ màu giấy
-const SHAPE: Record<string, { d: string; l?: string }> = {
-  vest: { d: 'M8 6 L16 2 L20 10 L24 2 L32 6 L38 14 L36 58 L4 58 L2 14 Z', l: 'M16 2 L20 28 L24 2 M20 36 v.1 M20 44 v.1' },
-  dam: { d: 'M15 2 L16 13 C 12 17, 13 21, 15 24 L5 58 L35 58 L25 24 C 27 21, 28 17, 24 13 L25 2 L23 2 L22 11 L18 11 L17 2 Z' },
-  damxoe: { d: 'M12 4 L16 2 C 17 5, 23 5, 24 2 L28 4 L31 14 L26 16 L25 24 L36 58 L4 58 L15 24 L14 16 L9 14 Z', l: 'M15 24 L25 24' },
-  somi: { d: 'M10 4 L16 2 L20 7 L24 2 L30 4 L38 17 L33 21 L30 15 L30 58 L10 58 L10 15 L7 21 L2 17 Z', l: 'M16 2 L18 9 L20 7 L22 9 L24 2 M20 10 V58' },
-};
+// gợi ý trang phục: 6 hình áo/đầm dò lại từ ảnh mẫu chủ thiệp gửi 13/12 (giữ nguyên dáng + màu), mỗi hình 1 path tô đặc
 const dc = WEDDING.dressCode;
 const n = items.length;
 // rộng hình theo cao 36px (CSS đổi cao theo màn), tỉ lệ viewBox
@@ -45,11 +40,9 @@ d += ` C ${lx} ${ly + dy * 0.5}, ${55 * X} ${100 * Y}, ${20 * X} ${104 * Y}`;
     <h2 class="tm-h hw">Lịch trình</h2>
     <div class="dc">
       <p>Gợi ý trang phục</p>
-      <div class="dc-row" role="img" aria-label={`Gợi ý trang phục: ${dc.map((x) => x.ten).join(', ')}`}>
-        {dc.map(({ mau, hinh }) => (
-          <svg viewBox="0 0 40 60" width="27" height="40" aria-hidden="true"><path d={SHAPE[hinh].d} fill={mau}></path>{SHAPE[hinh].l && <path d={SHAPE[hinh].l} fill="none" stroke="var(--paper)" stroke-width="1.6" stroke-linecap="round"></path>}</svg>
-        ))}
-      </div>
+      <svg class="dc-row" viewBox={DC.vb} role="img" aria-label={`Gợi ý trang phục: ${dc.join(', ')}`}>
+        {DC.items.map(({ mau, d }) => <path fill-rule="evenodd" fill={mau} d={d}></path>)}
+      </svg>
     </div>
     <ol class="tm">
       <svg class="tm-line" viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true">
