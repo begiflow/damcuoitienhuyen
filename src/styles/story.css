@@ -326,7 +326,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .f6 .kicker, .f6 .hw { color: var(--soft); }
 .f6 .kicker { opacity: .8; }
 .bye { margin: 10px 0 0; font-size: clamp(34px, 10.5vw, 44px); font-weight: 700; line-height: 1.15; color: #fff; }
-.booth { flex: 1; min-height: 0; width: 100%; margin: 6px 0 4px; display: flex; justify-content: flex-start; align-items: flex-end; } /* hộp quà căn trái (13/12) */
+.booth { flex: 1; min-height: 0; width: 100%; margin: 6px 0 4px; display: flex; justify-content: center; align-items: flex-end; } /* hộp quà căn giữa (13/12) */
 /* màn cuối: nút trên nền tím = nền --soft chữ tím; Nhắc mình + Chỉ đường cùng 1 hàng */
 .f6 .btn { background: var(--soft); color: var(--accent); box-shadow: 0 4px 14px rgba(0,0,0,.25); }
 .acts { display: flex; justify-content: center; gap: 10px; width: 100%; margin-top: 10px; }
