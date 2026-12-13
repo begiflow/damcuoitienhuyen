@@ -3,7 +3,6 @@ import { WEDDING } from '../../config/wedding';
 import type { Copy } from '../../lib/copy';
 import Doodle from './Doodle.astro';
 import photo from '../../assets/photos/02-countdown.jpg';
-import foot from '../../assets/photos/02-foot.jpg'; // chân tờ giấy: mép xé + cỏ (ghép từ ảnh trên) + gió thổi nhoè, vẽ bằng scripts/foot.py
 import Screen from './Screen.astro';
 import { Picture } from 'astro:assets';
 import { BG } from './img';
@@ -30,6 +29,5 @@ const cd = units.map(([k, l]) => ({ k, l }));
     </div>
     <p class="ddate"><time datetime={`${year}-${month}-${day}`}>{WEDDING.dateDow} · {WEDDING.dateDots}</time></p>
   </div>
-  <div class="sp-foot" aria-hidden="true"><Picture src={foot} widths={[480, 800]} sizes="(max-width: 480px) 100vw, 480px" formats={['avif', 'webp']} alt="" loading="lazy" /></div>
   </div>
 </Screen>
