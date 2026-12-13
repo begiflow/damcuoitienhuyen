@@ -325,7 +325,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 @keyframes fwk { 0%, 26% { opacity: 0; transform: none; } 32% { opacity: 1; } 44% { opacity: .3; } 52% { opacity: 1; } 62% { opacity: .4; } 78%, 100% { opacity: 0; transform: translateY(20px); } }
 .f6 .kicker, .f6 .hw { color: var(--soft); }
 .f6 .kicker { opacity: .8; }
-.bye { margin: 10px 0 0; font-size: calc(clamp(34px, 10.5vw, 44px) * var(--k, 1)); font-weight: 700; line-height: 1.15; color: #fff; }
+.bye { margin: 10px 0 0; font-size: clamp(34px, 10.5vw, 44px); font-weight: 700; line-height: 1.15; color: #fff; }
 .booth { flex: 1; min-height: 0; width: 100%; margin: 6px 0 8px; display: flex; justify-content: center; align-items: flex-end; }
 /* màn cuối: nút trên nền tím = nền --soft chữ tím; Nhắc mình + Chỉ đường cùng 1 hàng */
 .f6 .btn { background: var(--soft); color: var(--accent); box-shadow: 0 4px 14px rgba(0,0,0,.25); }

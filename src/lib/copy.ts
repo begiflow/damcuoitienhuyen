@@ -27,7 +27,6 @@ const T = {
   thanksNo: ['Tiếc ghê, cảm ơn {goi} đã báo nha!', 'Tiếc quá, cảm ơn {goi} đã báo {minh} ạ'],
   retry: ['Chưa gửi được, {goi} bấm lại giúp nha', 'Chưa gửi được, nhờ {goi} bấm lại giúp {minh} ạ'],
   retry2: ['Vẫn chưa gửi được, {goi} nhắn {nguoi} số {sdt} giúp nha', 'Vẫn chưa gửi được, nhờ {goi} nhắn {nguoi} số {sdt} giúp {minh} ạ'],
-  bye: ['HẸN GẶP {GOI} TỐI 23.01!', 'MONG ĐƯỢC ĐÓN {GOI} TỐI 23.01'], // dài thì tự thu nhỏ vừa 2 dòng (byeScale)
   helpAsk: ['Lạc đường? Gọi {nguoi} ({vai}):', 'Cần chỉ đường, {goi} gọi {nguoi} ({vai}) ạ:'],
 } satisfies Record<string, [string, string]>;
 
@@ -55,7 +54,7 @@ const BOX: Partial<Record<Key, Box>> = {
   s5title: [2, 10.4, 1], deadline: [0, 17.88, 1], ask: [1, 15.2, 1], yesLabel: [1, 13.44, 1], noLabel: [1, 13.44, 1], noteLabel: [1, 21.71, 2, 0.14, 1],
   // nút Gửi đổi chữ theo trạng thái, chỗ chừa đủ 3 dòng (lỗi lần 2); đã gửi thì có thêm dấu ✓ nên hẹp hơn
   pickFirst: [2, 15.73, 3, 0.06], retry: [2, 15.73, 3, 0.06], retry2: [2, 15.73, 3, 0.06], thanks: [2, 14, 3, 0.06], thanksNo: [2, 14, 3, 0.06],
-  bye: [2, 8.67, 2], helpAsk: [0, 21.86, 2],
+  helpAsk: [0, 21.86, 2],
 };
 const W = FW as Record<string, number[]>;
 function lines(s: string, [f, cap, , ls = 0, up]: Box): number {
@@ -64,12 +63,6 @@ function lines(s: string, [f, cap, , ls = 0, up]: Box): number {
   let n = 1, x = 0;
   for (const w of s.split(' ').map(em)) if (x && x + sp + w > cap) (n++, (x = w)); else x += (x ? sp : 0) + w;
   return n;
-}
-// Tiêu đề màn cuối dài (xưng hô dài, câu sửa trong Sheet) thu nhỏ từng 1% tới khi vừa 2 dòng. 1 = không cần thu.
-export function byeScale(s: string): number {
-  const [f, cap, max] = BOX.bye!;
-  for (let k = 100; k > 60; k--) if (lines(s, [f, (cap * 100) / k, max]) <= max) return k / 100;
-  return 0.6;
 }
 
 const OVR: Partial<Record<Key, Record<string, string>>> = {}; // câu → cụm → câu trong Sheet
@@ -107,8 +100,7 @@ function checkCell(key: Key, s: string, ps: Preset[], ok: Set<string>): string {
   for (const p of ps) {
     const t = fill(s, { ...vars(p), ...sample });
     const box = BOX[key];
-    if (key === 'bye') { if (byeScale(t) < 0.7) return `tiêu đề với "${p.goi}" phải thu nhỏ quá nhiều mới vừa 2 dòng, viết ngắn lại`; }
-    else if (box) { const n = lines(key === 'helpAsk' ? t + ' 0900 000 000' : t, box); if (n > box[2]) return `với "${p.goi}" câu xuống ${n} dòng trên điện thoại nhỏ, tối đa ${box[2]} dòng: viết ngắn lại`; }
+    if (box) { const n = lines(key === 'helpAsk' ? t + ' 0900 000 000' : t, box); if (n > box[2]) return `với "${p.goi}" câu xuống ${n} dòng trên điện thoại nhỏ, tối đa ${box[2]} dòng: viết ngắn lại`; }
     else if (t.length > 80) return `dài ${t.length} ký tự, tối đa 80`; // ogTitle: Zalo cắt bớt
     const miss = HW.has(key) ? [...new Set(t)].filter((ch) => !HW_SET.has(ch)) : [];
     if (miss.length) return `chữ viết tay không có ký tự ${miss.join(' ')} (chỉ chữ thường)`;
@@ -152,7 +144,6 @@ export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: 
     retry: t('retry'),
     // lỗi lần 2 trở đi (bấm lại cũng vô ích khi link không còn trong Sheet / gửi quá nhiều lần): nhắn người hỗ trợ (số ở tab Config)
     retry2: (n: string, sdt: string) => t('retry2', { nguoi: n, sdt }),
-    bye: t('bye').replace(/ (\S+)$/, ' $1'), // không để chữ cuối đứng 1 mình 1 dòng
     giftLabel: le ? 'MỪNG CƯỚI TỪ XA' : `QUÀ MỪNG (NẾU ${GOI} MUỐN)`, // chỉ đọc cho máy đọc màn hình
     // số gọi khi lạc đường (Farewell.astro)
     helpAsk: (n: string, r: string) => t('helpAsk', { nguoi: n, vai: r }),
