@@ -29,7 +29,7 @@ const { i, total, label, class: cls = '', id, bg, eager = false, lqip, bare = fa
   {i < total - 1 && <button type="button" class="tap next" aria-label="Màn tiếp theo" data-go="1"></button>}
   <slot name="deco" />
   {bg && !bare ? (
-    <div class="body"><div class="sheet-wrap"><span class="tape" aria-hidden="true"></span><div class="sheet"><slot /></div></div></div>
+    <div class="body"><slot name="above" /><div class="sheet-wrap"><span class="tape" aria-hidden="true"></span><div class="sheet"><slot /></div></div></div>
   ) : (
     <div class="body"><slot /></div>
   )}

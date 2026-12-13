@@ -1,7 +1,7 @@
 // Ghép câu chữ từng màn theo preset xưng hô. Không viết đại từ ở chỗ khác.
 // Tab CauChu trong Sheet: mỗi cụm xưng hô (xungho.ts CUM) 1 cột câu riêng, ghi đè lúc build (mergeCopy).
 // Ô trống hoặc sai → câu mặc định dưới đây: mẫu [thân, lễ] chọn theo cụm (CUM.le).
-// Chỗ điền {goi} {Goi} {GOI} {minh} {Minh} {MINH} {han} lấy theo mã xưng hô của khách.
+// Chỗ điền {goi} {Goi} {GOI} {minh} {Minh} {MINH} lấy theo mã xưng hô của khách.
 // Đổi bộ câu ở đây thì đổi cả CC_ROWS trong apps-script/admin/Code.js (câu điền sẵn khi tạo tab).
 
 import hwChars from '../../scripts/hw-chars.txt?raw';
@@ -16,12 +16,11 @@ const T = {
   veilHi: ['thân gửi', 'kính gửi'], // dòng nhỏ trên tên khách ở lớp sương
   ogTitle: [`Gửi {khach} · ${G} cưới rồi!`, `Kính mời {khach} · Thiệp cưới ${G}`], // ảnh xem trước Zalo/Messenger
   dumpNote: ['còn nhiều ảnh lắm, tới tiệc xem nha', 'còn nhiều ảnh lắm, mời {goi} tới tiệc xem ạ'], // chữ viết tay
-  s5title: ['Chốt kèo nha!', 'Hồi âm giúp {minh} ạ'],
-  deadline: ['Báo {minh} trước {han} nha', '{Goi} báo giúp {minh} trước {han} nhé ạ'],
-  ask: ['{Goi} tới được không?', '{Goi} tới được không ạ?'],
+  // 13/12 chủ thiệp: câu viết tay trên ảnh, ngay trên tờ giấy hồi âm (thay kicker + tiêu đề + hạn + câu hỏi)
+  rsvpAsk: ['Vui lòng xác nhận tham gia để {minh} có thể chuẩn bị đón tiếp {goi} thật chu đáo', 'Kính mong {goi} xác nhận tham dự để {minh} chuẩn bị đón tiếp {goi} thật chu đáo ạ'],
   yesLabel: ['Tới chứ!', 'Có, sẽ tới'],
   noLabel: ['Tiếc quá, không tới được', 'Rất tiếc, không tới được'],
-  noteLabel: ['Nhắn gì cho {minh}?', '{Goi} có lời nhắn gì cho {minh} không ạ?'],
+  noteLabel: ['Lời nhắn nhủ (lời chúc, đăng kí hát một bài, đi cùng...)', 'Lời nhắn (lời chúc, người đi cùng...)'], // viết tay, thay nhãn in hoa + gợi ý ô nhắn
   pickFirst: ['Chọn tới hay không trước nha', '{Goi} chọn giúp {minh} nhé ạ'],
   thanks: ['Đã gửi, cảm ơn {goi} nha!', 'Đã gửi, cảm ơn {goi} ạ!'],
   thanksNo: ['Tiếc ghê, cảm ơn {goi} đã báo nha!', 'Tiếc quá, cảm ơn {goi} đã báo {minh} ạ'],
@@ -31,17 +30,16 @@ const T = {
 } satisfies Record<string, [string, string]>;
 
 type Key = keyof typeof T;
-const HW = new Set<Key>(['dumpNote']); // font viết tay chỉ có ký tự trong scripts/hw-chars.txt
+const HW = new Set<Key>(['dumpNote', 'rsvpAsk', 'noteLabel']); // font viết tay chỉ có ký tự trong scripts/hw-chars.txt
 const HW_SET = new Set(hwChars.replace(/\n/g, ''));
 const EXTRA: Partial<Record<Key, string[]>> = { ogTitle: ['khach'], retry2: ['nguoi', 'sdt'], helpAsk: ['nguoi', 'vai'] };
-const BASE = ['goi', 'Goi', 'GOI', 'minh', 'Minh', 'MINH', 'han'];
+const BASE = ['goi', 'Goi', 'GOI', 'minh', 'Minh', 'MINH'];
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const fill = (t: string, v: Record<string, string>) => t.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? '');
 const vars = (p: { goi: string; minh: string }) => ({
   goi: p.goi, Goi: cap(p.goi), GOI: p.goi.toUpperCase(),
   minh: p.minh, Minh: cap(p.minh), MINH: p.minh.toUpperCase(),
-  han: WEDDING.rsvpDeadline,
 });
 
 // Mỗi câu phải giữ số dòng như câu mặc định trên máy nhỏ nhất (màn hồi âm ở 360×640 hết chỗ; màn cuối: câu phụ không đè pháo hoa).
@@ -51,7 +49,7 @@ type Box = [number, number, number, number?, 1?];
 const BOX: Partial<Record<Key, Box>> = {
   veilHi: [0, 12.9, 1, 0.04], dumpNote: [3, 13.7, 2], // chữ viết tay nối nét, đo lệch hơn: chừa 3%
   // tiêu đề hồi âm: 1 dòng ở máy thấp (≤ 740px, chữ 29px); máy cao hơn chữ 33px, cho xuống 2 dòng vẫn đủ chỗ
-  s5title: [2, 10.4, 1], deadline: [0, 17.88, 1], ask: [1, 15.2, 1], yesLabel: [1, 13.44, 1], noLabel: [1, 13.44, 1], noteLabel: [1, 21.71, 2, 0.14, 1],
+  rsvpAsk: [3, 12.2, 3], yesLabel: [1, 13.44, 1], noLabel: [1, 13.44, 1], noteLabel: [3, 14.5, 2],
   // nút Gửi đổi chữ theo trạng thái, chỗ chừa đủ 3 dòng (lỗi lần 2); đã gửi thì có thêm dấu ✓ nên hẹp hơn
   pickFirst: [2, 15.73, 3, 0.06], retry: [2, 15.73, 3, 0.06], retry2: [2, 15.73, 3, 0.06], thanks: [2, 14, 3, 0.06], thanksNo: [2, 14, 3, 0.06],
   helpAsk: [0, 21.86, 2],
@@ -131,9 +129,7 @@ export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: 
     mention: `@${handle}${kem}`,
     MINH: v.MINH,
     dumpNote: t('dumpNote'),
-    s5title: t('s5title'),
-    ask: t('ask'),
-    deadline: t('deadline'),
+    rsvpAsk: t('rsvpAsk'),
     yesLabel: t('yesLabel'),
     noLabel: t('noLabel'),
     noteLabel: t('noteLabel'),

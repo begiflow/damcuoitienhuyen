@@ -35,7 +35,6 @@ export const WEDDING = {
     { t: '19:00', what: 'Tiệc tối', art: ['plate'] },
     { t: '19:30 – 21:30', what: 'Âm nhạc & Trò chơi', art: ['dj', 'smile'] },
   ],
-  rsvpDeadline: '15.01',
   // Số điện thoại KHÔNG nằm ở đây: điền ô `sdtHoTro` trong tab Config của Sheet (đọc lúc build).
   helper: { name: 'Mai', role: 'bạn cô dâu' },
   // Quà mừng (13/12): mỗi người 1 cột trong thẻ QR. qr = tên file trong src/assets/ (VietQR cắt từ ảnh ngân hàng); trống = ô QR để trống
