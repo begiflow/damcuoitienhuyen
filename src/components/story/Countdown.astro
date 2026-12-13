@@ -15,8 +15,10 @@ const [day, month, year] = WEDDING.dateDots.split('.');
 const time = WEDDING.partyStart.slice(11, 16);
 const cd = units.map(([k, l]) => ({ k, l }));
 ---
-<!-- khung theo mẫu thư mời (13/12): ảnh chỉ ở nửa trên → tờ giấy xé 2 mép (chữ canh trái như mẫu: đếm ngược, tên nhà hàng, giờ đón khách, âm lịch, ngày) → dải cỏ dưới cùng (ghép từ cỏ của ảnh trên) -->
+<!-- khung theo mẫu thư mời (13/12): 1 tấm thẻ giữa màn, ngoài thẻ là chính ảnh đó làm mờ (cùng file, không tải thêm); trong thẻ: ảnh chỉ ở nửa trên → tờ giấy xé 2 mép (chữ canh trái như mẫu: đếm ngược, tên nhà hàng, giờ đón khách, âm lịch, ngày) → dải cỏ dưới cùng (ghép từ cỏ của ảnh trên) -->
 <Screen i={1} total={total} label="Đếm ngược" class="soft split">
+  <Picture slot="deco" src={photo} {...BG} alt="" class="sp-bg" loading="lazy" />
+  <div class="sp-card">
   <div class="sp-ph"><Picture src={photo} {...BG} alt={`Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`} loading="lazy" /></div>
   <div class="sp-paper">
     <p class="cdl" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">còn
@@ -29,4 +31,5 @@ const cd = units.map(([k, l]) => ({ k, l }));
     <p class="ddate"><time datetime={`${year}-${month}-${day}`}>{WEDDING.dateDow} · {WEDDING.dateDots}</time></p>
   </div>
   <div class="sp-grass" aria-hidden="true"><Picture src={grass} widths={[480, 760, 1067]} sizes="(max-width: 480px) 100vw, 480px" formats={['avif', 'webp']} alt="" loading="lazy" /></div>
+  </div>
 </Screen>
