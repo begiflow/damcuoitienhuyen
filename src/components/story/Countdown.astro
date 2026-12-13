@@ -15,13 +15,12 @@ const [day, month, year] = WEDDING.dateDots.split('.');
 const time = WEDDING.partyStart.slice(11, 16);
 const cd = units.map(([k, l]) => ({ k, l }));
 ---
-<!-- khung theo mẫu thư mời (13/12): ảnh chỉ ở nửa trên → tờ giấy xé 2 mép (chữ bố cục như mẫu: đếm ngược, HẸN NGÀY canh phải, chi tiết + ngày canh trái) → dải cỏ dưới cùng (ghép từ cỏ của ảnh trên) -->
+<!-- khung theo mẫu thư mời (13/12): ảnh chỉ ở nửa trên → tờ giấy xé 2 mép (chữ canh trái như mẫu: đếm ngược, tên nhà hàng, giờ đón khách, âm lịch, ngày) → dải cỏ dưới cùng (ghép từ cỏ của ảnh trên) -->
 <Screen i={1} total={total} label="Đếm ngược" class="soft split">
   <div class="sp-ph"><Picture src={photo} {...BG} alt={`Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`} loading="lazy" /></div>
   <div class="sp-paper">
     <p class="cdl" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">còn
       {cd.map(({ k, l }) => <span><b data-u={k}>–</b> {l.toLowerCase()}</span>)}</p>
-    <h2 class="dc"><span class="hw" aria-hidden="true">H</span><span class="sr">H</span>ẸN NGÀY</h2>
     <p class="dsub hw">{WEDDING.venue.name}</p>
     <div class="dtx">
       <p>Đón khách lúc <b>{time}</b></p>
