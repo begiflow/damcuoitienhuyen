@@ -20,8 +20,8 @@ const cd = units.map(([k, l]) => ({ k, l }));
   <div class="sp-card">
   <div class="sp-ph"><Picture src={photo} {...BG} alt={`Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`} loading="lazy" /></div>
   <div class="sp-paper">
-    <p class="cdl" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">còn
-      {cd.map(({ k, l }) => <span><b data-u={k}>–</b> {l.toLowerCase()}</span>)}</p>
+    <p class="cdl" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách"><i>còn</i>
+      {cd.map(({ k, l }) => <span><b data-u={k}>–</b> {l}</span>)}</p>
     <p class="dsub hw">{WEDDING.venue.name}</p>
     <div class="dtx">
       <p>Đón khách lúc <b>{time}</b></p>

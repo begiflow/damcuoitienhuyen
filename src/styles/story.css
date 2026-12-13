@@ -464,8 +464,12 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 /* chữ trên giấy màn 2, canh trái như mẫu: đếm ngược trên cùng, tên nhà hàng viết tay, giờ đón khách, âm lịch, ngày */
 .sp-paper { align-items: stretch; text-align: left; padding-left: 24px; padding-right: 24px; }
 .sp-paper p { margin: 0; }
-.cdl { display: flex; gap: 2px 8px; flex-wrap: nowrap; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid rgb(36 31 46 / .16); font-size: 13px; font-weight: 600; letter-spacing: .04em; white-space: nowrap; color: var(--muted); }
-.cdl b { font-size: 20px; font-weight: 700; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0; }
+/* đếm ngược nổi bật (13/12): 4 cột số lớn tím, đơn vị in hoa nhỏ bên dưới, vạch mảnh ngăn cột; "còn" là dòng nhỏ phía trên */
+.cdl { display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; padding-bottom: 12px; border-bottom: 1px solid rgb(36 31 46 / .16); color: var(--muted); }
+.cdl i { grid-column: 1 / -1; margin-bottom: 2px; font-style: normal; font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.cdl span { display: flex; flex-direction: column; align-items: center; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; line-height: 1.2; }
+.cdl span + span { border-left: 1px solid rgb(36 31 46 / .16); }
+.cdl b { font-size: 36px; line-height: 1.1; font-weight: 700; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0; }
 .sp-paper .dsub { margin-top: 12px; font-size: 20px; line-height: 1.2; color: var(--accent); }
 .dtx { margin-top: 8px; font-size: 16px; line-height: 1.45; }
 .dtx b { font-size: 20px; font-weight: 700; color: var(--accent); }
