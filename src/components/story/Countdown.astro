@@ -9,22 +9,75 @@ interface Props { c: Copy; total: number }
 const { c, total } = Astro.props;
 const units = [['d', 'NGÀY'], ['h', 'GIỜ'], ['m', 'PHÚT'], ['s', 'GIÂY']];
 const [day, month, year] = WEDDING.dateDots.split('.');
+// THỬ 3 bố cục theo mẫu thư mời (13/12): build với M2V=a|b|c, trống = bố cục hiện tại. Duyệt xong giữ 1, bỏ biến này.
+const V = process.env.M2V ?? '';
+// A: sát mẫu (giấy tràn mép xé to, tiêu đề phải có chữ H viết tay, chữ canh trái, đếm ngược 1 dòng)
+// B: giữ vé mời 2 cột, đổi khung theo mẫu · C: dải giấy xé 2 mép kẹp giữa ảnh, ngày to canh phải
+const time = WEDDING.partyStart.slice(11, 16);
+const cd = units.map(([k, l]) => ({ k, l }));
 ---
 <!-- bố cục "vé mời 2 cột" (9/12, chủ thiệp chọn): điểm nhấn duy nhất là số ngày to; trái ngày tháng năm, phải thứ + giờ + nơi + âm lịch;
      đếm ngược là thông tin thật (nhãn "CÒN", số tím đậm, vạch ngăn), không vòng tròn -->
+{V === '' && (
 <Screen bg={photo} i={1} total={total} label="Đếm ngược" class="soft">
   <Doodle slot="deco" name="disco" w={42} delay={.3} class="w hang" />
   <Doodle slot="deco" name="spark" w={12} delay={.9} class="w hang-s" />
   <div class="tk">
     <time class="tk-l" datetime={`${year}-${month}-${day}`}><small>Tháng {month}</small><b>{day}</b><small>{year}</small></time>
     <div class="tk-r">
-      <p class="when">{WEDDING.dateDow} · <b>{WEDDING.partyStart.slice(11, 16)}</b></p>
+      <p class="when">{WEDDING.dateDow} · <b>{time}</b></p>
       <p class="hw">{WEDDING.venue.name}</p>
       <p class="lunar">{WEDDING.lunar}</p>
     </div>
   </div>
   <p class="orn" aria-hidden="true">Còn</p>
   <div class="cd" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">
-    {units.map(([k, l]) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
+    {cd.map(({ k, l }) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
   </div>
 </Screen>
+)}
+{V === 'a' && (
+<Screen bg={photo} i={1} total={total} label="Đếm ngược" class="soft m2 m2a">
+  <p slot="deco" class="hw ov" aria-hidden="true">hẹn gặp nhau<br />ở tiệc cưới<br />nhé</p>
+  <h2 class="dc"><span class="hw" aria-hidden="true">H</span><span class="sr">H</span>ẸN NGÀY</h2>
+  <p class="dsub">{WEDDING.dateDow.toLowerCase()} · {WEDDING.dateDots}</p>
+  <div class="dtx">
+    <p>Đón khách lúc <b>{time}</b> tại</p>
+    <p class="hw">{WEDDING.venue.name}</p>
+    <p class="lunar">{WEDDING.lunar}</p>
+  </div>
+  <p class="cd cdl" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">còn
+    {cd.map(({ k, l }) => <span><b data-u={k}>–</b> {l.toLowerCase()}</span>)}</p>
+</Screen>
+)}
+{V === 'b' && (
+<Screen bg={photo} i={1} total={total} label="Đếm ngược" class="soft m2 m2b">
+  <p slot="deco" class="hw ov" aria-hidden="true">hẹn gặp nhau<br />ở tiệc cưới<br />nhé</p>
+  <div class="tk">
+    <time class="tk-l" datetime={`${year}-${month}-${day}`}><small>Tháng {month}</small><b>{day}</b><small>{year}</small></time>
+    <div class="tk-r">
+      <p class="when">{WEDDING.dateDow} · <b>{time}</b></p>
+      <p class="hw">{WEDDING.venue.name}</p>
+      <p class="lunar">{WEDDING.lunar}</p>
+    </div>
+  </div>
+  <p class="orn" aria-hidden="true">Còn</p>
+  <div class="cd" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">
+    {cd.map(({ k, l }) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
+  </div>
+</Screen>
+)}
+{V === 'c' && (
+<Screen bg={photo} i={1} total={total} label="Đếm ngược" class="soft m2 m2c">
+  <p slot="deco" class="hw ov" aria-hidden="true">hẹn gặp nhau<br />ở tiệc cưới<br />nhé</p>
+  <h2 class="big">{day}<span>.</span>{month}<small>{year}</small></h2>
+  <div class="dtx">
+    <p class="when">{WEDDING.dateDow} · <b>{time}</b></p>
+    <p class="hw">{WEDDING.venue.name}</p>
+    <p class="lunar">{WEDDING.lunar}</p>
+  </div>
+  <div class="cd" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">
+    {cd.map(({ k, l }) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
+  </div>
+</Screen>
+)}
