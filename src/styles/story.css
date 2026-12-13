@@ -128,7 +128,7 @@ img { display: block; }
 /* màn 3 + màn hồi âm: giấy trong 65% để thấy ảnh phía sau (cô dâu yêu cầu 27/11). Không blur (backdrop-filter nặng khi vuốt
    trên máy yếu). Chỗ ảnh tối nhất nền giấy chỉ còn ~L 0.36 → chữ phụ + giờ (tím) gốc chỉ 3.5–3.7:1; đậm hơn riêng màn này
    cho đạt ≥ 4.5:1 (đo trên ảnh thật bằng review/contrast3.js) */
-.scr.venue .sheet, #hoi-am .sheet { --muted: #36303f; --accent: #3d2b66; background: rgb(246 243 250 / .65); }
+#hoi-am .sheet { --muted: #36303f; --accent: #3d2b66; background: rgb(246 243 250 / .65); }
 #hoi-am ::placeholder { color: #4d4659; } /* gợi ý ô nhắn: #7a728a gốc mờ quá trên giấy trong */
 .sheet .grow { flex: 0 1 18px; }
 /* nét vẽ tay & nhãn nằm trên ảnh: nét trắng như bút vẽ của story, bóng nhẹ cho ảnh sáng */
@@ -193,34 +193,22 @@ img { display: block; }
 .hang { position: absolute; z-index: 2; top: 62px; left: 22px; }
 .hang-s { position: absolute; z-index: 2; top: 68px; left: 70px; }
 
-/* ---------- màn 3: tối hôm ấy ---------- */
-/* timeline zig-zag: trục giữa, mục lẻ bên trái (hình ở mép ngoài), mục chẵn bên phải, xen kẽ so le */
-/* cỡ hình theo chiều cao màn: 5 mục + tên nhà hàng phải vừa tờ giấy (máy cao 661–780px từng tràn tới 76px, 12/12) */
-.tl { --ih: clamp(28px, 36px + (100cqh - 714px) / 7, 46px); position: relative; width: 100%; max-width: 320px; margin: 18px 0 0; padding: 0; list-style: none; }
-.tl .art { display: flex; align-items: flex-end; gap: 6px; }
-.tl .art .dd { height: var(--ih); width: auto; }
-/* cảnh có người (1 hình/mục) nhiều chi tiết hơn icon nên to hơn */
-.tl .art.scene .dd { height: calc(var(--ih) * var(--sc, 1.4)); }
-.tl li:has(.scene)::after { top: calc(var(--ih) * var(--sc, 1.4) + 13px); }
-.tl::before { content: ''; position: absolute; left: 50%; top: 6px; bottom: 6px; width: 1.5px; margin-left: -.75px; background: var(--ink); opacity: .7; }
-.tl li { position: relative; width: 50%; box-sizing: border-box; display: flex; flex-direction: column; gap: 3px; padding: 2px 0; }
-.tl li + li { margin-top: -34px; }
-/* gạch nối từ trục vào mục, ngang dòng giờ (cụm hình cao --ih ở trên) */
-.tl li::after { content: ''; position: absolute; top: calc(var(--ih) + 13px); width: 9px; height: 1.5px; background: var(--ink); opacity: .7; }
-.tl .l { align-items: flex-end; padding-right: 18px; text-align: right; }
-.tl .l::after { right: 0; }
-.tl .r { margin-left: 50%; align-items: flex-start; padding-left: 18px; text-align: left; }
-.tl .r::after { left: 0; }
-.tl time { display: block; font-size: 18px; font-weight: 700; line-height: 1.2; color: var(--accent); }
-.tl .what { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; text-wrap: balance; }
-.tl .sub { display: block; margin-top: 2px; font-size: 15px; line-height: 1.25; color: var(--muted); text-wrap: balance; }
-.tl .circ { position: relative; display: inline-block; margin-bottom: 5px; }
-.tl .circ svg { position: absolute; left: -7px; top: -4px; width: calc(100% + 14px); height: calc(100% + 8px); overflow: visible; pointer-events: none; }
-/* màn thấp (360×640): hình nhỏ hơn, 2 cột lồng sát hơn; đặt sau các rule .tl để thắng cùng độ ưu tiên */
-@container (max-height: 660px) { .tl { --ih: 28px; --sc: 1.65; margin-top: 6px; } .venue .kicker { display: none; } .tl li + li { margin-top: -38px; } .scr.photo .sheet { padding-top: 18px; padding-bottom: 20px; } .sheet .grow { min-height: 0; } .venue-name { margin-top: 8px; } }
-.venue-name { margin: 12px 0 0; font-size: 42px; line-height: 1.15; }
-.addr { margin: 2px 0 14px; color: var(--muted); }
-.go { display: flex; align-items: center; gap: 8px; }
+/* ---------- màn 3: lịch trình (13/12, theo mẫu "Тайминг") ---------- */
+/* thẻ xanh ô liu (#64724a: chữ trắng 5.2:1) trên ảnh mờ như màn 2; đường cong chữ S chạy dọc, mục xen kẽ trái/phải */
+.tm-card { background: #64724a; color: #fff; align-items: center; padding: 14px 0 0; }
+.tm-h { margin: 0; font-size: 46px; line-height: 1.2; font-weight: 400; color: #fff; }
+.tm { --ih: clamp(26px, 26px + (100cqh - 640px) / 10, 44px); position: relative; flex: 1 1 auto; min-height: 0; width: 100%; margin: 0; padding: 4px 0 10px; list-style: none; display: grid; grid-template-rows: repeat(5, 1fr); }
+.tm-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: .9; }
+.tm li { position: relative; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 1px; width: 60%; text-align: center; }
+.tm .l { justify-self: start; margin-left: 5%; }
+.tm .r { justify-self: end; margin-right: 5%; }
+.tm .art { display: flex; align-items: flex-end; gap: 6px; }
+.tm .art .dd { height: var(--ih); width: auto; }
+.tm .what { display: block; font-size: 23px; line-height: 1.05; text-wrap: balance; }
+.tm time { display: block; font-size: 18px; font-weight: 600; line-height: 1.2; font-variant-numeric: lining-nums; letter-spacing: .04em; }
+.tm .circ { position: relative; display: inline-block; padding: 0 2px; }
+.tm .circ svg { position: absolute; left: -9px; top: -4px; width: calc(100% + 18px); height: calc(100% + 8px); overflow: visible; pointer-events: none; }
+@container (max-height: 660px) { .tm-h { font-size: 38px; } .tm .what { font-size: 20px; } .tm time { font-size: 16px; } }
 
 /* ---------- màn 4: ảnh ---------- */
 .grid { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; width: 100%; max-width: 330px; }
@@ -398,13 +386,14 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
   html { scroll-behavior: smooth; }
 }
 @keyframes draw { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
-/* lịch trình (12/12): từng mục hiện giờ → khoanh tròn (.55s, mục lẻ khoanh ngược chiều) → hiện chữ; mốc thời gian --t0/--t1 ở Venue.astro */
-.tl .r .circ svg { transform: scaleX(-1); }
+/* lịch trình (12/12): từng mục hiện giờ → khoanh tròn (.55s, mục lẻ khoanh ngược chiều) → hiện chữ; mốc thời gian --t0/--t1 ở Venue.astro; đường cong vẽ dần suốt chuỗi (13/12) */
+.tm .r .circ svg { transform: scaleX(-1); }
 @media (prefers-reduced-motion: no-preference) {
-  .js .scr:not(.in) .tl time, .js .scr:not(.in) .tl .what { opacity: 0; }
-  .js .scr.in .tl time { animation: tlin .25s ease-out var(--t0) both; }
-  .js .scr.in .tl .what { animation: tlin .35s ease-out var(--t1) both; }
-  .js .scr.in .tl .circ .draw { animation-duration: .55s; animation-timing-function: ease-in-out; }
+  .js .scr:not(.in) .tm time, .js .scr:not(.in) .tm .what { opacity: 0; }
+  .js .scr.in .tm time { animation: tlin .25s ease-out var(--t0) both; }
+  .js .scr.in .tm .what { animation: tlin .35s ease-out var(--t1) both; }
+  .js .scr.in .tm .circ .draw { animation-duration: .55s; animation-timing-function: ease-in-out; }
+  .js .scr.in .tm-line .draw { animation: draw 4.4s linear .2s both; }
 }
 @keyframes tlin { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes fillin { from { fill: transparent; } to { fill: currentColor; } }
