@@ -453,7 +453,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 
 /* Màn 2 (13/12, theo mẫu thư mời): ảnh nửa trên → tờ giấy xé 2 mép → dải cỏ (ghép từ cỏ của ảnh trên).
    Mép xé như mẫu: mép trên cao bên trái, xuống dần theo bậc; mép dưới là dãy bậc thang lên tới đỉnh rồi xuống; răng cưa li ti + viền xơ trắng 2px. */
-.scr.split .body { padding: 62px 32px 32px; justify-content: flex-start; align-items: stretch; gap: 0; }
+.scr.split .body { padding: 62px 32px 0; justify-content: flex-start; align-items: stretch; gap: 0; }
 .sp-bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(22px) brightness(.92) saturate(.9); }
 .sp-card { flex: 1 1 auto; min-height: 0; position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 2px; box-shadow: 0 12px 32px rgb(20 12 30 / .35); }
 .sp-ph { position: relative; flex: 0 1 50%; min-height: 0; }
@@ -465,7 +465,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .sp-paper::before, .sp-paper::after { content: ''; position: absolute; z-index: -1; inset: 0; clip-path: var(--tear); }
 .sp-paper::before { inset: -2px 0 0; background: #fff; } /* viền xơ giấy */
 .sp-paper::after { background: var(--paper); }
-.sp-foot { position: relative; z-index: 2; flex: 0 0 150px; margin-top: -10px; } /* đè lên đáy tờ giấy (che bóng mép dưới thẳng) */
+.sp-foot { position: relative; z-index: 2; flex: 0 0 182px; margin-top: -10px; } /* đè lên đáy tờ giấy (che bóng mép dưới thẳng) */
 .sp-foot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; } /* scripts/foot.py: mép xé bậc thang + cỏ + gió, giãn ngang theo thẻ */
 
 /* chữ trên giấy màn 2, canh trái như mẫu: đếm ngược trên cùng, tên nhà hàng viết tay, giờ đón khách, âm lịch, ngày */

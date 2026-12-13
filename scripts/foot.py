@@ -1,14 +1,14 @@
 # Chân tờ giấy màn 2 (13/12, theo mẫu thư mời) → src/assets/photos/02-foot.jpg
-# Mép giấy xé dò theo mẫu (scripts/tear-profile.json), viền xơ trắng; bên dưới là cỏ (02-grass.jpg).
+# Mép giấy xé dò theo mẫu (scripts/tear-profile.json), viền xơ trắng; bên dưới là lớp sọc dọc như mẫu, màu xanh rừng đậm của hàng cây trong ảnh (FOOT=grass: cỏ 02-grass.jpg).
 # Bên phải đỉnh: mép giấy như bị gió thổi mạnh từ bên trong, nhoè ngang (motion blur thật trên ảnh, không giả bằng CSS).
-# Ảnh vẽ ở 2x cho khung 400×150 CSS px, hiển thị giãn ngang 100% bề rộng thẻ.
+# Ảnh vẽ ở 2x cho khung 400×182 CSS px, hiển thị giãn ngang 100% bề rộng thẻ.
 # Chạy lại: python3 scripts/foot.py
 import random
 import cv2
 import numpy as np
 
 S = 2
-W, H, GRASS = 400 * S, 150 * S, 84 * S          # khung, phần cỏ (chiều cao từ đáy)
+W, H, GRASS = 400 * S, 182 * S, 116 * S          # khung (chân kéo tới đáy màn), phần lớp dưới (chiều cao từ đáy)
 PAPER = (250, 243, 246)                          # --paper #f6f3fa (BGR)
 r = random.Random(5)
 import json
@@ -19,8 +19,35 @@ ytop = (30 + np.interp(xs / (W - 1) * (len(bp) - 1), np.arange(len(bp)), bp)) * 
 ytop = ytop + np.array([r.uniform(-.9, .9) * S for _ in xs])                        # răng cưa li ti
                                    # y (từ trên) của mép giấy
 
-grass = cv2.imread('src/assets/photos/02-grass.jpg')
-grass = cv2.resize(grass, (W, GRASS + 60 * S), interpolation=cv2.INTER_AREA)
+import os, sys
+MODE = os.environ.get('FOOT', 'beige')                     # grass | beige | lilac | grassrib
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'src/assets/photos/02-foot.jpg'
+gh = GRASS + 60 * S
+def ribs(h, w):                                           # sọc dọc mảnh như lớp dưới của mẫu (vải/giấy gân)
+    g = np.random.default_rng(3)
+    c = g.normal(0, 1, w).astype(np.float32)
+    c = cv2.GaussianBlur(c[None, :], (0, 0), sigmaX=0.9 * S)[0] * 0.6 + cv2.GaussianBlur(g.normal(0, 1, w).astype(np.float32)[None, :], (0, 0), sigmaX=6 * S)[0] * 2.2
+    c = c / c.std()
+    m = np.repeat(c[None, :], h, 0)
+    m += cv2.GaussianBlur(g.normal(0, 1, (h, w)).astype(np.float32), (0, 0), sigmaX=0.6, sigmaY=8 * S) * 0.35
+    return m
+if MODE == 'grass':
+    grass = cv2.imread('src/assets/photos/02-grass.jpg')
+    grass = cv2.resize(grass, (W, gh), interpolation=cv2.INTER_AREA)
+else:
+    m = ribs(gh, W)
+    vy = np.linspace(0, 1, gh)[:, None]
+    if MODE == 'grassrib':
+        g0 = cv2.resize(cv2.imread('src/assets/photos/02-grass.jpg'), (W, gh), interpolation=cv2.INTER_AREA).astype(np.float32)
+        grass = g0 * (1 + 0.10 * m[..., None])
+    else:
+        top, bot = ((214, 222, 230), (150, 166, 182)) if MODE == 'beige' else ((232, 218, 222), (178, 156, 166))   # BGR: be / tím xám
+        top, bot = (94, 124, 120), (36, 50, 46)            # 13/12 chủ thiệp chọn: xanh rừng đậm lấy từ hàng cây trong ảnh phía trên (BGR)
+        if os.environ.get('PAL'):                         # PAL="r,g,b;r,g,b" (trên;dưới, RGB) — màu lấy từ ảnh phía trên
+            top, bot = [tuple(int(v) for v in t.split(','))[::-1] for t in os.environ['PAL'].split(';')]
+        base = np.array(top, np.float32) * (1 - vy[..., None]) + np.array(bot, np.float32) * vy[..., None]
+        grass = base * (1 + 0.07 * m[..., None])
+    grass = np.clip(grass, 0, 255).astype(np.uint8)
 img = np.zeros((H, W, 3), np.uint8); img[:] = PAPER
 img[H - grass.shape[0]:] = grass[: H - (H - grass.shape[0])]
 yy = np.arange(H)[:, None]
@@ -80,5 +107,5 @@ rm = ((yy >= yt2[None, :]) & (yy < yt2[None, :] + 2 * S)).astype(np.float32)
 pm = cv2.GaussianBlur(pm, (3, 3), 0) * on[None, :]
 out = out * (1 - rm[..., None] * on[None, :, None]) + 255 * rm[..., None] * on[None, :, None]
 out = out * (1 - pm[..., None]) + np.array(PAPER, np.float32) * pm[..., None]
-cv2.imwrite('src/assets/photos/02-foot.jpg', np.clip(out, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 82, cv2.IMWRITE_JPEG_PROGRESSIVE, 1])
+cv2.imwrite(OUT, np.clip(out, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 82, cv2.IMWRITE_JPEG_PROGRESSIVE, 1])
 print('ok', out.shape)
