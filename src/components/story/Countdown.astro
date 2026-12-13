@@ -3,32 +3,33 @@ import { WEDDING } from '../../config/wedding';
 import type { Copy } from '../../lib/copy';
 import Doodle from './Doodle.astro';
 import photo from '../../assets/photos/02-countdown.jpg';
+import foot from '../../assets/photos/02-foot.jpg'; // chân tờ giấy: mép xé + cỏ (ghép từ ảnh trên) + gió thổi nhoè, vẽ bằng scripts/foot.py
 import Screen from './Screen.astro';
+import { Picture } from 'astro:assets';
+import { BG } from './img';
 
 interface Props { c: Copy; total: number }
 const { c, total } = Astro.props;
 const units = [['d', 'NGÀY'], ['h', 'GIỜ'], ['m', 'PHÚT'], ['s', 'GIÂY']];
 const [day, month, year] = WEDDING.dateDots.split('.');
+const time = WEDDING.partyStart.slice(11, 16);
+const cd = units.map(([k, l]) => ({ k, l }));
 ---
-<!-- bố cục "vé mời 2 cột" (9/12, chủ thiệp chọn): điểm nhấn duy nhất là số ngày to; trái ngày tháng năm, phải thứ + giờ + nơi + âm lịch;
-     đếm ngược là thông tin thật (nhãn "CÒN", số tím đậm, vạch ngăn), không vòng tròn -->
-<Screen bg={photo} i={1} total={total} label="Đếm ngược" class="soft">
-  <Doodle slot="deco" name="disco" w={42} delay={.3} class="w hang" />
-  <Doodle slot="deco" name="spark" w={12} delay={.9} class="w hang-s" />
-  <div class="tk">
-    <time class="tk-l" datetime={`${year}-${month}-${day}`}><small>Tháng {month}</small><b>{day}</b><small>{year}</small></time>
-    <div class="tk-r">
-      <p class="when">{WEDDING.dateDow} · <b>{WEDDING.partyStart.slice(11, 16)}</b></p>
-      <p class="hw">{WEDDING.venue.name}</p>
+<!-- khung theo mẫu thư mời (13/12): 1 tấm thẻ giữa màn, ngoài thẻ là chính ảnh đó làm mờ (cùng file, không tải thêm); trong thẻ: ảnh chỉ ở nửa trên → tờ giấy xé 2 mép (chữ canh trái như mẫu: đếm ngược, tên nhà hàng, giờ đón khách, âm lịch, ngày) → dải cỏ dưới cùng (ghép từ cỏ của ảnh trên) -->
+<Screen i={1} total={total} label="Đếm ngược" class="soft split">
+  <Picture slot="deco" src={photo} {...BG} alt="" class="sp-bg" loading="lazy" />
+  <div class="sp-card">
+  <div class="sp-ph"><Picture src={photo} {...BG} alt={`Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`} loading="lazy" /></div>
+  <div class="sp-paper">
+    <p class="cdl" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">còn
+      {cd.map(({ k, l }) => <span><b data-u={k}>–</b> {l.toLowerCase()}</span>)}</p>
+    <p class="dsub hw">{WEDDING.venue.name}</p>
+    <div class="dtx">
+      <p>Đón khách lúc <b>{time}</b></p>
       <p class="lunar">{WEDDING.lunar}</p>
     </div>
+    <p class="ddate"><time datetime={`${year}-${month}-${day}`}>{WEDDING.dateDow} · {WEDDING.dateDots}</time></p>
   </div>
-  <p class="orn" aria-hidden="true">Còn</p>
-  <div class="cd" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">
-    {units.map(([k, l]) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
-  </div>
-  <div class="dress">
-    <p class="kicker">Gợi ý trang phục</p>
-    <ul>{WEDDING.dressCode.map((d) => <li><i style={`--c:${d.mau}`}></i>{d.ten}</li>)}</ul>
+  <div class="sp-foot" aria-hidden="true"><Picture src={foot} widths={[480, 800]} sizes="(max-width: 480px) 100vw, 480px" formats={['avif', 'webp']} alt="" loading="lazy" /></div>
   </div>
 </Screen>

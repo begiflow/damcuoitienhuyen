@@ -188,29 +188,8 @@ img { display: block; }
 /* ---------- màn 2: đếm ngược ---------- */
 /* bố cục "vé mời 2 cột" (9/12): trái ngày (số to tím = điểm nhấn duy nhất), vạch dọc, phải thứ · giờ / nơi / âm lịch */
 .scr.soft .sheet { padding: 26px 18px 18px; }
-.tk { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 18px; width: min(100%, 310px); text-align: left; }
-.tk-l { display: flex; flex-direction: column; align-items: center; padding-right: 18px; border-right: 1px solid rgb(36 31 46 / .2); }
-.tk-l small { font-size: 11px; font-weight: 600; line-height: 1.2; letter-spacing: .24em; padding-left: .24em; text-transform: uppercase; color: var(--muted); }
-.tk-l b { font-size: 62px; font-weight: 600; line-height: 1; color: var(--accent); }
-.tk-r p { margin: 0; }
-.when { font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: .06em; }
-.when b { margin-left: 2px; font-size: 22px; font-weight: 700; color: var(--accent); }
-.tk-r .hw { margin-top: 2px; font-size: 30px; line-height: 1.2; }
 .lunar { font-size: 13px; line-height: 1.3; color: var(--muted); }
 /* đếm ngược: nhãn "CÒN" giữa 2 vạch, 4 ô số tím đậm ngăn bằng vạch mảnh */
-.orn { display: flex; align-items: center; gap: 10px; width: min(100%, 300px); margin: 16px 0 10px; font-size: 11px; font-weight: 600; line-height: 1.2; letter-spacing: .32em; padding-left: .32em; text-transform: uppercase; color: var(--muted); }
-.orn::before, .orn::after { content: ''; flex: 1; height: 1px; background: rgb(36 31 46 / .16); }
-.cd { display: grid; grid-template-columns: repeat(4, 1fr); width: min(100%, 300px); }
-.cd > div { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.cd > div + div { border-left: 1px solid rgb(36 31 46 / .14); }
-.cd b { font-size: 26px; font-weight: 700; line-height: 1; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
-.cd span { font-size: 10px; font-weight: 600; line-height: 1.2; letter-spacing: .16em; padding-left: .16em; color: var(--muted); }
-/* dress code gọn 1 dòng: chấm màu thật + tên màu (không dựa vào màu để hiểu) */
-.dress { margin: 16px 0 0; }
-.dress .kicker { font-size: 11px; }
-.dress ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 6px 0 0; padding: 0; list-style: none; }
-.dress li { display: flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 500; line-height: 1.2; }
-.dress i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(36,31,46,.18); }
 .hang { position: absolute; z-index: 2; top: 62px; left: 22px; }
 .hang-s { position: absolute; z-index: 2; top: 68px; left: 70px; }
 
@@ -471,3 +450,30 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .js:not(.op) .nudge { opacity: 0; } /* còn sương thì chưa gợi ý sang màn */
 /* dưới sương vẫn thấy rõ cô dâu chú rể; vén sương thì ảnh bìa mới "rửa" (develop) */
 .js:not(.op) .scr:not(.in) .develop { filter: none; }
+
+/* Màn 2 (13/12, theo mẫu thư mời): ảnh nửa trên → tờ giấy xé 2 mép → dải cỏ (ghép từ cỏ của ảnh trên).
+   Mép xé như mẫu: mép trên cao bên trái, xuống dần theo bậc; mép dưới là dãy bậc thang lên tới đỉnh rồi xuống; răng cưa li ti + viền xơ trắng 2px. */
+.scr.split .body { padding: 62px 32px 0; justify-content: flex-start; align-items: stretch; gap: 0; }
+.sp-bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(22px) brightness(.92) saturate(.9); }
+.sp-card { flex: 1 1 auto; min-height: 0; position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 2px; box-shadow: 0 12px 32px rgb(20 12 30 / .35); }
+.sp-ph { position: relative; flex: 0 1 50%; min-height: 0; }
+.sp-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sp-ph img { object-position: 50% 0; } /* lấy phần trên của ảnh: thấy nhiều trời hơn */
+.sp-paper { --tear: polygon(0% 0px,0.5% 7px,1% 7px,1.5% 6px,2% 4px,2.5% 4px,3% 5px,3.5% 7px,4% 10px,4.5% 11px,5% 13px,5.5% 15px,6% 18px,6.5% 19px,7% 20px,7.5% 20px,8% 20px,8.5% 20px,9% 20px,9.5% 20px,10% 21px,10.5% 24px,11% 25px,11.5% 25px,12% 25px,12.5% 25px,13% 25px,13.5% 25px,14% 25px,14.5% 25px,15% 25px,15.5% 27px,16% 29px,16.5% 29px,17% 30px,17.5% 29px,18% 27px,18.5% 27px,19% 30px,19.5% 34px,20% 35px,20.5% 35px,21% 35px,21.5% 35px,22% 35px,22.5% 35px,23% 35px,23.5% 35px,24% 35px,24.5% 35px,25% 35px,25.5% 35px,26% 35px,26.5% 35px,27% 35px,27.5% 36px,28% 38px,28.5% 41px,29% 42px,29.5% 43px,30% 43px,30.5% 43px,31% 43px,31.5% 42px,32% 42px,32.5% 43px,33% 43px,33.5% 44px,34% 45px,34.5% 46px,35% 46px,35.5% 46px,36% 48px,36.5% 48px,37% 48px,37.5% 48px,38% 48px,38.5% 46px,39% 46px,39.5% 46px,40% 44px,40.5% 43px,41% 43px,41.5% 43px,42% 45px,42.5% 46px,43% 47px,43.5% 48px,44% 48px,44.5% 48px,45% 48px,45.5% 49px,46% 50px,46.5% 50px,47% 50px,47.5% 51px,48% 51px,48.5% 50px,49% 50px,49.5% 50px,50% 50px,50.5% 49px,51% 49px,51.5% 49px,52% 50px,52.5% 50px,53% 50px,53.5% 50px,54% 50px,54.5% 51px,55% 51px,55.5% 51px,56% 50px,56.5% 50px,57% 50px,57.5% 50px,58% 50px,58.5% 50px,59% 52px,59.5% 53px,60% 53px,60.5% 53px,61% 53px,61.5% 53px,62% 53px,62.5% 53px,63% 53px,63.5% 53px,64% 50px,64.5% 52px,65% 53px,65.5% 53px,66% 53px,66.5% 53px,67% 53px,67.5% 53px,68% 52px,68.5% 52px,69% 52px,69.5% 53px,70% 53px,70.5% 54px,71% 55px,71.5% 55px,72% 55px,72.5% 55px,73% 55px,73.5% 54px,74% 54px,74.5% 53px,75% 53px,75.5% 52px,76% 53px,76.5% 53px,77% 53px,77.5% 53px,78% 52px,78.5% 51px,79% 50px,79.5% 49px,80% 50px,80.5% 50px,81% 51px,81.5% 52px,82% 53px,82.5% 53px,83% 53px,83.5% 53px,84% 52px,84.5% 53px,85% 53px,85.5% 53px,86% 53px,86.5% 52px,87% 50px,87.5% 52px,88% 54px,88.5% 55px,89% 55px,89.5% 55px,90% 54px,90.5% 53px,91% 52px,91.5% 53px,92% 53px,92.5% 53px,93% 53px,93.5% 53px,94% 53px,94.5% 52px,95% 52px,95.5% 53px,96% 53px,96.5% 53px,97% 53px,97.5% 53px,98% 53px,98.5% 53px,99% 53px,99.5% 53px,100% 30px,100% 100%,0% 100%);
+  position: relative; z-index: 1; flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: -58px 0 0; padding: 83px 18px 10px; /* chân đè 10px lên đáy giấy (chữ không được nằm dưới đó); mép xé trên sâu nhất 55px, mép dưới cao nhất 18px dưới đáy giấy → trên − dưới = 73px: chữ cách 2 mép bằng nhau */
+  filter: drop-shadow(0 1px 1.5px rgb(20 12 30 / .22)); }
+.sp-paper::before, .sp-paper::after { content: ''; position: absolute; z-index: -1; inset: 0; clip-path: var(--tear); }
+.sp-paper::before { inset: -2px 0 0; background: #fff; } /* viền xơ giấy */
+.sp-paper::after { background: var(--paper); }
+.sp-foot { position: relative; z-index: 2; flex: 0 0 182px; margin-top: -10px; } /* đè lên đáy tờ giấy (che bóng mép dưới thẳng) */
+.sp-foot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; } /* scripts/foot.py: mép xé bậc thang + cỏ + gió, giãn ngang theo thẻ */
+
+/* chữ trên giấy màn 2, canh trái như mẫu: đếm ngược trên cùng, tên nhà hàng viết tay, giờ đón khách, âm lịch, ngày */
+.sp-paper { align-items: stretch; text-align: left; padding-left: 24px; padding-right: 24px; }
+.sp-paper p { margin: 0; }
+.cdl { display: flex; gap: 2px 8px; flex-wrap: nowrap; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid rgb(36 31 46 / .16); font-size: 13px; font-weight: 600; letter-spacing: .04em; white-space: nowrap; color: var(--muted); }
+.cdl b { font-size: 20px; font-weight: 700; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0; }
+.sp-paper .dsub { margin-top: 12px; font-size: 20px; line-height: 1.2; color: var(--accent); }
+.dtx { margin-top: 8px; font-size: 16px; line-height: 1.45; }
+.dtx b { font-size: 20px; font-weight: 700; color: var(--accent); }
+.ddate { margin-top: 10px !important; font-size: 14px; font-weight: 600; letter-spacing: .14em; color: var(--ink); font-variant-numeric: lining-nums; }
