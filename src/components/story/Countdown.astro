@@ -3,6 +3,7 @@ import { WEDDING } from '../../config/wedding';
 import type { Copy } from '../../lib/copy';
 import Doodle from './Doodle.astro';
 import photo from '../../assets/photos/02-countdown.jpg';
+import grass from '../../assets/photos/02-grass.jpg'; // dải cỏ ghép từ cỏ 2 bên ảnh trên (không có người)
 import Screen from './Screen.astro';
 import { Picture } from 'astro:assets';
 import { BG } from './img';
@@ -14,8 +15,7 @@ const [day, month, year] = WEDDING.dateDots.split('.');
 const time = WEDDING.partyStart.slice(11, 16);
 const cd = units.map(([k, l]) => ({ k, l }));
 ---
-<!-- khung theo mẫu thư mời (13/12): ảnh chỉ ở nửa trên → tờ giấy xé 2 mép (vé mời 2 cột) → dải màu cỏ dưới cùng
-     (gradient màu lấy từ cỏ trong ảnh, không tải thêm ảnh) -->
+<!-- khung theo mẫu thư mời (13/12): ảnh chỉ ở nửa trên → tờ giấy xé 2 mép (vé mời 2 cột) → dải cỏ dưới cùng (ghép từ cỏ của ảnh trên) -->
 <Screen i={1} total={total} label="Đếm ngược" class="soft split">
   <div class="sp-ph"><Picture src={photo} {...BG} alt={`Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`} loading="lazy" /></div>
   <div class="sp-paper">
@@ -32,5 +32,5 @@ const cd = units.map(([k, l]) => ({ k, l }));
       {cd.map(({ k, l }) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
     </div>
   </div>
-  <div class="sp-grass" aria-hidden="true"></div>
+  <div class="sp-grass" aria-hidden="true"><Picture src={grass} widths={[480, 760, 1067]} sizes="(max-width: 480px) 100vw, 480px" formats={['avif', 'webp']} alt="" loading="lazy" /></div>
 </Screen>
