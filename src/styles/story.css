@@ -456,11 +456,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .scr.split .body { padding: 62px 16px 16px; justify-content: flex-start; align-items: stretch; gap: 0; }
 .sp-bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(22px) brightness(.92) saturate(.9); }
 .sp-card { flex: 1 1 auto; min-height: 0; position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 2px; box-shadow: 0 12px 32px rgb(20 12 30 / .35); }
-/* như mẫu: mép xé bên phải phía dưới có lớp vải voan trắng mờ bay ngang, đè lên mép giấy và dải cỏ */
-.sp-card::after { content: ''; position: absolute; z-index: 2; right: -10%; bottom: 0; width: 66%; height: calc(max(64px, 10cqh) + 46px); pointer-events: none;
-  background: linear-gradient(176deg, #fff0 8%, rgb(250 247 242 / .9) 30%, rgb(250 247 242 / .55) 48%, rgb(250 247 242 / .95) 62%, rgb(250 247 242 / .4) 80%, #fff0 96%);
-  -webkit-mask: radial-gradient(62% 62% at 58% 58%, #000 55%, #0000 85%); mask: radial-gradient(62% 62% at 58% 58%, #000 55%, #0000 85%);
-  filter: blur(5px); transform: rotate(-7deg); }
+.sp-wind { position: absolute; z-index: 2; right: -6%; width: 58%; bottom: calc(max(64px, 10cqh) - 98px); height: 112px; pointer-events: none; transform: rotate(8deg); transform-origin: 20% 30%; }
 .sp-ph { position: relative; flex: 0 0 50%; }
 .sp-ph img, .sp-grass img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sp-ph img { object-position: 50% 0; } /* lấy phần trên của ảnh: thấy nhiều trời hơn */
