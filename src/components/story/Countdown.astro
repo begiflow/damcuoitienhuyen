@@ -27,8 +27,4 @@ const [day, month, year] = WEDDING.dateDots.split('.');
   <div class="cd" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">
     {units.map(([k, l]) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
   </div>
-  <div class="dress">
-    <p class="kicker">Gợi ý trang phục</p>
-    <ul>{WEDDING.dressCode.map((d) => <li><i style={`--c:${d.mau}`}></i>{d.ten}</li>)}</ul>
-  </div>
 </Screen>

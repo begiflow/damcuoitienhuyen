@@ -205,12 +205,6 @@ img { display: block; }
 .cd > div + div { border-left: 1px solid rgb(36 31 46 / .14); }
 .cd b { font-size: 26px; font-weight: 700; line-height: 1; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
 .cd span { font-size: 10px; font-weight: 600; line-height: 1.2; letter-spacing: .16em; padding-left: .16em; color: var(--muted); }
-/* dress code gọn 1 dòng: chấm màu thật + tên màu (không dựa vào màu để hiểu) */
-.dress { margin: 16px 0 0; }
-.dress .kicker { font-size: 11px; }
-.dress ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 6px 0 0; padding: 0; list-style: none; }
-.dress li { display: flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 500; line-height: 1.2; }
-.dress i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(36,31,46,.18); }
 .hang { position: absolute; z-index: 2; top: 62px; left: 22px; }
 .hang-s { position: absolute; z-index: 2; top: 68px; left: 70px; }
 
