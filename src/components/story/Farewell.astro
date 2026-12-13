@@ -1,6 +1,5 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import qr from '../../assets/gift-qr.png';
 import finale from '../../assets/photos/06-finale.jpg';
 import fwPng from '../../assets/fireworks.png';
 import { WEDDING } from '../../config/wedding';
@@ -13,6 +12,9 @@ import FW from './fireworks.json';
 interface Props { c: Copy; i: number; total: number; showGift: boolean; phone: string }
 const { c, i, total, showGift, phone } = Astro.props;
 const h = WEDDING.helper;
+// QR quà mừng theo tên file trong config (chỉ vào build khi có khách showGift: ảnh chỉ được import khi render thẻ)
+const QR = import.meta.glob<{ default: ImageMetadata }>('../../assets/gift-qr*.png', { eager: true });
+const qrOf = (f: string) => (f ? QR[`../../assets/${f}`]?.default : undefined);
 // Pháo hoa (9/12): pháo hoa vẽ sẵn trong tranh được tách thành từng mảnh sáng (scripts/fireworks.py), xếp chung 1 tấm.
 // Mỗi mảnh đặt đúng chỗ cũ trên tranh (% theo khung tranh), cộng sáng lên tranh → đứng yên = tranh gốc; CSS cho nổ lần lượt.
 const sheet = await getImage({ src: fwPng, format: 'webp', quality: 80 });
@@ -59,11 +61,15 @@ const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
       <p class="gc-h">HỘP QUÀ MỪNG</p>
       <button class="x" type="button" popovertarget="qua" popovertargetaction="hide" aria-label="Đóng">×</button>
       <div class="gc-b">
-        <p class="gc-who">Chú rể · Tiên</p>
-        <span class="gc-qr"><Image src={qr} alt="Mã QR chuyển khoản" width={168} height={168} densities={[2]} format="png" loading="lazy" /></span>
-        <p class="gc-bank">{WEDDING.gift.bank}</p>
-        <p class="gc-acc">{WEDDING.gift.account}</p>
-        <p class="gc-name">{WEDDING.gift.holder}</p>
+        {WEDDING.gift.map((g) => (
+          <div class="gc-col">
+            <p class="gc-who">{g.who}</p>
+            <span class="gc-qr">{qrOf(g.qr) ? <Image src={qrOf(g.qr)!} alt={`Mã QR chuyển khoản ${g.who}`} width={124} height={124} densities={[2]} format="png" loading="lazy" /> : <i class="gc-empty" aria-label="Chưa có mã QR"></i>}</span>
+            <p class="gc-bank">{g.bank || '\u00a0'}</p>
+            <p class="gc-acc">{g.account || '\u00a0'}</p>
+            <p class="gc-name">{g.holder || '\u00a0'}</p>
+          </div>
+        ))}
       </div>
     </div>
   )}

@@ -38,5 +38,9 @@ export const WEDDING = {
   rsvpDeadline: '15.01',
   // Số điện thoại KHÔNG nằm ở đây: điền ô `sdtHoTro` trong tab Config của Sheet (đọc lúc build).
   helper: { name: 'Mai', role: 'bạn cô dâu' },
-  gift: { bank: 'Vietcombank', account: '0071000877122', holder: 'NGUYEN XUAN TIEN' }, // 13/12 chủ thiệp gửi; QR VietQR cắt từ ảnh ngân hàng (src/assets/gift-qr.png)
+  // Quà mừng (13/12): mỗi người 1 cột trong thẻ QR. qr = tên file trong src/assets/ (VietQR cắt từ ảnh ngân hàng); trống = ô QR để trống
+  gift: [
+    { who: 'Chú rể · Tiên', bank: 'Vietcombank', account: '0071000877122', holder: 'NGUYEN XUAN TIEN', qr: 'gift-qr.png' },
+    { who: 'Cô dâu · Huyền', bank: '', account: '', holder: '', qr: '' }, // TODO: STK + QR cô dâu (chủ thiệp gửi sau)
+  ],
 } as const;

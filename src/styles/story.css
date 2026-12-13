@@ -332,15 +332,17 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .acts { display: flex; justify-content: center; gap: 10px; width: 100%; margin-top: 10px; }
 .f6 .acts { margin-top: auto; } /* máy không có popover: không có .booth đẩy xuống */
 .acts .btn { flex: 1 1 0; max-width: 170px; padding: 0 10px; letter-spacing: .04em; white-space: nowrap; }
-.gift-card { position: relative; margin: auto; width: min(320px, calc(100vw - 40px)); padding: 0; border: 0; overflow: hidden; background: #fff; color: var(--ink); border-radius: 18px; box-shadow: 0 16px 48px rgba(0,0,0,.4); flex-direction: column; font-size: 16px; line-height: 1.4; text-align: center; }
+.gift-card { position: relative; margin: auto; width: min(360px, calc(100vw - 24px)); padding: 0; border: 0; overflow: hidden; background: #fff; color: var(--ink); border-radius: 18px; box-shadow: 0 16px 48px rgba(0,0,0,.4); flex-direction: column; font-size: 16px; line-height: 1.4; text-align: center; }
 /* thẻ quà (13/12, theo mẫu): dải tiêu đề tím + QR trong khung trắng nổi */
 .gift-card .gc-h { padding: 18px 44px; background: var(--accent); color: #fff; font-size: 22px; font-weight: 700; letter-spacing: .08em; line-height: 1.2; }
-.gc-b { display: flex; flex-direction: column; align-items: center; padding: 18px 20px 22px; }
-.gift-card .gc-who { font-size: 17px; font-weight: 600; color: var(--accent); }
-.gc-qr { margin: 14px 0 12px; padding: 12px; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px rgba(30, 20, 50, .16), 0 0 0 1px rgba(30, 20, 50, .06); }
-.gift-card .gc-bank { color: var(--muted); font-size: 15px; }
-.gift-card .gc-acc { margin-top: 2px; font-size: 20px; font-weight: 700; letter-spacing: .06em; font-variant-numeric: lining-nums tabular-nums; }
-.gift-card .gc-name { margin-top: 2px; font-size: 15px; font-weight: 600; letter-spacing: .06em; }
+.gc-b { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px 10px 20px; } /* 2 cột: chú rể | cô dâu */
+.gc-col { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.gift-card .gc-who { font-size: 15px; font-weight: 600; color: var(--accent); }
+.gc-qr { margin: 10px 0 10px; padding: 8px; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px rgba(30, 20, 50, .16), 0 0 0 1px rgba(30, 20, 50, .06); }
+.gift-card .gc-bank { color: var(--muted); font-size: 14px; }
+.gc-empty { display: block; width: 124px; height: 124px; border-radius: 6px; background: repeating-linear-gradient(45deg, #f3f0f7 0 8px, #ebe6f2 8px 16px); } /* ô QR trống chờ cập nhật */
+.gift-card .gc-acc { margin-top: 2px; font-size: 16px; font-weight: 700; letter-spacing: .06em; font-variant-numeric: lining-nums tabular-nums; }
+.gift-card .gc-name { margin-top: 2px; font-size: 12px; font-weight: 600; letter-spacing: .06em; }
 /* chỉ đặt display khi đang mở: đặt display cho [popover] sẽ làm nó luôn hiện */
 .gift-card:popover-open { display: flex; }
 .gift-card::backdrop { background: rgba(20, 12, 30, .6); }
@@ -364,7 +366,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 @keyframes g3f { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
 @keyframes g3tw { 0%, 100% { opacity: .3; scale: .7; } 50% { opacity: 1; scale: 1; } }
 @keyframes wig { 0%, 78%, 100% { transform: rotate(0); } 84% { transform: rotate(-10deg); } 90% { transform: rotate(9deg); } 95% { transform: rotate(-4deg); } }
-.gift-card img { display: block; width: 168px; height: 168px; }
+.gift-card img { display: block; width: 124px; height: 124px; }
 .gift-card p { margin: 0; }
 .fam { font-size: 15px; line-height: 1.5; color: var(--soft); }
 .fam p { margin: 0; }

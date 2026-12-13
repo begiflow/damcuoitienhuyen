@@ -66,7 +66,7 @@ for (const file of pages) {
 
   // Quà mừng: trang không bật showGift không được chứa QR/STK
   const hasGift = /<div id="qua" popover/.test(html); // thẻ quà mừng (popover) chỉ có khi showGift
-  if (!hasGift && (html.includes(WEDDING.gift.account) || /gift-qr/.test(html))) errors.push(`${name}: lộ QR/STK dù showGift = false`);
+  if (!hasGift && (WEDDING.gift.some((g) => g.account && html.includes(g.account)) || /gift-qr/.test(html))) errors.push(`${name}: lộ QR/STK dù showGift = false`);
 
   // Chữ viết tay phải nằm trong bộ ký tự đã subset của Playwrite VN
   for (const m of html.matchAll(/<(\w+)[^>]*class="[^"]*\bhw\b[^"]*"[^>]*>(.*?)<\/\1>/gs)) {
@@ -105,7 +105,7 @@ else if (/tel:0900000000/.test(sample)) warns.push('Đang build bằng số mẫ
 if (!/youtube-nocookie\.com\/embed\//.test(readFileSync(join(DIST, 'index.html'), 'utf8'))) warns.push('Chưa có phim cưới: điền ô phimCuoi trong tab Config của Sheet');
 // iframe phim chỉ được có data-src: YouTube tải khi khách bấm, không lúc mở thiệp (luật 2)
 for (const f of walk(DIST).filter((f) => f.endsWith('.html'))) if (/<iframe[^>]*\ssrc=/.test(readFileSync(f, 'utf8'))) errors.push(`${f}: iframe có src (phải là data-src, tải khi bấm)`);
-if (/x{3}/i.test(WEDDING.gift.account)) warns.push('wedding.ts: STK quà mừng vẫn là placeholder');
+for (const g of WEDDING.gift) if (!g.account || !g.qr || /x{3}/i.test(g.account)) warns.push(`wedding.ts: quà mừng ${g.who} chưa có STK/QR`);
 if (WEDDING.venue.mapsUrl.includes('/maps/search/') && !WEDDING.venue.mapsUrl.includes('query_place_id=')) warns.push('wedding.ts: mapsUrl đang là link tìm kiếm, nên thay bằng link chia sẻ của đúng địa điểm');
 if (strict) errors.push(...warns.splice(0));
 
