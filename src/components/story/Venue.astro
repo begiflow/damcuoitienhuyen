@@ -1,6 +1,6 @@
 ---
 // Màn lịch trình (13/12, theo mẫu "Тайминг" chủ thiệp gửi): 1 tấm thẻ nền giấy như màn 2 giữa màn, ngoài thẻ là ảnh làm mờ;
-// tiêu đề + tên mục viết tay như mẫu (Great Vibes), giờ serif, 1 đường cong chữ S chạy dọc thẻ, các mục xen kẽ trái/phải: hình vẽ → tên mục → giờ.
+// tiêu đề viết tay (Great Vibes), tên mục + giờ Cormorant Garamond (13/12), 1 đường cong chữ S chạy dọc thẻ, các mục xen kẽ trái/phải: hình vẽ → tên mục → giờ.
 import { WEDDING } from '../../config/wedding';
 import photo from '../../assets/photos/03-venue.jpg';
 import Screen from './Screen.astro';
@@ -51,7 +51,7 @@ d += ` C ${lx} ${ly + dy * 0.5}, ${55 * X} ${100 * Y}, ${20 * X} ${104 * Y}`;
       {items.map(({ t, what, art }, k) => (
         <li class={k % 2 ? 'r' : 'l'} style={`grid-row:${k + 1};--t0:${at(k).t0}s;--t1:${at(k).t1}s`}>
           <span class="art">{art.map((a) => <img src={src(a)} width={SZ[a][0]} height={SZ[a][1]} style={`--k:${SZ[a][1] / 100}`} alt="" loading="lazy" decoding="async" />)}</span>
-          <span class="what hw">{what}</span>
+          <span class="what">{what}</span>
           <time><span class="circ">{t}
             <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
               <path class="draw" pathLength="1" d="M2 6 C 25 3.5, 60 8, 98 4.5" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke" style={`animation-delay:${+(at(k).t0 + 0.1).toFixed(2)}s`}></path>

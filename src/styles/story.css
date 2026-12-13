@@ -210,11 +210,11 @@ img { display: block; }
 .tm .r { justify-self: end; margin-right: 3%; }
 .tm .art { display: flex; align-items: flex-end; gap: 6px; }
 .tm .art img { display: block; height: calc(var(--ih) * 1.2 * var(--k)); width: auto; mix-blend-mode: multiply; } /* nền trắng của ảnh hoà vào giấy */
-.tm .what { display: block; font-size: 22px; line-height: 1.1; text-wrap: balance; }
+.tm .what { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; text-wrap: balance; }
 .tm time { display: block; margin-top: 2px; font-size: 18px; font-weight: 700; color: var(--accent); line-height: 1.2; font-variant-numeric: lining-nums; letter-spacing: .04em; }
 .tm .circ { position: relative; display: inline-block; padding: 0 2px; }
 .tm .circ svg { position: absolute; left: -6px; bottom: -5px; width: calc(100% + 12px); height: 7px; overflow: visible; pointer-events: none; } /* gạch chân vẽ tay dưới giờ */
-@container (max-height: 660px) { .tm-h { font-size: 38px; } .dc { --dch: 26px; } .dc p { font-size: 14px; } .tm .what { font-size: 19px; } .tm time { font-size: 16px; } }
+@container (max-height: 660px) { .tm-h { font-size: 38px; } .dc { --dch: 26px; } .dc p { font-size: 14px; } .tm .what { font-size: 16px; } .tm time { font-size: 16px; } }
 
 /* ---------- màn 4: ảnh ---------- */
 .grid { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; width: 100%; max-width: 330px; }
