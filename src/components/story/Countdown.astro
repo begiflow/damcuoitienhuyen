@@ -11,84 +11,26 @@ interface Props { c: Copy; total: number }
 const { c, total } = Astro.props;
 const units = [['d', 'NGÀY'], ['h', 'GIỜ'], ['m', 'PHÚT'], ['s', 'GIÂY']];
 const [day, month, year] = WEDDING.dateDots.split('.');
-// THỬ 3 bố cục theo mẫu thư mời (13/12): build với M2V=a|b|c, trống = bố cục hiện tại. Duyệt xong giữ 1, bỏ biến này.
-const V = process.env.M2V ?? '';
-// Khung theo mẫu: ảnh ở trên → mép giấy xé → nội dung (vé mời) ở dưới.
-// A: tràn màn, ảnh chiếm phần trên · B: thẻ ở giữa trên nền ảnh mờ, như mẫu · C: dải giấy xé 2 mép, ảnh lộ cả dưới
 const time = WEDDING.partyStart.slice(11, 16);
 const cd = units.map(([k, l]) => ({ k, l }));
 ---
-<!-- bố cục "vé mời 2 cột" (9/12, chủ thiệp chọn): điểm nhấn duy nhất là số ngày to; trái ngày tháng năm, phải thứ + giờ + nơi + âm lịch;
-     đếm ngược là thông tin thật (nhãn "CÒN", số tím đậm, vạch ngăn), không vòng tròn -->
-{V === '' && (
-<Screen bg={photo} i={1} total={total} label="Đếm ngược" class="soft">
-  <Doodle slot="deco" name="disco" w={42} delay={.3} class="w hang" />
-  <Doodle slot="deco" name="spark" w={12} delay={.9} class="w hang-s" />
-  <div class="tk">
-    <time class="tk-l" datetime={`${year}-${month}-${day}`}><small>Tháng {month}</small><b>{day}</b><small>{year}</small></time>
-    <div class="tk-r">
-      <p class="when">{WEDDING.dateDow} · <b>{time}</b></p>
-      <p class="hw">{WEDDING.venue.name}</p>
-      <p class="lunar">{WEDDING.lunar}</p>
+<!-- khung theo mẫu thư mời (13/12): ảnh chỉ ở nửa trên → tờ giấy xé 2 mép (vé mời 2 cột) → dải màu cỏ dưới cùng
+     (gradient màu lấy từ cỏ trong ảnh, không tải thêm ảnh) -->
+<Screen i={1} total={total} label="Đếm ngược" class="soft split">
+  <div class="sp-ph"><Picture src={photo} {...BG} alt={`Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`} loading="lazy" /></div>
+  <div class="sp-paper">
+    <div class="tk">
+      <time class="tk-l" datetime={`${year}-${month}-${day}`}><small>Tháng {month}</small><b>{day}</b><small>{year}</small></time>
+      <div class="tk-r">
+        <p class="when">{WEDDING.dateDow} · <b>{time}</b></p>
+        <p class="hw">{WEDDING.venue.name}</p>
+        <p class="lunar">{WEDDING.lunar}</p>
+      </div>
+    </div>
+    <p class="orn" aria-hidden="true">Còn</p>
+    <div class="cd" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">
+      {cd.map(({ k, l }) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
     </div>
   </div>
-  <p class="orn" aria-hidden="true">Còn</p>
-  <div class="cd" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">
-    {cd.map(({ k, l }) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
-  </div>
+  <div class="sp-grass" aria-hidden="true"></div>
 </Screen>
-)}
-{V === 'a' && (
-<Screen bg={photo} i={1} total={total} label="Đếm ngược" class="soft m2 m2a">
-  <div class="tk">
-    <time class="tk-l" datetime={`${year}-${month}-${day}`}><small>Tháng {month}</small><b>{day}</b><small>{year}</small></time>
-    <div class="tk-r">
-      <p class="when">{WEDDING.dateDow} · <b>{time}</b></p>
-      <p class="hw">{WEDDING.venue.name}</p>
-      <p class="lunar">{WEDDING.lunar}</p>
-    </div>
-  </div>
-  <p class="orn" aria-hidden="true">Còn</p>
-  <div class="cd" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">
-    {cd.map(({ k, l }) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
-  </div>
-</Screen>
-)}
-{V === 'b' && (
-<Screen i={1} total={total} label="Đếm ngược" class="soft m2b">
-  <Picture slot="deco" src={photo} {...BG} alt="" class="blurbg" loading="lazy" />
-  <div class="card">
-    <div class="cph"><Picture src={photo} {...BG} alt={`Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`} class="cimg" loading="lazy" /></div>
-    <div class="sheet">
-  <div class="tk">
-    <time class="tk-l" datetime={`${year}-${month}-${day}`}><small>Tháng {month}</small><b>{day}</b><small>{year}</small></time>
-    <div class="tk-r">
-      <p class="when">{WEDDING.dateDow} · <b>{time}</b></p>
-      <p class="hw">{WEDDING.venue.name}</p>
-      <p class="lunar">{WEDDING.lunar}</p>
-    </div>
-  </div>
-  <p class="orn" aria-hidden="true">Còn</p>
-  <div class="cd" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">
-    {cd.map(({ k, l }) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
-  </div>
-    </div>
-  </div>
-</Screen>
-)}
-{V === 'c' && (
-<Screen bg={photo} i={1} total={total} label="Đếm ngược" class="soft m2 m2c">
-  <div class="tk">
-    <time class="tk-l" datetime={`${year}-${month}-${day}`}><small>Tháng {month}</small><b>{day}</b><small>{year}</small></time>
-    <div class="tk-r">
-      <p class="when">{WEDDING.dateDow} · <b>{time}</b></p>
-      <p class="hw">{WEDDING.venue.name}</p>
-      <p class="lunar">{WEDDING.lunar}</p>
-    </div>
-  </div>
-  <p class="orn" aria-hidden="true">Còn</p>
-  <div class="cd" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách">
-    {cd.map(({ k, l }) => <div><b data-u={k}>–</b><span>{l}</span></div>)}
-  </div>
-</Screen>
-)}
