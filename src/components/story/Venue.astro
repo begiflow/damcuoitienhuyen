@@ -14,7 +14,7 @@ const items = WEDDING.schedule;
 // gợi ý trang phục: 6 hình áo/đầm dò lại từ ảnh mẫu chủ thiệp gửi 13/12 (giữ nguyên dáng + màu), mỗi hình 1 path tô đặc
 const dc = WEDDING.dressCode;
 const n = items.length;
-// hình từng mục: ảnh nhỏ cắt từ ảnh lịch trình chủ thiệp gửi (13/12), giữ màu gốc; nền trắng hoà vào giấy bằng multiply.
+// hình từng mục: ảnh nhỏ cắt từ ảnh lịch trình chủ thiệp gửi (13/12), giữ màu gốc; nền trong suốt (trắng → alpha, 13/12: multiply lộ viền trắng khi đang chạy hiệu ứng).
 // no-inline: ảnh < 4KB Vite mặc định nhét base64 vào HTML (đội HTML ~14KB); tách thành file lazy.
 // Cao hiển thị theo cao ảnh gốc (--k = cao gốc / 100) để hình nhỏ không bị phóng nhoè.
 const TL = import.meta.glob<{ default: string }>('../../assets/tl/*.webp', { query: '?url&no-inline', eager: true });
