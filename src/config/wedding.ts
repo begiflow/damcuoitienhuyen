@@ -27,14 +27,13 @@ export const WEDDING = {
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hidden%20Haven&query_place_id=ChIJVZ7OQYwndTERQXsgxGE4oxw',
   },
   // Giờ hiển thị cho khách. Không đại từ ở đây (câu chữ dùng chung cho mọi xưng hô).
-  // art: tên hình trong components/story/doodles.ts, vẽ thành cụm phía trên mỗi mục
   schedule: [
-    // 12/12: lịch trình 5 mục chủ thiệp gửi (trước là 3 mục có dòng phụ)
-    { t: '16:30', what: 'Đón khách & Chụp ảnh', art: ['tmcam'] },
-    { t: '17:00', what: 'Tiệc trà bánh & trò chuyện', art: ['tmcup'] },
-    { t: '18:30', what: 'Lễ thành hôn', art: ['tmbox'] },
-    { t: '19:00', what: 'Tiệc tối', art: ['tmplate'] },
-    { t: '19:30', what: 'Trò chơi & thưởng\u00a0thức âm nhạc', art: ['tmnotes'] },
+    // 13/12: theo ảnh lịch trình chủ thiệp gửi; art: ảnh nhỏ trong src/assets/tl/ (cắt từ ảnh đó, nền tẩy trắng)
+    { t: '16:30', what: 'Đón khách', art: ['welcome'] },
+    { t: '17:00', what: 'Chụp ảnh & Tiệc trà', art: ['camera', 'tea'] },
+    { t: '18:30', what: 'Lễ thành hôn', art: ['couple'] },
+    { t: '19:00', what: 'Tiệc tối', art: ['plate'] },
+    { t: '19:30 – 21:30', what: 'Âm nhạc & Trò chơi', art: ['dj', 'smile'] },
   ],
   rsvpDeadline: '15.01',
   parents: { groom: 'Bà Phạm Thị Hoa', bride: 'Bà Dương Thị Mỹ Dung' },

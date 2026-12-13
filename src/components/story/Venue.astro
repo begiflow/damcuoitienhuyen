@@ -2,9 +2,7 @@
 // Màn lịch trình (13/12, theo mẫu "Тайминг" chủ thiệp gửi): 1 tấm thẻ nền giấy như màn 2 giữa màn, ngoài thẻ là ảnh làm mờ;
 // tiêu đề + tên mục viết tay như mẫu (Great Vibes), giờ serif, 1 đường cong chữ S chạy dọc thẻ, các mục xen kẽ trái/phải: hình vẽ → tên mục → giờ.
 import { WEDDING } from '../../config/wedding';
-import Doodle from './Doodle.astro';
 import photo from '../../assets/photos/03-venue.jpg';
-import { DOODLES, type DoodleName } from './doodles';
 import Screen from './Screen.astro';
 import { Picture } from 'astro:assets';
 import { BG } from './img';
@@ -16,8 +14,11 @@ const items = WEDDING.schedule;
 // gợi ý trang phục: 6 hình áo/đầm dò lại từ ảnh mẫu chủ thiệp gửi 13/12 (giữ nguyên dáng + màu), mỗi hình 1 path tô đặc
 const dc = WEDDING.dressCode;
 const n = items.length;
-// rộng hình theo cao 36px (CSS đổi cao theo màn), tỉ lệ viewBox
-const iw = (k: DoodleName) => { const [, , w, h] = DOODLES[k].vb.split(' ').map(Number); return Math.round((36 * w) / h); };
+// hình từng mục: ảnh nhỏ cắt từ ảnh lịch trình chủ thiệp gửi (13/12), giữ màu gốc; nền trắng hoà vào giấy bằng multiply.
+// Cao hiển thị theo cao ảnh gốc (--k = cao gốc / 100) để hình nhỏ không bị phóng nhoè.
+const TL = import.meta.glob<{ default: string }>('../../assets/tl/*.webp', { query: '?url', eager: true });
+const SZ: Record<string, [number, number]> = { welcome: [67, 100], camera: [75, 63], tea: [91, 92], couple: [66, 85], plate: [75, 56], dj: [94, 98], smile: [60, 58] };
+const src = (k: string) => TL[`../../assets/tl/${k}.webp`].default;
 // Hiện lần lượt từng mục (chủ thiệp yêu cầu 12/12): hiện giờ → gạch chân giờ (13/12: thay vòng khoanh) → gạch xong thì hiện chữ + vẽ hình
 // → sang mục sau. t0: giờ hiện, t0 + .1: bắt đầu gạch (.55s), t1: chữ + hình. Không JS / giảm chuyển động: hiện sẵn hết.
 const S = 0.85;
@@ -50,7 +51,7 @@ d += ` C ${lx} ${ly + dy * 0.5}, ${55 * X} ${100 * Y}, ${20 * X} ${104 * Y}`;
       </svg>
       {items.map(({ t, what, art }, k) => (
         <li class={k % 2 ? 'r' : 'l'} style={`grid-row:${k + 2};--t0:${at(k).t0}s;--t1:${at(k).t1}s`}>
-          <span class="art">{(art as readonly DoodleName[]).map((a, j) => <Doodle name={a} w={iw(a)} delay={+(at(k).t1 + j * 0.15).toFixed(2)} />)}</span>
+          <span class="art">{art.map((a) => <img src={src(a)} width={SZ[a][0]} height={SZ[a][1]} style={`--k:${SZ[a][1] / 100}`} alt="" loading="lazy" decoding="async" />)}</span>
           <span class="what hw">{what}</span>
           <time><span class="circ">{t}
             <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
