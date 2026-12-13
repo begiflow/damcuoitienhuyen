@@ -28,11 +28,11 @@ export const WEDDING = {
   // art: tên hình trong components/story/doodles.ts, vẽ thành cụm phía trên mỗi mục
   schedule: [
     // 12/12: lịch trình 5 mục chủ thiệp gửi (trước là 3 mục có dòng phụ)
-    { t: '16:30', what: 'Đón khách & Chụp ảnh', art: ['photo'] },
-    { t: '17:00', what: 'Tiệc trà bánh & trò chuyện', art: ['teabreak'] },
-    { t: '18:30', what: 'Lễ thành hôn', art: ['rings'] },
-    { t: '19:00', what: 'Tiệc tối', art: ['party'] },
-    { t: '19:30', what: 'Trò chơi & thưởng\u00a0thức âm nhạc', art: ['notes'] },
+    { t: '16:30', what: 'Đón khách & Chụp ảnh', art: ['tmcam'] },
+    { t: '17:00', what: 'Tiệc trà bánh & trò chuyện', art: ['tmcup'] },
+    { t: '18:30', what: 'Lễ thành hôn', art: ['tmbox'] },
+    { t: '19:00', what: 'Tiệc tối', art: ['tmplate'] },
+    { t: '19:30', what: 'Trò chơi & thưởng\u00a0thức âm nhạc', art: ['tmnotes'] },
   ],
   rsvpDeadline: '15.01',
   parents: { groom: 'Bà Phạm Thị Hoa', bride: 'Bà Dương Thị Mỹ Dung' },
