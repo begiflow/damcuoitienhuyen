@@ -195,7 +195,8 @@ img { display: block; }
 
 /* ---------- màn 3: lịch trình (13/12, theo mẫu "Тайминг") ---------- */
 /* thẻ nền giấy trên ảnh mờ như màn 2 (13/12 chủ thiệp: font đơn giản, nền giấy); đường cong chữ S chạy dọc, mục xen kẽ trái/phải */
-.tm-card { background: var(--paper); color: var(--ink); align-items: center; padding: 18px 0 0; }
+.tm-card { background: var(--paper); color: var(--ink); align-items: center; padding: 62px 0 0; } /* thẻ kéo tới mép trên màn (13/12), chữ chừa chỗ cho dòng tài khoản */
+.scr.split.tmn .body { padding-top: 0; }
 .tm-h { margin: 0; font-size: 46px; line-height: 1.2; font-weight: 400; }
 .tm { --ih: clamp(34px, 34px + (100cqh - 640px) / 9, 54px); position: relative; flex: 1 1 auto; min-height: 0; width: 100%; margin: 0; padding: 4px 0 10px; list-style: none; display: grid; grid-template-rows: .55fr repeat(5, 1fr); }
 /* hàng đầu để trống (mục đặt grid-row từ 2 trong Venue.astro): đoạn cong chéo vào như mẫu */
@@ -209,7 +210,7 @@ img { display: block; }
 .tm .what { display: block; font-size: 23px; line-height: 1.1; text-wrap: balance; }
 .tm time { display: block; margin-top: 2px; font-size: 18px; font-weight: 700; color: var(--accent); line-height: 1.2; font-variant-numeric: lining-nums; letter-spacing: .04em; }
 .tm .circ { position: relative; display: inline-block; padding: 0 2px; }
-.tm .circ svg { position: absolute; left: -9px; top: -4px; width: calc(100% + 18px); height: calc(100% + 8px); overflow: visible; pointer-events: none; }
+.tm .circ svg { position: absolute; left: -6px; bottom: -5px; width: calc(100% + 12px); height: 7px; overflow: visible; pointer-events: none; } /* gạch chân vẽ tay dưới giờ */
 @container (max-height: 660px) { .tm-h { font-size: 38px; } .tm .what { font-size: 20px; } .tm time { font-size: 17px; } }
 
 /* ---------- màn 4: ảnh ---------- */
@@ -389,7 +390,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 }
 @keyframes draw { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
 /* lịch trình (12/12): từng mục hiện giờ → khoanh tròn (.55s, mục lẻ khoanh ngược chiều) → hiện chữ; mốc thời gian --t0/--t1 ở Venue.astro; đường cong vẽ dần suốt chuỗi (13/12) */
-.tm .r .circ svg { transform: scaleX(-1); }
+.tm .r .circ svg { transform: scaleX(-1); } /* mục bên phải gạch từ phải sang */
 @media (prefers-reduced-motion: no-preference) {
   .js .scr:not(.in) .tm time, .js .scr:not(.in) .tm .what { opacity: 0; }
   .js .scr.in .tm time { animation: tlin .25s ease-out var(--t0) both; }

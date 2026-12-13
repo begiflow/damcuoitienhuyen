@@ -15,8 +15,8 @@ const items = WEDDING.schedule;
 const n = items.length;
 // rộng hình theo cao 36px (CSS đổi cao theo màn), tỉ lệ viewBox
 const iw = (k: DoodleName) => { const [, , w, h] = DOODLES[k].vb.split(' ').map(Number); return Math.round((36 * w) / h); };
-// Hiện lần lượt từng mục (chủ thiệp yêu cầu 12/12): hiện giờ → khoanh tròn quanh giờ → khoanh xong thì hiện chữ + vẽ hình
-// → sang mục sau. t0: giờ hiện, t0 + .1: bắt đầu khoanh (.55s), t1: chữ + hình. Không JS / giảm chuyển động: hiện sẵn hết.
+// Hiện lần lượt từng mục (chủ thiệp yêu cầu 12/12): hiện giờ → gạch chân giờ (13/12: thay vòng khoanh) → gạch xong thì hiện chữ + vẽ hình
+// → sang mục sau. t0: giờ hiện, t0 + .1: bắt đầu gạch (.55s), t1: chữ + hình. Không JS / giảm chuyển động: hiện sẵn hết.
 const S = 0.85;
 const at = (k: number) => ({ t0: +(0.2 + k * S).toFixed(2), t1: +(0.85 + k * S).toFixed(2) });
 // Đường cong như mẫu "Тайминг" (13/12, dò theo ảnh mẫu): vào từ mép trái ngay dưới tiêu đề, chéo xuống sang phải,
@@ -44,8 +44,8 @@ d += ` C ${lx} ${ly + dy * 0.5}, ${55 * X} ${100 * Y}, ${20 * X} ${104 * Y}`;
           <span class="art">{(art as readonly DoodleName[]).map((a, j) => <Doodle name={a} w={iw(a)} delay={+(at(k).t1 + j * 0.15).toFixed(2)} />)}</span>
           <span class="what hw">{what}</span>
           <time><span class="circ">{t}
-            <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
-              <path class="draw" pathLength="1" d="M160 8 C 110 0, 30 2, 10 22 C -6 40, 40 58, 110 55 C 180 52, 206 34, 186 16 C 176 8, 150 6, 130 8" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke" style={`animation-delay:${+(at(k).t0 + 0.1).toFixed(2)}s`}></path>
+            <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+              <path class="draw" pathLength="1" d="M2 6 C 25 3.5, 60 8, 98 4.5" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke" style={`animation-delay:${+(at(k).t0 + 0.1).toFixed(2)}s`}></path>
             </svg>
           </span></time>
         </li>
