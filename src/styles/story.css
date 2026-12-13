@@ -350,11 +350,11 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 @supports not selector(:popover-open) { .gbox, .f6 .booth { display: none; } .gift-card { display: flex; margin-top: 12px; } .gift-card .x { display: none; } }
 /* hộp quà = nút (75px, vùng chạm 84px), có màu theo tông thiệp: thân tím nhạt, nắp tím, ruy băng vàng như băng keo.
    Biết bấm được: quầng vàng phập phồng phía sau + lắc nhẹ mỗi 3s (tắt khi giảm chuyển động) */
-.gbox { position: relative; pointer-events: auto; width: 187px; height: auto; flex: none; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gbox { position: relative; pointer-events: auto; width: 140px; height: auto; flex: none; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .gbox::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: radial-gradient(circle, rgba(232,194,122,.6), rgba(232,194,122,0) 68%); }
 .gbox svg { position: relative; }
 /* hộp quà 3D (GiftBox.astro): ruy băng tím nhạt hợp tông thiệp; hộp nhỏ + lấp lánh bay nhẹ */
-.g3 { display: block; width: 187px; height: auto; overflow: visible; --rb: #a99cc4; --rb2: #8d7fb0; --rb3: #bdb2d6; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .25)); }
+.g3 { display: block; width: 140px; height: auto; overflow: visible; --rb: #a99cc4; --rb2: #8d7fb0; --rb3: #bdb2d6; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .25)); }
 @media (prefers-reduced-motion: no-preference) {
   .gbox::before { animation: halo 2.4s ease-in-out infinite; }
   .g3-main { transform-box: fill-box; transform-origin: 50% 100%; animation: g3b 2.6s ease-in-out infinite; } /* nhún nhảy: nén xuống, bật lên, rơi lại */
