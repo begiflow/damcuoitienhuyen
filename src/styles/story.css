@@ -332,28 +332,39 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .acts { display: flex; justify-content: center; gap: 10px; width: 100%; margin-top: 10px; }
 .f6 .acts { margin-top: auto; } /* máy không có popover: không có .booth đẩy xuống */
 .acts .btn { flex: 1 1 0; max-width: 170px; padding: 0 10px; letter-spacing: .04em; white-space: nowrap; }
-.gift-card { position: relative; margin: auto; padding: 16px 18px 16px 16px; border: 0; background: #fff; color: var(--ink); border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.35); gap: 14px; align-items: center; font-size: 16px; line-height: 1.45; text-align: left; }
+.gift-card { position: relative; margin: auto; width: min(320px, calc(100vw - 40px)); padding: 0; border: 0; overflow: hidden; background: #fff; color: var(--ink); border-radius: 18px; box-shadow: 0 16px 48px rgba(0,0,0,.4); flex-direction: column; font-size: 16px; line-height: 1.4; text-align: center; }
+/* thẻ quà (13/12, theo mẫu): dải tiêu đề tím + QR trong khung trắng nổi */
+.gift-card .gc-h { padding: 18px 44px; background: var(--accent); color: #fff; font-size: 22px; font-weight: 700; letter-spacing: .08em; line-height: 1.2; }
+.gc-b { display: flex; flex-direction: column; align-items: center; padding: 18px 20px 22px; }
+.gift-card .gc-who { font-size: 17px; font-weight: 600; color: var(--accent); }
+.gc-qr { margin: 14px 0 12px; padding: 12px; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px rgba(30, 20, 50, .16), 0 0 0 1px rgba(30, 20, 50, .06); }
+.gift-card .gc-bank { color: var(--muted); font-size: 15px; }
+.gift-card .gc-acc { margin-top: 2px; font-size: 20px; font-weight: 700; letter-spacing: .06em; font-variant-numeric: lining-nums tabular-nums; }
+.gift-card .gc-name { margin-top: 2px; font-size: 15px; font-weight: 600; letter-spacing: .06em; }
 /* chỉ đặt display khi đang mở: đặt display cho [popover] sẽ làm nó luôn hiện */
 .gift-card:popover-open { display: flex; }
 .gift-card::backdrop { background: rgba(20, 12, 30, .6); }
-.gift-card .x { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; }
+.gift-card .x { position: absolute; top: 6px; right: 4px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
 @supports not selector(:popover-open) { .gbox, .f6 .booth { display: none; } .gift-card { display: flex; margin-top: 12px; } .gift-card .x { display: none; } }
 /* hộp quà = nút (75px, vùng chạm 84px), có màu theo tông thiệp: thân tím nhạt, nắp tím, ruy băng vàng như băng keo.
    Biết bấm được: quầng vàng phập phồng phía sau + lắc nhẹ mỗi 3s (tắt khi giảm chuyển động) */
-.gbox { position: relative; pointer-events: auto; width: 84px; height: 84px; flex: none; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gbox { position: relative; pointer-events: auto; width: 156px; height: auto; flex: none; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .gbox::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: radial-gradient(circle, rgba(232,194,122,.6), rgba(232,194,122,0) 68%); }
 .gbox svg { position: relative; }
-.gbox .dd { color: #2a2140; stroke-width: 1.7; }
-.gbox .body { fill: #f3eefb; }
-.gbox .lid { fill: #d6c8ee; }
-.gbox .rib { fill: #e8c27a; }
+/* hộp quà 3D (GiftBox.astro): ruy băng tím nhạt hợp tông thiệp; hộp nhỏ + lấp lánh bay nhẹ */
+.g3 { display: block; width: 156px; height: auto; overflow: visible; --rb: #a99cc4; --rb2: #8d7fb0; --rb3: #bdb2d6; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .25)); }
+.g3-tap { display: block; margin-top: -2px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: #fff; text-shadow: 0 1px 4px rgb(0 0 0 / .6); }
 @media (prefers-reduced-motion: no-preference) {
   .gbox::before { animation: halo 2.4s ease-in-out infinite; }
-  .gbox svg { transform-origin: 50% 90%; animation: wig 3s ease-in-out infinite; }
+  .g3-main { animation: g3f 3.2s ease-in-out infinite; }
+  .g3-m { animation: g3f 4s ease-in-out infinite; } .g3-m.m2 { animation-delay: -1s; } .g3-m.m3 { animation-delay: -2s; } .g3-m.m4 { animation-delay: -3s; }
+  .g3-s { animation: g3tw 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; } .g3-s.s2 { animation-delay: -.8s; } .g3-s.s3 { animation-delay: -1.6s; }
 }
 @keyframes halo { 0%, 100% { transform: scale(.8); opacity: .45; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes g3f { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+@keyframes g3tw { 0%, 100% { opacity: .3; scale: .7; } 50% { opacity: 1; scale: 1; } }
 @keyframes wig { 0%, 78%, 100% { transform: rotate(0); } 84% { transform: rotate(-10deg); } 90% { transform: rotate(9deg); } 95% { transform: rotate(-4deg); } }
-.gift-card img { width: 110px; height: 110px; flex: 0 0 auto; }
+.gift-card img { display: block; width: 168px; height: 168px; }
 .gift-card p { margin: 0; }
 .fam { font-size: 15px; line-height: 1.5; color: var(--soft); }
 .fam p { margin: 0; }

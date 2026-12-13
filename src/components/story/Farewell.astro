@@ -7,6 +7,7 @@ import { WEDDING } from '../../config/wedding';
 import type { Copy } from '../../lib/copy';
 import Doodle from './Doodle.astro';
 import Screen from './Screen.astro';
+import GiftBox from './GiftBox.astro';
 import FW from './fireworks.json';
 
 interface Props { c: Copy; i: number; total: number; showGift: boolean; phone: string }
@@ -38,7 +39,7 @@ const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
   <h2 class="bye">SAVE THE DATE<br />{WEDDING.dateDots}</h2>
   <!-- hộp quà sát hàng nút, chừa giữa màn cho tranh; bấm → thẻ QR nổi (popover, không JS). 13/12: bỏ bó hoa + câu viết tay -->
   {showGift && (
-    <div class="booth"><button class="gbox" type="button" popovertarget="qua" aria-label={c.giftLabel}><Doodle name="gift" w={75} still /></button></div>
+    <div class="booth"><button class="gbox" type="button" popovertarget="qua" aria-label={c.giftLabel}><GiftBox /><span class="g3-tap">Nhấn để mở</span></button></div>
   )}
   <!-- 2 nút dẫn ra ngoài (app Lịch, bản đồ) đặt ở màn cuối, sau hồi âm: khách không rời thiệp trước khi hồi âm (27/11) -->
   <div class="acts">
@@ -52,14 +53,17 @@ const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
     </a>
   </div>
   <!-- máy không hỗ trợ popover (iOS < 17): thẻ hiện thẳng tại đây, dải ảnh ẩn (CSS @supports) -->
+  <!-- 13/12 theo mẫu: dải tiêu đề + QR trong khung trắng bo góc có bóng + ngân hàng / STK / chủ tài khoản. Không nút "Lưu QR" (luật 3: không tải file) -->
   {showGift && (
     <div id="qua" popover class="gift-card">
+      <p class="gc-h">HỘP QUÀ MỪNG</p>
       <button class="x" type="button" popovertarget="qua" popovertargetaction="hide" aria-label="Đóng">×</button>
-      <Image src={qr} alt="Mã QR chuyển khoản" width={110} height={110} densities={[2]} format="png" loading="lazy" />
-      <div style="min-width:0">
-        <p style="color:var(--muted)">{WEDDING.gift.bank}</p>
-        <p style="font-weight:900">{WEDDING.gift.account}</p>
-        <p>{WEDDING.gift.holder}</p>
+      <div class="gc-b">
+        <p class="gc-who">Chú rể · Tiên</p>
+        <span class="gc-qr"><Image src={qr} alt="Mã QR chuyển khoản" width={168} height={168} densities={[2]} format="png" loading="lazy" /></span>
+        <p class="gc-bank">{WEDDING.gift.bank}</p>
+        <p class="gc-acc">{WEDDING.gift.account}</p>
+        <p class="gc-name">{WEDDING.gift.holder}</p>
       </div>
     </div>
   )}
