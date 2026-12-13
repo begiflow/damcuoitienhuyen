@@ -11,7 +11,7 @@
 | Hạng mục | Chốt | Ghi chú |
 |---|---|---|
 | Sự kiện | 1 tiệc chung · **Hidden Haven**, 393/21 Bình Quới, P. Bình Quới, TP.HCM | Lịch trình (12/12): 16:30 đón khách & chụp ảnh · 17:00 tiệc trà bánh & trò chuyện · 18:30 lễ thành hôn · 19:00 tiệc tối · 19:30 trò chơi & thưởng thức âm nhạc |
-| Đối tượng thiệp online | Chủ yếu bạn bè, đồng nghiệp | Người lớn tuổi nhận thiệp giấy in ngoài |
+| Đối tượng thiệp online | Chủ yếu bạn bè, đồng nghiệp | 13/12: mọi khách đều nhận link online (kể cả khách của bố mẹ) |
 | Thiết kế | **Story**: 6 màn trượt ngang, vuốt hoặc chạm cạnh để chuyển · màu **đỏ rượu + kem** | Mockup: canvas "Thiệp cưới online – bản trẻ trung", artboard 1 |
 | Stack | **Astro static + CSS thuần**, 0 framework runtime | Output = HTML tĩnh |
 | Host | Cloudflare **Workers (static assets)** + **domain tên 2 bạn** (.com) | Cloudflare khuyên dự án mới dùng Workers thay Pages; Workers Builds có deploy hook. Cấu hình: `wrangler.jsonc` |
@@ -65,7 +65,7 @@ Hai file: **file danh sách cũ** (các tab "Khách …" mỗi người tự nh�
 | `diCung` | người thương / gia đình / (trống) | ✅ | Hiện trên nhãn tag: "@anh.tuan & người thương" |
 | `handle` | `anh.tuan` | ✅ | Tuỳ chọn. Trống = tự sinh từ xưng hô + tên. Tối đa ~22 ký tự |
 | `showGift` | ☑ / ☐ | ✅ | **Checkbox** (Chèn → Hộp kiểm). Tick = hiện nút quà mừng ở màn 6 cho khách đó. Mặc định bỏ tick |
-| `kenh` | online / giay | ❌ | Chỉ dòng `online` mới sinh guestID |
+| ~~`kenh`~~ | (bỏ 13/12) | ❌ | Mọi khách đều online: mọi dòng có tên (trừ tên tạm "Khách 12") đều sinh guestID; cột kenh cũ trong tab Guests có thể xoá |
 | `nguoiMoi`, `nhom`, `tenGoc` | Chú Rể · VulcanLabs - Android · "A Dũng" | ❌ | Tab gốc, ghi chú cũ, tên như danh sách cũ |
 | `duKien`, `soDiCung` | Chắc chắn đi · 1 | ❌ | Tab `TongHop` đếm khách + bàn theo 2 cột này |
 | `canXem` | đoán xưng hô theo tên | ❌ | Lý do cần xem lại; xem xong xoá ô |

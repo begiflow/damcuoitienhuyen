@@ -171,7 +171,7 @@ function doanXungHo() {
 function generateIds() {
   var sheet = SpreadsheetApp.getActive().getSheetByName('Guests');
   var head = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
-  var cId = head.indexOf('guestID'), cTen = head.indexOf('ten'), cKenh = head.indexOf('kenh');
+  var cId = head.indexOf('guestID'), cTen = head.indexOf('ten');
   if (cId < 0 || cTen < 0) throw new Error('Tab Guests thiếu cột guestID hoặc ten');
   var last = sheet.getLastRow();
   if (last < 2) return;
@@ -183,7 +183,7 @@ function generateIds() {
   var made = 0;
   data.forEach(function (r, i) {
     if (String(r[cId]).trim() || !String(r[cTen]).trim()) return;
-    if (cKenh >= 0 && String(r[cKenh]).trim().toLowerCase() !== 'online') return; // thiệp giấy không cần link
+    if (/^khách \d+$/i.test(String(r[cTen]).trim())) return; // tên tạm ("Khách 12"): chưa sinh link. 13/12: mọi khách đều online, bỏ cột kenh
     var id;
     do { id = slug_(r[cTen]) + '-' + rand_(4); } while (used[id]);
     used[id] = true;
@@ -269,8 +269,8 @@ function rand_(n) {
 
 /* ===================== Đồng bộ từ các tab "Khách …" =====================
  * Tab "Khách …" (mỗi người tự nhập) là nơi thêm/sửa khách. Nút này đưa thay đổi sang tab Guests:
- *  - khách mới   → thêm dòng (đoán tên gọi, xưng hô, đi cùng, kênh), rồi sinh guestID cho dòng online
- *  - khách cũ    → chỉ cập nhật nhom, duKien, soDiCung, showGift (theo Trạng thái, xem qua_). KHÔNG đụng ten, xungHo, diCung, kenh, guestID…
+ *  - khách mới   → thêm dòng (đoán tên gọi, xưng hô, đi cùng), rồi sinh guestID (mọi khách đều online, trừ tên tạm)
+ *  - khách cũ    → chỉ cập nhật nhom, duKien, soDiCung, showGift (theo Trạng thái, xem qua_). KHÔNG đụng ten, xungHo, diCung, guestID…
  *  - khách bị xoá ở tab gốc → không xoá dòng (link có thể đã gửi), chỉ ghi vào canXem
  *  - khách đổi tên ở tab gốc (12/12) → tên mới không khớp dòng nào, dòng cũ cũng không còn khớp. Cặp nào cùng người mời và tên
  *    gần giống (bỏ dấu, ≥ 40%, cùng ghi chú cộng 20%) hiện chung 1 hộp thoại, mỗi cặp 1 ô tích (≥ 60% tích sẵn), bấm Cập nhật 1 lần.
@@ -279,14 +279,14 @@ function rand_(n) {
  * Khớp dòng theo (người mời, ghi chú, tên); đổi ghi chú vẫn khớp nếu tên là duy nhất.
  */
 var NGUON = {
-  'Khách Cô Dâu': ['Cô Dâu', 'online'],
-  'Khách Chú Rể': ['Chú Rể', 'online'],
-  'Khách Mẹ Hoa': ['Mẹ Hoa', 'giay'],
-  'Khách Mẹ Dung': ['Mẹ Dung', 'giay'],
-  'Khách Anh Hiếu Bác Cúc': ['Anh Hiếu - Bác Cúc', 'giay'],
-}; // tab mới tên "Khách X" → người mời X, thiệp giấy
+  'Khách Cô Dâu': 'Cô Dâu',
+  'Khách Chú Rể': 'Chú Rể',
+  'Khách Mẹ Hoa': 'Mẹ Hoa',
+  'Khách Mẹ Dung': 'Mẹ Dung',
+  'Khách Anh Hiếu Bác Cúc': 'Anh Hiếu - Bác Cúc',
+}; // tab gốc → người mời; tab mới tên "Khách X" → người mời X
 var CO_LAI = 'không còn trong danh sách cũ';
-var CAN_COT = ['guestID', 'ten', 'xungHo', 'diCung', 'kenh', 'nguoiMoi', 'nhom', 'tenGoc', 'duKien', 'soDiCung', 'canXem', 'showGift'];
+var CAN_COT = ['guestID', 'ten', 'xungHo', 'diCung', 'nguoiMoi', 'nhom', 'tenGoc', 'duKien', 'soDiCung', 'canXem', 'showGift'];
 
 // showGift theo cột "Trạng thái" ở tab gốc (13/12 chủ thiệp): "Có thể đi" / "Không đi" → có hộp quà (mừng từ xa);
 // "Chắc chắn đi" → không (mừng trực tiếp ở tiệc). Trạng thái trống hoặc chữ khác → giữ nguyên ô (khách mới: không quà).
@@ -339,16 +339,16 @@ function dongBo_(accept) {
   };
   src.getSheets().forEach(function (sh) {
     var name = sh.getName().trim();
-    var map = NGUON[name] || (/^Khách\s/.test(name) ? [name.replace(/^Khách\s+/, ''), 'giay'] : null);
-    if (!map) return;
-    lists[map[0]] = true;
+    var who = NGUON[name] || (/^Khách\s/.test(name) ? name.replace(/^Khách\s+/, '') : null);
+    if (!who) return;
+    lists[who] = true;
     docTab_(sh).forEach(function (s) {
-      var i = take_(exact[map[0] + '|' + s.nhom + '|' + s.ten], matched);
+      var i = take_(exact[who + '|' + s.nhom + '|' + s.ten], matched);
       if (i < 0) {
-        var cands = (byName[map[0] + '|' + s.ten] || []).filter(function (k) { return !matched[k]; });
+        var cands = (byName[who + '|' + s.ten] || []).filter(function (k) { return !matched[k]; });
         if (cands.length === 1) i = cands[0];
       }
-      if (i < 0) { pending.push({ s: s, who: map[0], kenh: map[1] }); return; }
+      if (i < 0) { pending.push({ s: s, who: who }); return; }
       capNhat(i, s);
     });
   });
@@ -379,11 +379,11 @@ function dongBo_(accept) {
     if (!ok[x.key]) return;
     var p = pending[x.pi];
     doi[x.pi] = true;
-    doiTen_(data[x.i], c, p.s, p.who, p.kenh);
+    doiTen_(data[x.i], c, p.s, p.who);
     capNhat(x.i, p.s);
     renamed++;
   });
-  pending.forEach(function (p, pi) { if (!doi[pi]) added.push(dongMoi_(p.s, p.who, p.kenh)); });
+  pending.forEach(function (p, pi) { if (!doi[pi]) added.push(dongMoi_(p.s, p.who)); });
 
   var gone = [];
   data.forEach(function (r, i) {
@@ -457,9 +457,9 @@ function hopDoiTen_(pairs) {
 
 // Khách đổi tên: tenGoc theo tên mới. ten (tên gọi trên thiệp) và xungHo chỉ đổi khi còn đúng như đoán từ tên cũ,
 // tức chưa ai sửa tay; không thì giữ và ghi canXem để xem lại. Cột canXem luôn ghi "đổi tên: cũ → mới".
-function doiTen_(r, c, s, who, kenh) {
+function doiTen_(r, c, s, who) {
   var cu = nfc_(r[c.tenGoc]), flags = flags_(r[c.canXem]);
-  var dCu = dongMoi_({ ten: cu, nhom: s.nhom, soDiCung: s.soDiCung, duKien: s.duKien }, who, kenh), dMoi = dongMoi_(s, who, kenh);
+  var dCu = dongMoi_({ ten: cu, nhom: s.nhom, soDiCung: s.soDiCung, duKien: s.duKien }, who), dMoi = dongMoi_(s, who);
   if (nfc_(r[c.ten]) === dCu.ten) r[c.ten] = dMoi.ten; else if (dCu.ten !== dMoi.ten) addFlag_(flags, 'đổi tên, kiểm cột ten');
   if (nfc_(r[c.xungHo]) === dCu.xungHo) r[c.xungHo] = dMoi.xungHo; else if (dCu.xungHo !== dMoi.xungHo) addFlag_(flags, 'đổi tên, kiểm xungHo');
   r[c.tenGoc] = s.ten;
@@ -523,12 +523,12 @@ var NICK = ['Cô Bé'];
 var ELDER = /^(cậu|dì|gì|bác|bà|ông|mợ|cháu|chú thím|gđ|gd|vc|ac)(\s|$)/i;
 var HOSP = ['T1', 'T2', 'T3', 'T4', 'T5', 'KHTH', 'PHCN', 'CS1', 'PK'];
 
-function dongMoi_(s, who, kenh) {
+function dongMoi_(s, who) {
   var raw = s.ten, low = raw.toLowerCase(), flags = [], x = '', ten = raw;
-  if (/^khách \d+$/.test(low)) { kenh = ''; flags.push('tên tạm'); }
+  if (/^khách \d+$/.test(low)) flags.push('tên tạm');
   else if (ELDER.test(low) || who === 'Mẹ Hoa' || who === 'Mẹ Dung') {
     var p0 = prefix_(raw); x = p0[0]; ten = clean_(p0[1])[0] || raw; // 12/12: bác, cậu, dì, ông bà… đã có xưng hô
-    if (kenh === 'online' && !x) flags.push('danh xưng chưa có preset');
+    if (!x) flags.push('danh xưng chưa có preset');
   } else if (/\+| - /.test(raw)) {
     var names = raw.replace(/^[Bb]ạn( thân)?\s+/, '').split(/\s*(?:\+| - |,)\s*/).filter(String).map(function (p) {
       var gname = clean_(prefix_(p.replace(/^(?:BS|Bs)\.?\s*/, ''))[1])[0], w = gname.split(' ');
@@ -564,7 +564,7 @@ function dongMoi_(s, who, kenh) {
   }
   var diCung = ten.indexOf(' & ') >= 0 ? '' : s.soDiCung === 1 ? 'người thương' : s.soDiCung >= 2 ? 'gia đình' : '';
   if (/^(gđ|gd)(\s|$)/.test(low)) diCung = 'gia đình';
-  return { ten: ten, xungHo: x, diCung: diCung, kenh: kenh, nguoiMoi: who, nhom: s.nhom, tenGoc: raw,
+  return { ten: ten, xungHo: x, diCung: diCung, nguoiMoi: who, nhom: s.nhom, tenGoc: raw,
     duKien: s.duKien, soDiCung: s.soDiCung, flags: flags };
 }
 
