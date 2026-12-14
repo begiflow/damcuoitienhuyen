@@ -293,7 +293,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 /* ---------- màn 6: hẹn gặp — tranh màu nước bên sông + pháo hoa (9/12, trước là nền tím + 3 ảnh polaroid) ---------- */
 .f6 { background: var(--accent); color: var(--soft); }
 /* chữ thẳng trên tranh: trời trên đủ tối cho tiêu đề; nửa dưới phủ tối dần cho hộp quà, nút, song thân */
-.scr.f6 .body { justify-content: flex-start; padding: clamp(70px, 11cqh, 96px) 16px 14px; filter: none; text-shadow: 0 1px 2px rgb(0 0 0 / .35), 0 0 18px rgb(0 0 0 / .3); }
+.scr.f6 .body { justify-content: flex-start; padding: clamp(70px, 11cqh, 96px) 16px 60px; /* 14/12: đáy cách mép như màn lịch trình */ filter: none; text-shadow: 0 1px 2px rgb(0 0 0 / .35), 0 0 18px rgb(0 0 0 / .3); }
 .scr.f6 .body::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: max(50cqh, 400px); background: linear-gradient(rgb(12 9 20 / 0), rgb(12 9 20 / .58) 40%, rgb(12 9 20 / .82)); }
 .f6 .btn { text-shadow: none; }
 /* Tranh 941×1871 (fireworks.json: 200px trên cùng là trời nối thêm). Tỉ lệ như bản J đã duyệt: phủ kín phần tranh gốc 941×1671
@@ -340,7 +340,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
   .js .scr.f6:not(.in) .bye-note span { opacity: 0; }
   .js .scr.f6.in .bye-note span { animation: wd .5s ease-out calc(.4s + var(--k) * .12s) backwards; }
 }
-@container (max-height: 700px) { .bye { font-size: 32px; } .bye-note { font-size: 19px; margin-top: 6px; } .gbox, .g3 { width: 104px; } .fw > div:first-child { display: none; } } /* máy thấp: quả pháo hoa lớn nhất nổ đè lên câu lời chúc nên ẩn */
+@container (max-height: 700px) { .scr.f6 .body { padding-bottom: 56px; } .bye { font-size: 32px; } .bye-note { font-size: 19px; margin-top: 6px; } .gbox, .g3 { width: 104px; } .fw > div:first-child { display: none; } } /* máy thấp: quả pháo hoa lớn nhất nổ đè lên câu lời chúc nên ẩn */
 @keyframes wd { from { opacity: 0; transform: translateY(5px); filter: blur(3px); } }
 .bye-note { margin: 12px 22px 0; font-size: 22px; line-height: 1.35; color: #fff; text-align: center; text-wrap: balance; text-shadow: 0 1px 10px rgba(20,14,40,.75), 0 0 2px rgba(20,14,40,.5); }
 .booth { flex: 1; min-height: 0; width: 100%; margin: 6px 0 4px; display: flex; justify-content: center; align-items: flex-end; } /* hộp quà căn giữa (13/12) */
