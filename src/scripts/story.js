@@ -134,9 +134,9 @@
     var rs = function (state) {
       var a = picked();
       btn.classList.toggle('sent', state == 'sent');
-      btn.disabled = !a || state == 'sent' || state == 'busy';
+      btn.disabled = state == 'sent' || state == 'busy';
       // nhãn theo trạng thái lấy từ data-* của form (busy, err, err2)
-      lb.textContent = state == 'sent' ? (a && a.value == 'no' ? fd.no : fd.ok) : fd[state] || (a ? 'Gửi' : fd.pick);
+      lb.textContent = state == 'sent' ? (a && a.value == 'no' ? fd.no : fd.ok) : fd[state] || 'Gửi';
       if (state) st.textContent = lb.textContent;
     };
     try {
@@ -152,7 +152,8 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var a = picked();
-      if (!a) return;
+      // chưa chọn: hiện dòng lỗi phía trên nút (CSS .need) + nháy 2 lựa chọn (14/12, thay nút khoá)
+      if (!a) return f.classList.add('need', 'hey');
       var n = a.value == 'yes' ? +f.querySelector('[name=n]:checked').value : 0;
       var m = f.m.value.trim().slice(0, 300);
       rs('busy');

@@ -20,7 +20,7 @@ const T = {
   rsvpAsk: ['Vui lòng xác nhận tham gia để {minh} có thể chuẩn bị đón tiếp {goi} thật chu đáo', 'Kính mong {goi} xác nhận tham dự để {minh} chuẩn bị đón tiếp {goi} thật chu đáo ạ'],
   yesLabel: ['Tới chứ!', 'Có, sẽ tới'],
   noteLabel: ['Lời nhắn nhủ (lời chúc, đăng kí hát một bài, đi cùng...)', 'Lời nhắn (lời chúc, người đi cùng...)'], // viết tay, thay nhãn in hoa + gợi ý ô nhắn
-  pickFirst: ['Chọn tới hay không trước nha', '{Goi} chọn giúp {minh} nhé ạ'],
+  pickFirst: ['Chọn tới hay không trước nha', '{Goi} chọn giúp {minh} nhé ạ'], // dòng lỗi khi bấm Gửi mà chưa chọn (14/12)
   thanks: ['Đã gửi, cảm ơn {goi} nha!', 'Đã gửi, cảm ơn {goi} ạ!'],
   thanksNo: ['Tiếc ghê, cảm ơn {goi} đã báo nha!', 'Tiếc quá, cảm ơn {goi} đã báo {minh} ạ'],
   retry: ['Chưa gửi được, {goi} bấm lại giúp nha', 'Chưa gửi được, nhờ {goi} bấm lại giúp {minh} ạ'],

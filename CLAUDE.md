@@ -16,7 +16,7 @@ Thiết kế: **6 màn kiểu story** (xem PLAN §4, mockup: `design/story-mocku
 7. **Không hardcode đại từ.** Mọi câu chữ hướng tới khách đi qua preset trong `src/config/xungho.ts` (`goi`, `minh`, `le`) và câu trong `src/lib/copy.ts` (tab CauChu của Sheet ghi đè theo từng cụm xưng hô, 12/12). Cụm lễ (`sep`, `thay`, `cochubac`, `ongba`, cụm mới chỉ có trong Sheet; `CUM` trong xungho.ts) dùng câu lịch sự, không dùng câu đùa, không câu ra lệnh ("nhớ…", "báo…"); ảnh xem trước ghi "Kính mời…" (review hành văn 4/12).
 8. Mọi chuỗi từ Sheet `.normalize('NFC')`. Không `set:html` với dữ liệu khách.
 9. `noindex` (meta + `X-Robots-Tag`); robots.txt **không** Disallow. og:image là JPEG tuyệt đối, không chứa QR/STK.
-10. RSVP **mặc định chưa chọn**; nút Gửi khoá tới khi khách chọn. Nhãn số người là "Số người tham dự" (không dùng "Đi mấy người?"). Tiệc mặn, menu cố định: không gợi ý ăn chay hay chọn món ở bất kỳ đâu.
+10. RSVP **mặc định chưa chọn**; nút Gửi luôn bấm được, bấm khi chưa chọn thì hiện dòng lỗi đỏ `c.pickFirst` phía trên nút + nháy 2 lựa chọn (14/12, trước là khoá nút). Nhãn số người là "Số người tham dự" (không dùng "Đi mấy người?"). Tiệc mặn, menu cố định: không gợi ý ăn chay hay chọn món ở bất kỳ đâu.
 11. Không thêm dependency khi chưa hỏi. Lời giải ít code nhất.
 
 ## Performance budget (`npm run budget` fail nếu vượt)

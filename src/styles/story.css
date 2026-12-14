@@ -261,6 +261,9 @@ img { display: block; }
 }
 .opt::before { content: ''; flex: none; width: 18px; height: 18px; box-sizing: border-box; border: 1.5px solid var(--accent); border-radius: 50%; }
 input:checked + .opt { background: var(--accent); color: #fff; }
+/* bấm Gửi khi chưa chọn (JS gắn .need): dòng lỗi đỏ phía trên nút, tự ẩn khi đã chọn (14/12) */
+.pick-err { display: none; margin: 14px 0 -6px; text-align: center; font-size: 15px; font-weight: 600; color: #a1262f; }
+.need:not(:has([name=a]:checked)) .pick-err { display: block; }
 /* bấm sang màn sau khi chưa gửi (JS gắn .hey lên form): chưa chọn thì nháy 2 lựa chọn, chọn rồi thì nháy nút Gửi (12/12) */
 .hey:not(:has([name=a]:checked)) .opt { animation: hey .3s ease-in-out 4 alternate; }
 .hey:has([name=a]:checked) .send { animation: heyb .3s ease-in-out 4 alternate; }

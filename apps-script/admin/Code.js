@@ -107,7 +107,7 @@ var CC_ROWS = [
   ['rsvpAsk', 'Màn hồi âm: câu viết tay trên ảnh, trên tờ giấy (chữ thường, chỉ hoa V K L H N)', 'Vui lòng xác nhận tham gia để {minh} có thể chuẩn bị đón tiếp {goi} thật chu đáo', 'Kính mong {goi} xác nhận tham dự để {minh} chuẩn bị đón tiếp {goi} thật chu đáo ạ'],
   ['yesLabel', 'Màn hồi âm: nút chọn sẽ tới', 'Tới chứ!', 'Có, sẽ tới'],
   ['noteLabel', 'Màn hồi âm: câu viết tay ở ô lời nhắn (tối đa 2 dòng)', 'Lời nhắn nhủ (lời chúc, đăng kí hát một bài, đi cùng...)', 'Lời nhắn (lời chúc, người đi cùng...)'],
-  ['pickFirst', 'Nút Gửi khi chưa chọn tới hay không', 'Chọn tới hay không trước nha', '{Goi} chọn giúp {minh} nhé ạ'],
+  ['pickFirst', 'Màn hồi âm: dòng lỗi đỏ khi bấm Gửi mà chưa chọn tới hay không', 'Chọn tới hay không trước nha', '{Goi} chọn giúp {minh} nhé ạ'],
   ['thanks', 'Nút Gửi sau khi gửi (sẽ tới)', 'Đã gửi, cảm ơn {goi} nha!', 'Đã gửi, cảm ơn {goi} ạ!'],
   ['thanksNo', 'Nút Gửi sau khi gửi (không tới)', 'Tiếc ghê, cảm ơn {goi} đã báo nha!', 'Tiếc quá, cảm ơn {goi} đã báo {minh} ạ'],
   ['retry', 'Nút Gửi khi gửi lỗi lần 1', 'Chưa gửi được, {goi} bấm lại giúp nha', 'Chưa gửi được, nhờ {goi} bấm lại giúp {minh} ạ'],
