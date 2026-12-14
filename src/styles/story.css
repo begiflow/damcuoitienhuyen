@@ -218,9 +218,10 @@ img { display: block; }
 
 /* ---------- màn 4: ảnh ---------- */
 /* màn ảnh cưới (14/12): thiệp giấy gập 3D giữa màn + 4 photocard rải quanh, bấm xem ảnh lớn như cũ */
-.suite { position: relative; width: min(100%, 52cqh, 420px); margin: 0; aspect-ratio: var(--ar); }
+.suite { position: relative; width: min(100% + 16px, 58cqh, 440px); margin: 0 -8px; aspect-ratio: var(--ar); }
 .s3d, .s3d img { display: block; width: 100%; height: auto; }
-/* vùng bấm trong suốt đặt đúng chỗ photocard đã render sẵn trong ảnh 3D */
+/* nút ▶ trong suốt phủ tấm ảnh của thiệp (chỉ khi có phim) */
+.scr.dmp .dump-note { color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.6); margin-bottom: 8px; }
 .pc { position: absolute; padding: 0; border: 0; border-radius: 10px; background: none; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .play { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; }
 .dump-note { margin-top: 26px; font-size: 22px; }

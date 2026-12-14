@@ -1,45 +1,31 @@
 ---
 import { Picture } from 'astro:assets';
-import p1 from '../../assets/photos/04-dump-1.jpg';
-import p2 from '../../assets/photos/04-dump-2.jpg';
-import p3 from '../../assets/photos/04-dump-3.jpg';
-import vid from '../../assets/photos/04-video.jpg';
-import suite from '../../assets/photos/04-suite.png'; // thiệp giấy gập túi dựng 3D (three.js, 14/12)
+import bg from '../../assets/photos/04-bg.jpg'; // ảnh cưới làm mờ sẵn (nhẹ, làm nền)
+import suite from '../../assets/photos/04-suite.png'; // thiệp mở + thiệp gập có nơ, dựng 3D (scripts/suite3d/combo.html, 14/12)
 import { WEDDING } from '../../config/wedding';
 import type { Copy } from '../../lib/copy';
 import Screen from './Screen.astro';
-import { ZOOM, SUITE } from './img';
-import S3 from './suite.json'; // vị trí 4 photocard trong ảnh 3D (% khung ảnh), sinh cùng lúc render (scripts/suite3d)
+import { SUITE } from './img';
+import S3 from './suite.json'; // khung tấm ảnh trong ảnh 3D (% khung ảnh), sinh cùng lúc render
 import { loadConfig } from '../../lib/guests';
 
 interface Props { c: Copy; i: number; total: number }
 const { c, i, total } = Astro.props;
-// Phim cưới: ô phimCuoi trong tab Config của Sheet (đọc lúc build). Có phim → ô thứ 3 mở YouTube; chưa có → xem ảnh lớn
+// Phim cưới: ô phimCuoi trong tab Config của Sheet. Có phim → nút ▶ trên tấm ảnh của thiệp mở phim nổi (popover #phim)
 const { phimCuoi } = await loadConfig();
-// Phim mở nổi ngay trong thiệp (popover #phim): iframe không có src cho tới khi khách bấm (JS mục 7 gắn data-src)
 const yt = phimCuoi ? `https://www.youtube-nocookie.com/embed/${phimCuoi}?autoplay=1&playsinline=1&rel=0` : '';
-const big = yt ? [p1, p2, p3] : [p1, p2, vid, p3]; // ảnh mở lớn, theo thứ tự ô
-const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
+const b = S3.photo;
 ---
-<Screen i={i} total={total} label="Ảnh cưới" class="soft">
+<Screen bg={bg} bare i={i} total={total} label="Thiệp cưới" class="dmp">
   <div class="grow"></div>
   <div class="suite" style={`--ar: ${S3.ar}`}>
-    <Picture src={suite} {...SUITE} alt={`Thiệp cưới giấy và ảnh cưới của ${WEDDING.groom} và ${WEDDING.bride}`} loading="lazy" class="s3d" />
-    {S3.pc.map((b, k) => {
-      const pos = `left:${b.l}%;top:${b.t}%;width:${b.w}%;height:${b.h}%`;
-      return yt && k === 2 ? (
-        <button class="pc" type="button" popovertarget="phim" aria-label="Xem phim cưới" style={pos}><span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#2a2421"></path></svg></span></button>
-      ) : (
-        <button class="pc zoom" type="button" popovertarget={`anh${k < 2 || !yt ? k + 1 : k}`} aria-label="Xem ảnh lớn" style={pos}></button>
-      );
-    })}
+    <Picture src={suite} {...SUITE} alt={`Thiệp cưới giấy của ${WEDDING.groom} và ${WEDDING.bride}`} loading="lazy" class="s3d" />
+    {yt && (
+      <button class="pc" type="button" popovertarget="phim" aria-label="Xem phim cưới" style={`left:${b.l}%;top:${b.t}%;width:${b.w}%;height:${b.h}%`}>
+        <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#2a2421"></path></svg></span>
+      </button>
+    )}
   </div>
-  <!-- bấm ảnh nhỏ → ảnh lớn nổi giữa màn (popover, không JS); bấm bất kỳ đâu, kể cả lên ảnh, là đóng. Đang xem thì thanh story dừng (CSS) -->
-  {big.map((p, k) => (
-    <div id={`anh${k + 1}`} popover class="lb">
-      <button type="button" popovertarget={`anh${k + 1}`} popovertargetaction="hide" aria-label="Đóng ảnh"><Picture src={p} {...ZOOM} alt={alt} loading="lazy" /></button>
-    </div>
-  ))}
   {yt && (
     <div id="phim" popover class="lb vid">
       <iframe data-src={yt} title="Phim cưới" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -47,5 +33,5 @@ const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
     </div>
   )}
   <div class="grow"></div>
-  <p class="hw ink dump-note">{c.dumpNote}</p>
+  <p class="hw dump-note">{c.dumpNote}</p>
 </Screen>

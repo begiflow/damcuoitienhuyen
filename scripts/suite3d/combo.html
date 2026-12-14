@@ -1,0 +1,66 @@
+<!doctype html><html><body style="margin:0;background:transparent">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const P = new URLSearchParams(location.search), W = +P.get('w')||1080, H = +P.get('h')||1600, n = (k, d) => P.has(k) ? +P.get(k) : d, d = Math.PI/180;
+const r = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer:true });
+r.setSize(W,H); r.setClearColor(0,0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const s = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(n('fov',27), W/H, .1, 100);
+cam.position.set(n('cx',0), n('cy',9), n('cz',7)); cam.lookAt(0, 0, n('lz',0));
+s.add(new THREE.HemisphereLight(0xffffff, 0xd9d2e6, n('hl',1.8)));
+const L = new THREE.DirectionalLight(0xfffaf2, n('dl',1.6)); L.position.set(n('lx',-2), n('ly',9), n('lzz',3)); L.castShadow = true;
+L.shadow.mapSize.set(4096,4096); L.shadow.radius = n('sr',18); L.shadow.blurSamples = 25; L.shadow.bias = -.0004;
+Object.assign(L.shadow.camera, { left:-5, right:5, top:5, bottom:-5, near:1, far:30 }); s.add(L);
+const g = new THREE.Mesh(new THREE.PlaneGeometry(30,30), new THREE.ShadowMaterial({ opacity: n('so',.3) }));
+g.rotation.x = -Math.PI/2; g.receiveShadow = true; s.add(g);
+const tl = new THREE.TextureLoader(), paper = new THREE.MeshLambertMaterial({ color: 0xf6f3ee }), edgeM = new THREE.MeshLambertMaterial({ color: 0xe9e4dc });
+const tex = f => { const t = tl.load(f); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t; };
+const T = .014; const extra = [];
+// thiệp mở phía sau: tấm lời mời nằm phẳng + tấm ảnh dựng lên theo nếp gập
+{ const OW = n('ow',3.0), oh = OW/2.1, open = new THREE.Group(); s.add(open);
+  const pan = (img, back) => new THREE.Mesh(new THREE.BoxGeometry(OW, T, oh), [edgeM, edgeM, new THREE.MeshLambertMaterial({ map: tex(img) }), back ? new THREE.MeshLambertMaterial({ map: tex(back) }) : paper, edgeM, edgeM]);
+  const inv = pan('invg.png'); inv.position.set(0, T/2, 0); inv.castShadow = inv.receiveShadow = true; open.add(inv);
+  const hinge = new THREE.Group(); hinge.position.set(0, T, -oh/2); hinge.rotation.x = n('a1',32)*d; open.add(hinge);
+  const ph = pan('photog.png'); ph.position.set(0, -T/2, -oh/2); ph.castShadow = ph.receiveShadow = true; hinge.add(ph); extra.push(ph);
+  open.position.set(n('ox',-.15), 0, n('oz',-.55)); open.rotation.y = n('ory',4)*d; }
+const Wd = n('cw',2.6), card = new THREE.Group(); s.add(card);
+const lay = (h, y, z, top, ry = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(Wd, T, h), [edgeM, edgeM, top || paper, paper, edgeM, edgeM]); m.position.set(0, y, z); m.rotation.x = ry; m.castShadow = m.receiveShadow = true; card.add(m); return m; };
+const h = Wd/2.21;
+lay(h + .02, T/2, .01);                         // tấm 2 (lời mời), mặt sau bản đồ úp xuống bàn
+lay(h + .03, T*1.5, n('pk',.03));                       // túi (tấm 3 + 4) lộ mép dưới
+const cov = new THREE.Group(); cov.position.set(0, T*2, -h/2); card.add(cov);   // bìa gập từ mép trên
+const cm = new THREE.Mesh(new THREE.BoxGeometry(Wd, T, h - .04), [edgeM, edgeM, new THREE.MeshLambertMaterial({ map: tex(P.get('cov')||'stdg.png') }), paper, edgeM, edgeM]);
+cm.position.set(0, T/2, (h - .04)/2); cm.castShadow = cm.receiveShadow = true; cov.add(cm); cov.rotation.x = -n('lift',1.2)*d;
+// nếp gập tròn ở mép trên
+const fold = new THREE.Mesh(new THREE.CylinderGeometry(T*2, T*2, Wd, 16, 1, false, 0, Math.PI), paper); fold.rotation.z = Math.PI/2; fold.rotation.x = Math.PI/2; fold.position.set(0, T*2, -h/2); fold.castShadow = true; card.add(fold);
+// ruy băng: dải quấn dọc + nơ
+if (n('rib',1)) {
+  const rc = new THREE.MeshStandardMaterial({ color: P.get('rc') ? '#'+P.get('rc') : 0x4a3a2e, roughness: n('rr',.35), metalness: n('rm',.1) });
+  const rx = n('rx',-.5), bw = .03, top = T*3.2 + n('bt',.014), hz = h/2 + .045;
+  const band = new THREE.Mesh(new THREE.BoxGeometry(bw, .004, hz*2), rc); band.position.set(rx, top + .002, 0); band.castShadow = true; card.add(band);
+  for (const sz of [-1, 1]) { const e = new THREE.Mesh(new THREE.BoxGeometry(bw, T*3.4, .004), rc); e.position.set(rx, T*1.7, sz*hz); e.castShadow = true; card.add(e); }
+  const bow = new THREE.Group(); bow.position.set(rx, top + .006, n('bz',.05)); bow.rotation.y = 35*d; card.add(bow);
+  const loop = (a, R) => { const c = new THREE.CatmullRomCurve3([[0,0,0],[R*.55,.02,R*.32],[R*1.05,.035,R*.08],[R*1.02,.03,-R*.22],[R*.5,.015,-R*.2],[0,0,0]].map(p=>new THREE.Vector3(...p)), true);
+    const m = new THREE.Mesh(new THREE.TubeGeometry(c, 60, .011, 8, true), rc); m.scale.set(1, 1, .9); m.rotation.y = a; m.castShadow = true; bow.add(m); };
+  loop(0, .2); loop(Math.PI, .18);
+  const tail = (pts) => { const c = new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))); const m = new THREE.Mesh(new THREE.TubeGeometry(c, 40, .009, 6, false), rc); m.scale.y = .5; m.castShadow = true; bow.add(m); };
+  tail([[0,.01,0],[.06,.008,.14],[.03,.006,.3],[.1,.005,.46]]); tail([[0,.01,0],[-.05,.008,.15],[-.12,.006,.28],[-.09,.005,.42]]);
+  const knot = new THREE.Mesh(new THREE.SphereGeometry(.026, 16, 12), rc); knot.scale.set(1.2, .7, 1); knot.position.y = .012; knot.castShadow = true; bow.add(knot);
+}
+card.rotation.y = n('ry',-28)*d; card.position.set(n('ccx',0), n('cyy',0), n('ccz',0));
+// photocard nằm phẳng trên bàn: [ảnh, x, z, xoay°]
+const PC = JSON.parse(decodeURIComponent(P.get('pc')||'[]')), pcs = [], inv = new THREE.MeshLambertMaterial({ visible:false });
+for (const [img, x, z, rot, y=.004] of PC) {
+  const t = tex(img), mt = new THREE.MeshLambertMaterial({ map: t, alphaTest: .5 }), pw = .82, ph = pw*844/644;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(pw, .008, ph), [inv, inv, mt, inv, inv, inv]);
+  m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: .5 });
+  m.position.set(x, y, z); m.rotation.y = rot*d; m.castShadow = m.receiveShadow = true; s.add(m); pcs.push(m);
+}
+THREE.DefaultLoadingManager.onLoad = () => { r.render(s, cam); s.updateMatrixWorld(true);
+  window.boxes = [...extra, ...pcs].map(m => { const b = (m.geometry.computeBoundingBox(), m.geometry.boundingBox), pts = [];
+    for (const X of [b.min.x, b.max.x]) for (const Z of [b.min.z, b.max.z]) { const v = new THREE.Vector3(X, b.max.y, Z).applyMatrix4(m.matrixWorld).project(cam); pts.push([(v.x+1)/2*W, (1-v.y)/2*H]); }
+    return pts; });
+  window.done = true; };
+</script></body></html>
