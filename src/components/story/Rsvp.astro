@@ -10,7 +10,7 @@ interface Props { c: Copy; i: number; total: number; guest: Guest; phone: string
 const { c, i, total, guest, phone } = Astro.props;
 // Mặc định 2 người nếu có "đi cùng" hoặc dòng ghi 2 người ("Dũng & Ngân", xưng hô anh chị), còn lại 1.
 // 1–6 người đúng số (12/12, trước là "4+" lưu thành 4: tiệc mặn đặt suất theo bàn nên cần số thật; Apps Script cũng chặn ở 6).
-const defaultCount = guest.diCung || guest.xungHo === 'anhchi' || guest.ten.includes('&') ? 2 : 1;
+const defaultCount = 1; // 14/12 chủ thiệp: số người mặc định luôn là 1
 ---
 <Screen bg={photo} i={i} total={total} label="Xác nhận tham dự" id="hoi-am">
   <Doodle slot="deco" name="envelope" w={46} delay={.3} class="w corner" />

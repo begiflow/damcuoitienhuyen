@@ -260,7 +260,7 @@ img { display: block; }
   font-size: 17px; font-weight: 500; cursor: pointer;
 }
 .opt::before { content: ''; flex: none; width: 16px; height: 16px; box-sizing: border-box; border: 1px solid var(--accent); border-radius: 50%; }
-input:checked + .opt { background: rgb(78 58 122/.1); border-color: var(--accent); font-weight: 600; }
+input:checked + .opt { background: rgb(78 58 122/.16); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent), 0 3px 10px rgb(78 58 122/.2); color: var(--accent); font-weight: 600; } /* 14/12: lựa chọn đã chọn nổi hơn (viền đôi + nền tím + chữ tím) */
 /* bấm Gửi khi chưa chọn (JS gắn .need): dòng lỗi đỏ phía trên nút, tự ẩn khi đã chọn (14/12) */
 .pick-err { display: none; margin: 14px 0 -6px; text-align: center; font-size: 15px; font-weight: 600; color: #a1262f; }
 .need:not(:has([name=a]:checked)) .pick-err { display: block; }
@@ -269,7 +269,7 @@ input:checked + .opt { background: rgb(78 58 122/.1); border-color: var(--accent
 .hey:has([name=a]:checked) .send { animation: heyb .3s ease-in-out 4 alternate; }
 @keyframes hey { to { background: var(--accent); color: #fff; transform: scale(1.04); } }
 @keyframes heyb { to { transform: scale(1.06); box-shadow: 0 0 0 6px rgb(61 43 102 / .25); } }
-input:checked + .opt::before { background: radial-gradient(circle, var(--accent) 3.5px, transparent 4px); }
+input:checked + .opt::before { border-width: 1.5px; border-color: var(--accent); background: radial-gradient(circle, var(--accent) 4.5px, transparent 5px); }
 input:focus-visible + .opt, input:focus-visible + .num { outline: 2px solid var(--ink); outline-offset: 2px; }
 .lbl { display: block; margin: 0 0 8px; padding: 0; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .nums { display: flex; justify-content: space-between; max-width: 314px; } /* 6 nút 44px vừa cả máy 360 */
