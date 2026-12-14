@@ -70,20 +70,25 @@ bd.data.materials.append(mb)
 W, H = .20, .20/2.1
 op = empty('open', (g('ox', -.01), g('oy', .035), 0), (0, 0, D(g('orz', 3))))
 inv = sheet('inv', W, H, img_mat('inv', '/tmp/bl3/invg.png'), op); inv.location = (0, 0, .0003)
-hinge = empty('hinge', (0, H/2, .0008), (D(g('a1', 58)), 0, 0), op)
+hinge = empty('hinge', (0, H/2, .0006), (D(g('a1', 58)), 0, 0), op)
 ph = sheet('photo', W, H, img_mat('ph', '/tmp/bl3/photog.png', .45, .45), hinge); ph.location = (0, H/2, 0)
+bpy.ops.mesh.primitive_cylinder_add(radius=.0006, depth=W, vertices=24, rotation=(0, D(90), 0)); crease = bpy.context.object
+crease.data.materials.append(PAPER); crease.parent = op; crease.location = (0, H/2, .0006)
 
 # thiệp gập kín phía trước: 2 lớp dưới + bìa
-CW, CH = g('cw', .19), g('cw', .19)/2.21
-cl = empty('closed', (g('cx', .03), g('cy', -.045), .0013), (D(g('ctx', 0)), 0, D(g('crz', -13))))
+CW, CH = g('cw', W), g('cw', W)/2.1
+cl = empty('closed', (g('cx', .03), g('cy', -.045), g('cz0', .0013)), (D(g('ctx', 0)), 0, D(g('crz', -13))))
 sheet('l1', CW, CH + .002, PAPER, cl).location = (0, -.001, 0)
 sheet('l2', CW - .001, CH + .004, PAPER, cl).location = (0, -.002, .0005)
 cov = sheet('cov', CW, CH - .002, img_mat('cov', '/tmp/bl3/stdg.png'), cl); cov.location = (0, .001, .0011); cov.rotation_euler = (D(-.5), 0, 0)
 
 # ruy băng lụa: đường cong có bề rộng (extrude), quấn ngang bìa + nơ
-RIB = col_mat('rib', tuple(float(x) for x in A.get('rc', '.92,.90,.87').split(',')), .22, .6)
-RIB.node_tree.nodes['Principled BSDF'].inputs['Sheen Weight'].default_value = .6
-RIB.node_tree.nodes['Principled BSDF'].inputs['Anisotropic'].default_value = .7
+RIB = col_mat('rib', tuple(float(x) for x in A.get('rc', '.92,.90,.87').split(',')), .28, .7)
+RIB.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value = 0
+RIB.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = g('rr2', .5)
+RIB.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = g('rsp', .35)
+RIB.node_tree.nodes['Principled BSDF'].inputs['Sheen Weight'].default_value = g('rsh', .5)
+RIB.node_tree.nodes['Principled BSDF'].inputs['Anisotropic'].default_value = g('ran', 0)
 def ribbon(name, pts, width, tilt=0, parent=None):
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.extrude = width/2; cu.twist_mode = 'MINIMUM'
     sp = cu.splines.new('NURBS'); sp.points.add(len(pts)-1); sp.use_endpoint_u = True; sp.order_u = 4
@@ -91,16 +96,47 @@ def ribbon(name, pts, width, tilt=0, parent=None):
     o = bpy.data.objects.new(name, cu); sc.collection.objects.link(o); o.data.materials.append(RIB)
     if parent: o.parent = parent
     return o
-rx = g('rx', -.045); z0 = .0013 + .0011 + .0006; hy = CH/2 + .002; RW = g('rw2', .006)
-band = ribbon('band', [(rx, -hy - .0005, -.001), (rx, -hy, z0), (rx, -hy*.3, z0+.0002), (rx, hy*.3, z0+.0002), (rx, hy, z0), (rx, hy + .0005, -.001)], RW, 0, cl)
-bow = empty('bow', (rx, -.004, z0 + .0006), (0, 0, D(g('bowr', 28))), cl)
-def loop(sx, L=g('bl', .024), Hh=g('bh', .006)):
-    return [(0, 0, .0005), (sx*L*.35, Hh*.9, .004), (sx*L*.9, Hh*.8, .0035), (sx*L, 0, .002), (sx*L*.85, -Hh*.9, .001), (sx*L*.35, -Hh*.6, .0012), (0, 0, .0005)]
-ribbon('loopL', [(*p, D(15)) for p in loop(-1)], RW*.95, 0, bow)
-ribbon('loopR', [(*p, D(-15)) for p in loop(1, .022)], RW*.95, 0, bow)
-ribbon('tailL', [(0, 0, .0005), (-.004, -.012, .0012), (-.002, -.026, .0004), (-.008, -.038, .0002)], RW*.9, 0, bow)
-ribbon('tailR', [(0, 0, .0005), (.004, -.011, .0012), (.009, -.024, .0005), (.007, -.035, .0002)], RW*.9, 0, bow)
-bpy.ops.mesh.primitive_uv_sphere_add(radius=.0032, location=(0, 0, .0012)); k = bpy.context.object; k.scale = (1.3, 1, .6); k.data.materials.append(RIB); k.parent = bow
+from mathutils import Vector as V
+def crom(pts, n=12):
+    P = [V(p) for p in pts]; P = [P[0]] + P + [P[-1]]; out = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i-1], P[i], P[i+1], P[i+2]
+        for k in range(n):
+            t = k / n; t2, t3 = t*t, t*t*t
+            out.append(.5*((2*p1) + (-p0+p2)*t + (2*p0-5*p1+4*p2-p3)*t2 + (-p0+3*p1-3*p2+p3)*t3))
+    out.append(P[-2]); return out
+def strip(name, pts, width, ref=(0,0,1), parent=None, vcut=False, th=.00012):
+    c = crom(pts); R = V(ref); verts = []; faces = []
+    for i, p in enumerate(c):
+        t = (c[min(i+1, len(c)-1)] - c[max(i-1, 0)]).normalized()
+        w = t.cross(R)
+        if w.length < 1e-6: w = t.cross(V((0,1,0)))
+        w = w.normalized() * width / 2
+        if vcut and i == len(c) - 1: verts += [p + w + t*width*.5, p, p - w + t*width*.5]
+        else: verts += [p + w, p, p - w]
+    for i in range(len(c) - 1):
+        a0 = 3*i; b0 = 3*(i+1)
+        faces += [(a0, b0, b0+1, a0+1), (a0+1, b0+1, b0+2, a0+2)]
+    me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in verts], [], faces); me.update()
+    o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); o.data.materials.append(RIB)
+    so = o.modifiers.new('s', 'SOLIDIFY'); so.thickness = th; so.use_even_offset = True
+    for f in o.data.polygons: f.use_smooth = False  # mặt lụa phẳng: không làm mượt (2 mép mỏng sẽ làm dải trông như ống)
+    if parent: o.parent = parent
+    return o
+rx = g('rx', -.045); z0 = .00168; hy = CH/2 + .0012; RW = g('rw2', .006)
+# dải quấn sát mặt bìa, gập gọn qua 2 mép rồi luồn xuống dưới thiệp
+strip('band', [(rx, -hy + .006, -.00025), (rx, -hy - .0002, -.0001), (rx, -hy - .0004, z0*.5), (rx, -hy - .0002, z0), (rx, -hy*.5, z0), (rx, hy*.5, z0), (rx, hy + .0002, z0), (rx, hy + .0004, z0*.5), (rx, hy + .0002, -.0001), (rx, hy - .006, -.00025)], RW, (0,0,1), cl)
+bow = empty('bow', (rx, g('bwy', -.003), z0 + .0002), (0, 0, D(g('bowr', 24))), cl)
+L, Hh = g('bl', .026), g('bh', .007)
+def loop(sx, L, Hh, dy):  # quai nơ: từ nút đi ra, phồng lên, vòng về; mặt lụa nằm ngang
+    return [(0, 0, .0006), (sx*L*.35, dy*.4, Hh*.85), (sx*L*.85, dy, Hh*.7), (sx*L*1.0, dy*.8, Hh*.25), (sx*L*.8, dy*.5, .0006), (sx*L*.35, dy*.15, .0008), (0, 0, .0006)]
+strip('loopL', loop(-1, L, Hh, .004), RW, (0,0,1), bow)
+strip('loopR', loop(1, L*.92, Hh*.9, -.003), RW, (0,0,1), bow)
+strip('tailL', [(0, 0, .0008), (-.004, -.008, .0005), (-.006, -.02, .0003), (-.004, -.032, .0002), (-.009, -.042, .0002)], RW*.95, (0,0,1), bow, True)
+strip('tailR', [(0, 0, .0008), (.004, -.007, .0005), (.008, -.018, .0003), (.006, -.029, .0002), (.011, -.038, .0002)], RW*.95, (0,0,1), bow, True)
+# nút thắt: 1 đoạn lụa ngắn quấn quanh gốc 2 quai
+strip('knot', [(-.0012, -.003, .0005), (-.0014, 0, .0032), (0, .003, .0006)], RW*.75, (1,0,0), bow)
+strip('knot2', [(.0012, -.003, .0005), (.0014, 0, .0032), (0, .003, .0006)], RW*.75, (1,0,0), bow)
 
 # nghiêng cả mặt đặt + thiệp như tựa trên đá dốc
 root = empty('root', (0, 0, 0), (D(g('slope', 0)), 0, 0))
