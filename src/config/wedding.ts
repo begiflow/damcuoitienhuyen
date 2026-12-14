@@ -38,8 +38,8 @@ export const WEDDING = {
   // Số điện thoại KHÔNG nằm ở đây: điền ô `sdtHoTro` trong tab Config của Sheet (đọc lúc build).
   helper: { name: 'Mai', role: 'bạn cô dâu' },
   // Quà mừng (13/12): mỗi người 1 cột trong thẻ QR. qr = tên file trong src/assets/ (VietQR cắt từ ảnh ngân hàng); trống = ô QR để trống
+  // 14/12: chỉ còn QR chú rể (bỏ cột cô dâu), thẻ quà 1 cột căn giữa
   gift: [
     { who: 'Chú rể · Tiên', bank: 'Vietcombank', account: '0071000877122', holder: 'NGUYEN XUAN TIEN', qr: 'gift-qr.png' },
-    { who: 'Cô dâu · Huyền', bank: '', account: '', holder: '', qr: '' }, // TODO: STK + QR cô dâu (chủ thiệp gửi sau)
   ],
 } as const;
