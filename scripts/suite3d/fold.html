@@ -1,0 +1,44 @@
+<!doctype html><html><body style="margin:0;background:transparent">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const P = new URLSearchParams(location.search), W = +P.get('w')||1080, H = +P.get('h')||1600, n = (k, d) => P.has(k) ? +P.get(k) : d;
+const r = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer:true });
+r.setSize(W,H); r.setClearColor(0,0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const s = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(n('fov',27), W/H, .1, 100);
+cam.position.set(n('cx',0), n('cy',10.5), n('cz',7.5)); cam.lookAt(0, 0, n('lz',0));
+s.add(new THREE.HemisphereLight(0xffffff, 0xd9d2e6, n('hl',1.9)));
+const L = new THREE.DirectionalLight(0xfffaf2, n('dl',1.5)); L.position.set(n('lx',-4), n('ly',8), n('lzz',2)); L.castShadow = true;
+L.shadow.mapSize.set(4096,4096); L.shadow.radius = n("sr",14); L.shadow.blurSamples = 25; L.shadow.bias = -.0005;
+Object.assign(L.shadow.camera, { left:-5, right:5, top:5, bottom:-5, near:1, far:30 }); s.add(L);
+const g = new THREE.Mesh(new THREE.PlaneGeometry(30,30), new THREE.ShadowMaterial({ opacity: n('so',.32) }));
+g.rotation.x = -Math.PI/2; g.receiveShadow = true; s.add(g);
+const tl = new THREE.TextureLoader(), paper = new THREE.MeshLambertMaterial({ color: 0xf6f3ee });
+const tex = f => { const t = tl.load(f); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t; };
+const Wd = 2.6, T = .012;
+// panel lying in xz, hinge at z=0, extends toward -z (away) by h; top face textured (image top = far edge)
+function panel(img, h, back, cut) {
+  const top = img ? new THREE.MeshLambertMaterial({ map: tex(img) }) : paper;
+  if (cut) top.alphaTest = .5;
+  const bot = back ? new THREE.MeshLambertMaterial({ map: tex(back) }) : paper;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(Wd, T, h), [paper, paper, top, bot, paper, paper]);
+  m.position.set(0, T/2, -h/2); m.castShadow = m.receiveShadow = true;
+  if (cut) m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: top.map, alphaTest: .5 });
+  const grp = new THREE.Group(); grp.add(m); return grp;
+}
+const h1 = Wd/2.1, h2 = Wd/2.1, h3 = Wd/2.006, d = Math.PI/180;
+// middle panel (invitation) flat, centered
+const mid = panel('inv.png', h2, 'mapb.png'); mid.position.z = h2/2 + n('oz',0); s.add(mid);
+// top panel (photo) hinged at far edge of mid, raised by a1
+const tp = panel('photo.png', h1, 'stdb.png'); tp.position.z = -h2; tp.rotation.x = n('a1',35)*d; mid.add(tp);
+// pocket: hinged at near edge of mid (z=0 of mid group), extends toward +z; inner blank panel + timeline layer on top
+const pk = new THREE.Group(); pk.rotation.x = -n('a3',12)*d; mid.add(pk);
+const p3 = panel(null, h3); p3.rotation.y = Math.PI; pk.add(p3);               // panel 3 (blank), extends +z
+const p4 = panel('tl.png', h3, null, true); p4.rotation.y = Math.PI; p4.position.y = T*1.1; pk.add(p4);
+// flip textures so image top faces the hinge (reads upright from camera): rotate the textured mesh uv
+p4.children[0].material[2].map.rotation = Math.PI; p4.children[0].material[2].map.center.set(.5,.5);
+s.rotation.y = n('ry',0)*d;
+THREE.DefaultLoadingManager.onLoad = () => { r.render(s, cam); window.done = true; };
+</script></body></html>

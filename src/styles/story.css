@@ -217,18 +217,20 @@ img { display: block; }
 @container (max-height: 660px) { .tm-h { font-size: 38px; } .dc { --dch: 26px; padding: 14px 0 14px; } .dc p { font-size: 14px; } .tm .what { font-size: 16px; } .tm time { font-size: 16px; } }
 
 /* ---------- màn 4: ảnh ---------- */
-.grid { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; width: 100%; max-width: 330px; }
-.grid .frame { padding: 6px 6px 24px; text-decoration: none; color: var(--ink); }
-.grid .frame:nth-child(1) { transform: rotate(-3deg); }
-.grid .frame:nth-child(2) { transform: rotate(2deg) translateY(10px); }
-.grid .frame:nth-child(3) { transform: rotate(2deg); }
-.grid .frame:nth-child(4) { transform: rotate(-2deg) translateY(10px); }
-.grid .tape { width: 54px; margin-left: -27px; height: 16px; top: -8px; }
+/* màn ảnh cưới (14/12): thiệp giấy gập 3D giữa màn + 4 photocard rải quanh, bấm xem ảnh lớn như cũ */
+.suite { position: relative; width: min(84%, 340px, 52cqh); margin: 12% 0 14%; }
+.s3d, .s3d img { display: block; width: 100%; height: auto; }
+.pc { position: absolute; width: 31%; pointer-events: auto; cursor: pointer; padding: 4px; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 8px 20px rgba(40,28,60,.22); font: inherit; color: var(--ink); text-decoration: none; }
+.pc .ph { --ar: 3 / 4; border-radius: 9px; }
+.pc:nth-of-type(1) { left: -9%; top: -19%; transform: rotate(-8deg); }
+.pc:nth-of-type(2) { right: -11%; top: -12%; transform: rotate(7deg); }
+.pc:nth-of-type(3) { left: -13%; top: 72%; transform: rotate(6deg); }
+.pc:nth-of-type(4) { right: -9%; top: 79%; transform: rotate(-7deg); }
 .play { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; }
-.frame .cap { position: absolute; left: 0; right: 0; bottom: 2px; font-size: 18px; line-height: 1.4; color: var(--ink); }
+.pc .cap { position: absolute; left: 0; right: 0; bottom: -30px; font-size: 18px; line-height: 1.4; color: var(--ink); }
 .dump-note { margin-top: 26px; font-size: 22px; }
 /* ảnh cưới xem lớn (27/11): ảnh nhỏ là nút → popover ảnh lớn nền tối; bấm bất kỳ đâu (cả ảnh) là đóng; thanh story dừng khi xem */
-.grid .zoom { width: 100%; border: 0; font: inherit; text-align: inherit; cursor: zoom-in; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.pc.zoom { cursor: zoom-in; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
 .lb { margin: auto; padding: 0; border: 0; background: none; overflow: visible; }
 .lb:popover-open { display: grid; place-items: center; }
 .lb::backdrop { background: rgba(14, 10, 20, .88); }
@@ -240,7 +242,7 @@ img { display: block; }
 .lb.vid iframe { display: block; width: min(94vw, 760px); aspect-ratio: 16 / 9; height: auto; border: 0; background: #000; box-shadow: 0 16px 50px rgba(0,0,0,.5); }
 .lb .lbx { position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
 /* máy không có popover (iOS < 17): ẩn ảnh lớn (nếu không sẽ hiện thẳng giữa màn), ảnh nhỏ thành ảnh thường */
-@supports not selector(:popover-open) { .lb { display: none; } .grid .zoom { cursor: default; } }
+@supports not selector(:popover-open) { .lb { display: none; } .pc.zoom { cursor: default; } }
 
 /* ---------- màn 5: hồi âm ---------- */
 .corner { position: absolute; z-index: 2; top: 66px; left: 22px; transform: rotate(-8deg); }
