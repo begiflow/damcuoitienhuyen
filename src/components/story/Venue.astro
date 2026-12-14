@@ -2,10 +2,7 @@
 // Màn lịch trình (13/12, theo mẫu "Тайминг" chủ thiệp gửi): 1 tấm thẻ nền giấy như màn 2 giữa màn, ngoài thẻ là ảnh làm mờ;
 // tiêu đề viết tay (Great Vibes), tên mục + giờ Cormorant Garamond (13/12), 1 đường cong chữ S chạy dọc thẻ, các mục xen kẽ trái/phải: hình vẽ → tên mục → giờ.
 import { WEDDING } from '../../config/wedding';
-import photo from '../../assets/photos/03-venue.jpg';
 import Screen from './Screen.astro';
-import { Picture } from 'astro:assets';
-import { BG } from './img';
 import DC from './dresscode.json';
 
 interface Props { total: number }
@@ -38,7 +35,6 @@ const [lx, ly] = pts[n - 1];
 d += ` C ${lx} ${ly + dy * 0.45}, ${96 * X} ${98 * Y}, ${100 * X + 6} ${100 * Y}`;
 ---
 <Screen i={2} total={total} label="Lịch trình" class="soft split tmn">
-  <Picture slot="deco" src={photo} {...BG} alt="" class="sp-bg" loading="lazy" />
   <div class="sp-card tm-card">
     <h2 class="tm-h hw">Lịch trình</h2>
     <ol class="tm">

@@ -196,7 +196,7 @@ img { display: block; }
 /* ---------- màn 3: lịch trình (13/12, theo mẫu "Тайминг") ---------- */
 /* thẻ nền giấy trên ảnh mờ như màn 2 (13/12 chủ thiệp: font đơn giản, nền giấy); đường cong chữ S chạy dọc, mục xen kẽ trái/phải */
 .tm-card { background: var(--paper); color: var(--ink); align-items: center; padding: 62px 0 0; } /* thẻ kéo tới mép trên màn (13/12), chữ chừa chỗ cho dòng tài khoản */
-.scr.split.tmn .body { padding: 0 44px; } /* như mẫu: thẻ hẹp, ảnh mờ 2 bên rộng, sát mép trên + dưới; 44px: chữ "tienvahuyen" (bắt đầu ~48px) vẫn nằm trên giấy */
+.scr.split.tmn .body { padding: 0; } /* như mẫu: thẻ hẹp, ảnh mờ 2 bên rộng, sát mép trên + dưới; 44px: chữ "tienvahuyen" (bắt đầu ~48px) vẫn nằm trên giấy */
 .tm-h { margin: 0; font-size: 46px; line-height: 1.2; font-weight: 400; }
 /* gợi ý trang phục ở cuối thẻ (13/12): nhãn nhỏ + 6 hình áo/đầm 1 hàng */
 .dc { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 0 20px; } /* tách khỏi danh sách như tiêu đề ở đầu thẻ */
@@ -471,9 +471,9 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 
 /* Màn 2 (13/12, theo mẫu thư mời): ảnh nửa trên → tờ giấy xé 2 mép → dải cỏ (ghép từ cỏ của ảnh trên).
    Mép xé như mẫu: mép trên cao bên trái, xuống dần theo bậc; mép dưới là dãy bậc thang lên tới đỉnh rồi xuống; răng cưa li ti + viền xơ trắng 2px. */
-.scr.split .body { padding: 62px 32px 0; justify-content: flex-start; align-items: stretch; gap: 0; }
+.scr.split .body { padding: 0; justify-content: flex-start; align-items: stretch; gap: 0; } /* 14/12: màn 2–3 full màn, bỏ khung trên ảnh mờ */
 .sp-bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(22px) brightness(.92) saturate(.9); }
-.sp-card { flex: 1 1 auto; min-height: 0; position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 2px; box-shadow: 0 12px 32px rgb(20 12 30 / .35); }
+.sp-card { flex: 1 1 auto; min-height: 0; position: relative; display: flex; flex-direction: column; overflow: hidden; }
 .sp-ph { position: relative; flex: 1 1 auto; min-height: 0; /* 13/12: ảnh lấy hết chỗ còn lại, giấy chỉ cao vừa chữ (bớt trống trên dưới) */ }
 .sp-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sp-ph img { object-position: 50% 0; } /* lấy phần trên của ảnh: thấy nhiều trời hơn */

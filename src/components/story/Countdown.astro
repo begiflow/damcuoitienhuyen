@@ -16,7 +16,6 @@ const cd = units.map(([k, l]) => ({ k, l }));
 ---
 <!-- khung theo mẫu thư mời (13/12): 1 tấm thẻ giữa màn, ngoài thẻ là chính ảnh đó làm mờ (cùng file, không tải thêm); trong thẻ: ảnh chỉ ở nửa trên → tờ giấy xé 2 mép (chữ canh trái như mẫu: đếm ngược, tên nhà hàng, giờ đón khách, âm lịch, ngày) → dải cỏ dưới cùng (ghép từ cỏ của ảnh trên) -->
 <Screen i={1} total={total} label="Đếm ngược" class="soft split">
-  <Picture slot="deco" src={photo} {...BG} alt="" class="sp-bg" loading="lazy" />
   <div class="sp-card">
   <div class="sp-ph"><Picture src={photo} {...BG} alt={`Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`} loading="lazy" /></div>
   <div class="sp-paper">
