@@ -9,6 +9,8 @@ export const WEDDING = {
   // nhạc nền: thử tự phát sau 2s, dòng ▶ dưới tên tài khoản + nút nốt nhạc góc dưới (file trong src/assets/music)
   music: { title: 'Romantic Sunday', artist: 'Car, the Garden' },
   dateDots: '23.01.2027',
+  // 2 câu lục bát dưới ảnh thiệp giấy (màn 5, 14/12), viết tay Great Vibes: chỉ dùng ký tự trong scripts/hw-chars.txt
+  poem: ['Trăm năm duyên nợ một lời,', 'Tay trong tay bước, trọn đời bên nhau.'],
   dateDow: 'Thứ Bảy',
   dateLong: 'Thứ Bảy, 23.01.2027',
   dateOg: 'Thứ Bảy 23.01.2027',

@@ -218,11 +218,14 @@ img { display: block; }
 
 /* ---------- màn 4: ảnh ---------- */
 /* màn ảnh cưới (14/12): thiệp giấy gập 3D giữa màn + 4 photocard rải quanh, bấm xem ảnh lớn như cũ */
-/* nút ▶ giữa tấm ảnh của thiệp trong ảnh nền (chỉ khi có phim) */
+/* màn thiệp giấy: ảnh 3:4 trong khung trắng mảnh + 2 câu thơ viết tay */
+.shot { position: relative; margin: 0; width: min(88%, 380px, (100cqh - 250px) * .75); padding: 6px; background: #fff; border-radius: 4px; box-shadow: 0 10px 28px rgba(40,28,60,.22), 0 1px 3px rgba(40,28,60,.12); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; border-radius: 2px; }
+.poem { margin: 22px 0 0; text-align: center; font-size: 25px; line-height: 1.45; color: var(--ink); }
+/* nút ▶ giữa tấm ảnh của thiệp (chỉ khi có phim) */
 .pc { position: absolute; z-index: 2; width: 64px; height: 64px; margin: -32px 0 0 -32px; padding: 0; border: 0; border-radius: 50%; background: none; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .play { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; }
 .dump-note { margin-top: 26px; font-size: 22px; }
-.scr.dmp .dump-note { color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.6); margin-bottom: 8px; }
 /* ảnh cưới xem lớn (27/11): ảnh nhỏ là nút → popover ảnh lớn nền tối; bấm bất kỳ đâu (cả ảnh) là đóng; thanh story dừng khi xem */
 .lb { margin: auto; padding: 0; border: 0; background: none; overflow: visible; }
 .lb:popover-open { display: grid; place-items: center; }

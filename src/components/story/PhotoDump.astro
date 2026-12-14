@@ -1,28 +1,37 @@
 ---
-// Màn thiệp giấy (14/12, theo mẫu cô dâu): cả màn là 1 ảnh dựng bằng Blender Cycles (scripts/suite3d/blender-scene.py):
-// thiệp mở + thiệp gập có nơ lụa trên phiến đá, nền cây lá nhoè. Thay thiệp thì render lại.
-import bg from '../../assets/photos/04-suite.jpg';
+// Màn thiệp giấy (14/12, theo mẫu cô dâu): ảnh dựng bằng Blender Cycles (scripts/suite3d/blender-scene.py),
+// giữ đúng khung 3:4 như ảnh mẫu, đặt trong khung ảnh trên nền giấy; dưới là 2 câu thơ viết tay. Thay thiệp thì render lại.
+import { Picture } from 'astro:assets';
+import shot from '../../assets/photos/04-suite.jpg';
+import { WEDDING } from '../../config/wedding';
 import type { Copy } from '../../lib/copy';
 import Screen from './Screen.astro';
+import { SHOT } from './img';
 import b from './suite.json'; // khung tấm ảnh của thiệp mở trong ảnh (% khung ảnh), sinh cùng lúc render
 import { loadConfig } from '../../lib/guests';
 
 interface Props { c: Copy; i: number; total: number }
-const { c, i, total } = Astro.props;
-// Phim cưới: ô phimCuoi trong tab Config của Sheet. Có phim → nút ▶ trên tấm ảnh của thiệp mở phim nổi (popover #phim)
+const { i, total } = Astro.props;
+// Phim cưới: ô phimCuoi trong tab Config của Sheet. Có phim → nút ▶ giữa tấm ảnh của thiệp mở phim nổi (popover #phim)
 const { phimCuoi } = await loadConfig();
 const yt = phimCuoi ? `https://www.youtube-nocookie.com/embed/${phimCuoi}?autoplay=1&playsinline=1&rel=0` : '';
 ---
-<Screen bg={bg} bare sharp i={i} total={total} label="Thiệp cưới" class="dmp">
+<Screen i={i} total={total} label="Thiệp cưới" class="soft dmp">
+  <div class="grow"></div>
+  <figure class="shot">
+    <Picture src={shot} {...SHOT} alt={`Thiệp cưới giấy của ${WEDDING.groom} và ${WEDDING.bride}`} loading="lazy" />
+    {yt && (
+      <button class="pc" type="button" popovertarget="phim" aria-label="Xem phim cưới" style={`left:${b.l + b.w / 2}%;top:${b.t + b.h / 2}%`}>
+        <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#2a2421"></path></svg></span>
+      </button>
+    )}
+  </figure>
   {yt && (
-    <button class="pc" type="button" popovertarget="phim" aria-label="Xem phim cưới" style={`left:${b.l + b.w / 2}%;top:${b.t + b.h / 2}%`}>
-      <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#2a2421"></path></svg></span>
-    </button>
     <div id="phim" popover class="lb vid">
       <iframe data-src={yt} title="Phim cưới" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
       <button type="button" class="lbx" popovertarget="phim" popovertargetaction="hide" aria-label="Đóng phim">×</button>
     </div>
   )}
+  <p class="hw poem">{WEDDING.poem[0]}<br />{WEDDING.poem[1]}</p>
   <div class="grow"></div>
-  <p class="hw dump-note">{c.dumpNote}</p>
 </Screen>

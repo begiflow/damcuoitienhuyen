@@ -16,3 +16,10 @@ export const ZOOM = {
   sizes: '(max-width: 480px) 94vw, 450px',
   quality: 50,
 };
+// Ảnh thiệp giấy 3:4 trong khung (màn 5): ~88% bề ngang máy, chữ nhỏ trên thiệp nên chất lượng cao hơn
+export const SHOT = {
+  formats: ['avif', 'webp'] as Array<'avif' | 'webp'>,
+  widths: [480, 720, 900],
+  sizes: '(max-width: 480px) 88vw, 380px',
+  quality: 72,
+};
