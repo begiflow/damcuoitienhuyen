@@ -17,12 +17,14 @@ interface Props {
   class?: string;
   id?: string;
   bare?: boolean;
+  sharp?: boolean; // ảnh nền có chữ nhỏ (màn thiệp giấy): chất lượng cao hơn
 }
-const { i, total, label, class: cls = '', id, bg, eager = false, lqip, bare = false } = Astro.props;
+const { i, total, label, class: cls = '', id, bg, eager = false, lqip, bare = false, sharp = false } = Astro.props;
+const opt = sharp ? { ...BG, quality: 72 } : BG;
 ---
 <section class:list={['scr', cls, { photo: bg }]} aria-label={label} id={id}>
   {bg && (
-    <Picture src={bg} {...BG} alt={`Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`} class:list={['bgp', { develop: eager }]}
+    <Picture src={bg} {...opt} alt={`Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`} class:list={['bgp', { develop: eager }]}
       loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} style={lqip ? `background:url(${lqip}) center/cover` : undefined} />
   )}
   {i > 0 && <button type="button" class="tap prev" aria-label="Màn trước" data-go="-1"></button>}
