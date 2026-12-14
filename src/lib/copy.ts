@@ -48,7 +48,7 @@ type Box = [number, number, number, number?, 1?];
 const BOX: Partial<Record<Key, Box>> = {
   veilHi: [0, 12.9, 1, 0.04], dumpNote: [3, 13.7, 2], // chữ viết tay nối nét, đo lệch hơn: chừa 3%
   // tiêu đề hồi âm: 1 dòng ở máy thấp (≤ 740px, chữ 29px); máy cao hơn chữ 33px, cho xuống 2 dòng vẫn đủ chỗ
-  rsvpAsk: [4, 12.2, 3], yesLabel: [1, 13.44, 1], noteLabel: [4, 19.9, 2],
+  rsvpAsk: [4, 12, 3], yesLabel: [1, 13.44, 1], noteLabel: [4, 19.9, 2],
   // nút Gửi đổi chữ theo trạng thái, chỗ chừa đủ 3 dòng (lỗi lần 2); đã gửi thì có thêm dấu ✓ nên hẹp hơn
   pickFirst: [2, 15.73, 3, 0.06], retry: [2, 15.73, 3, 0.06], retry2: [2, 15.73, 3, 0.06], thanks: [2, 14, 3, 0.06], thanksNo: [2, 14, 3, 0.06],
   helpAsk: [0, 21.86, 2],
