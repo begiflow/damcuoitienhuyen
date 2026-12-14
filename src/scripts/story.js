@@ -17,7 +17,7 @@
     bar[i].className = 'c';
     cur = i;
     hud.style.setProperty('--i', i);
-    hud.classList.toggle('ink', !s.matches('.photo,.f6'));
+    hud.classList.toggle('ink', s.matches('.f6,:not(.photo)'));
     if (i) pre(scr[i + 1]); // màn 1: đợi ảnh bìa (fr)
   };
   main.addEventListener('scroll', at);
