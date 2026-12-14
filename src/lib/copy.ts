@@ -18,6 +18,7 @@ const T = {
   dumpNote: ['còn nhiều ảnh lắm, tới tiệc xem nha', 'còn nhiều ảnh lắm, mời {goi} tới tiệc xem ạ'], // chữ viết tay
   // 13/12 chủ thiệp: câu viết tay trên ảnh, ngay trên tờ giấy hồi âm (thay kicker + tiêu đề + hạn + câu hỏi)
   rsvpAsk: ['Vui lòng xác nhận tham gia để {minh} có thể chuẩn bị đón tiếp {goi} thật chu đáo', 'Kính mong {goi} xác nhận tham dự để {minh} chuẩn bị đón tiếp {goi} thật chu đáo ạ'],
+  byeNote: ['Sự hiện diện của {goi} là lời chúc phúc ý nghĩa nhất dành cho {minh}', 'Sự hiện diện của {goi} là lời chúc phúc ý nghĩa nhất dành cho {minh}'], // màn cuối, dưới ngày: chữ viết tay Dancing Script
   yesLabel: ['Tới chứ!', 'Có, sẽ tới'],
   noteLabel: ['Lời nhắn nhủ (lời chúc, đăng kí hát một bài, đi cùng...)', 'Lời nhắn (lời chúc, người đi cùng...)'], // viết tay, thay nhãn in hoa + gợi ý ô nhắn
   pickFirst: ['Chọn tới hay không trước nha', '{Goi} chọn giúp {minh} nhé ạ'], // dòng lỗi khi bấm Gửi mà chưa chọn (14/12)
@@ -29,7 +30,7 @@ const T = {
 } satisfies Record<string, [string, string]>;
 
 type Key = keyof typeof T;
-const HW = new Set<Key>(['dumpNote', 'rsvpAsk', 'noteLabel']); // font viết tay chỉ có ký tự trong scripts/hw-chars.txt
+const HW = new Set<Key>(['dumpNote', 'rsvpAsk', 'noteLabel', 'byeNote']); // font viết tay chỉ có ký tự trong scripts/hw-chars.txt
 const HW_SET = new Set(hwChars.replace(/\n/g, ''));
 const EXTRA: Partial<Record<Key, string[]>> = { ogTitle: ['khach'], retry2: ['nguoi', 'sdt'], helpAsk: ['nguoi', 'vai'] };
 const BASE = ['goi', 'Goi', 'GOI', 'minh', 'Minh', 'MINH'];
@@ -48,7 +49,7 @@ type Box = [number, number, number, number?, 1?];
 const BOX: Partial<Record<Key, Box>> = {
   veilHi: [0, 12.9, 1, 0.04], dumpNote: [3, 13.7, 2], // chữ viết tay nối nét, đo lệch hơn: chừa 3%
   // tiêu đề hồi âm: 1 dòng ở máy thấp (≤ 740px, chữ 29px); máy cao hơn chữ 33px, cho xuống 2 dòng vẫn đủ chỗ
-  rsvpAsk: [4, 12, 3], yesLabel: [1, 13.44, 1], noteLabel: [4, 19.9, 2],
+  rsvpAsk: [4, 12, 3], byeNote: [4, 12.3, 3], yesLabel: [1, 13.44, 1], noteLabel: [4, 19.9, 2],
   // nút Gửi đổi chữ theo trạng thái, chỗ chừa đủ 3 dòng (lỗi lần 2); đã gửi thì có thêm dấu ✓ nên hẹp hơn
   pickFirst: [2, 15.73, 3, 0.06], retry: [2, 15.73, 3, 0.06], retry2: [2, 15.73, 3, 0.06], thanks: [2, 14, 3, 0.06], thanksNo: [2, 14, 3, 0.06],
   helpAsk: [0, 21.86, 2],
@@ -129,6 +130,7 @@ export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: 
     MINH: v.MINH,
     dumpNote: t('dumpNote'),
     rsvpAsk: t('rsvpAsk'),
+    byeNote: t('byeNote'),
     yesLabel: t('yesLabel'),
     noteLabel: t('noteLabel'),
     pickFirst: t('pickFirst'),

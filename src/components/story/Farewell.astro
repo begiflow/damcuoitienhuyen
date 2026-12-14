@@ -11,6 +11,9 @@ import FW from './fireworks.json';
 
 interface Props { c: Copy; i: number; total: number; showGift: boolean; phone: string }
 const { c, i, total, showGift, phone } = Astro.props;
+// Câu lời chúc hiện từng chữ (cách nhau 0.12s, bắt đầu sau 0.4s); pháo hoa đợi câu hiện xong mới nổ (--w0)
+const words = c.byeNote.split(' ');
+const w0 = (0.4 + words.length * 0.12 + 0.35).toFixed(2);
 const h = WEDDING.helper;
 // QR quà mừng theo tên file trong config (chỉ vào build khi có khách showGift: ảnh chỉ được import khi render thẻ)
 const QR = import.meta.glob<{ default: ImageMetadata }>('../../assets/gift-qr*.png', { eager: true });
@@ -25,7 +28,7 @@ const spr = (p: Part, f: { cx: number; cy: number }) => `${box(p.x, p.y, p.w, p.
 const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)).join(' ');
 ---
 <Screen i={i} total={total} label="Hẹn gặp" class="f6" bg={finale} bare>
-  <div slot="deco" class="fw" aria-hidden="true" style={`--fw:url(${sheet.src})`}>
+  <div slot="deco" class="fw" aria-hidden="true" style={`--fw:url(${sheet.src});--w0:${w0}s`}>
     {FW.fw.map((f) => (
       <div style={`--d:${f.dur}s;--t:${f.at}s;--c:rgb(${rgb(f.c)})`}>
         <i class="l" style={`${box(f.cx - f.r * 2, f.cy - f.r * 2, f.r * 4, f.r * 4)};--o:.2`}></i>
@@ -39,6 +42,7 @@ const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
   </div>
   <!-- 13/12 chủ thiệp: tiêu đề cố định, không theo xưng hô -->
   <h2 class="bye">SAVE THE DATE<br />{WEDDING.dateDots}</h2>
+  <p class="hw ds bye-note">{words.map((w, k) => <><span style={`--k:${k}`}>{w}</span>{k < words.length - 1 ? ' ' : ''}</>)}</p>
   <!-- hộp quà sát hàng nút, chừa giữa màn cho tranh; bấm → thẻ QR nổi (popover, không JS). 13/12: bỏ bó hoa + câu viết tay -->
   {showGift && (
     <div class="booth"><button class="gbox" type="button" popovertarget="qua" aria-label={c.giftLabel}><GiftBox /></button></div>

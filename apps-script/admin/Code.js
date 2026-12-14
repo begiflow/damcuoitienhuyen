@@ -105,6 +105,7 @@ var CC_ROWS = [
   ['ogTitle', 'Ảnh xem trước khi gửi link Zalo/Messenger. {khach} = "anh Tuấn & người thương". Link đã gửi vẫn giữ câu cũ', 'Gửi {khach} · Tiên & Huyền cưới rồi!', 'Kính mời {khach} · Thiệp cưới Tiên & Huyền'],
   ['dumpNote', 'Màn ảnh cưới: câu viết tay dưới ảnh (chỉ chữ thường)', 'còn nhiều ảnh lắm, tới tiệc xem nha', 'còn nhiều ảnh lắm, mời {goi} tới tiệc xem ạ'],
   ['rsvpAsk', 'Màn hồi âm: câu viết tay trên ảnh, trên tờ giấy (chữ thường, chỉ hoa V K L H N)', 'Vui lòng xác nhận tham gia để {minh} có thể chuẩn bị đón tiếp {goi} thật chu đáo', 'Kính mong {goi} xác nhận tham dự để {minh} chuẩn bị đón tiếp {goi} thật chu đáo ạ'],
+  ['byeNote', 'Màn cuối: câu viết tay dưới ngày (chữ thường, chỉ hoa S V K L H N)', 'Sự hiện diện của {goi} là lời chúc phúc ý nghĩa nhất dành cho {minh}', 'Sự hiện diện của {goi} là lời chúc phúc ý nghĩa nhất dành cho {minh}'],
   ['yesLabel', 'Màn hồi âm: nút chọn sẽ tới', 'Tới chứ!', 'Có, sẽ tới'],
   ['noteLabel', 'Màn hồi âm: câu viết tay ở ô lời nhắn (tối đa 2 dòng)', 'Lời nhắn nhủ (lời chúc, đăng kí hát một bài, đi cùng...)', 'Lời nhắn (lời chúc, người đi cùng...)'],
   ['pickFirst', 'Màn hồi âm: dòng lỗi đỏ khi bấm Gửi mà chưa chọn tới hay không', 'Chọn tới hay không trước nha', '{Goi} chọn giúp {minh} nhé ạ'],
