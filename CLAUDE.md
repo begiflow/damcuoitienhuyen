@@ -2,7 +2,7 @@
 
 ## Bối cảnh
 Thiệp cưới online cho tiệc cưới **Thứ Bảy 23/01/2027** tại TP.HCM, gửi chủ yếu bạn bè qua Zalo. Mỗi khách 1 link `/k/<guestID>`; trang mở trong trình duyệt của Zalo/Messenger trên 4G.
-Thiết kế: **6 màn kiểu story** (xem PLAN §4, mockup: `design/story-mockup.dc.html`, tức artboard 1 trên canvas). Kế hoạch và phạm vi: **PLAN.md**. Cái gì không có trong PLAN thì không làm.
+Thiết kế: **6 màn kiểu story** (14/12: tạm bỏ màn ảnh cưới, còn 5 màn với khách / 4 màn bản chung; `PhotoDump.astro` vẫn giữ, bản thiệp giấy 3D ở nhánh `thiep-3d`) (xem PLAN §4, mockup: `design/story-mockup.dc.html`, tức artboard 1 trên canvas). Kế hoạch và phạm vi: **PLAN.md**. Cái gì không có trong PLAN thì không làm.
 
 **Mục tiêu số 1: load nhanh nhất.** Phân vân giữa đẹp hơn và nhẹ hơn → chọn nhẹ hơn.
 

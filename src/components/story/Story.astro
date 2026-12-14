@@ -12,13 +12,12 @@ import fog from '../../assets/fog.webp?url';
 import Countdown from './Countdown.astro';
 import Cover from './Cover.astro';
 import Farewell from './Farewell.astro';
-import PhotoDump from './PhotoDump.astro';
 import Rsvp from './Rsvp.astro';
 import Venue from './Venue.astro';
 
 interface Props { c: Copy; guest: Guest | null; phone: string }
 const { c, guest, phone } = Astro.props;
-const total = guest ? 6 : 5;
+const total = guest ? 5 : 4; // 14/12: tạm bỏ màn ảnh cưới / thiệp giấy (PhotoDump.astro vẫn giữ, nhánh thiep-3d)
 const api = import.meta.env.PUBLIC_API_URL || '';
 // gửi đi bản bỏ thụt lề + chú thích `// …` (giữ ngân sách 5KB, nguồn vẫn dễ đọc). Không viết `// ` trong chuỗi/regex, regex không chứa dấu cách
 const js = storyJs
@@ -55,7 +54,6 @@ const js = storyJs
   <Countdown c={c} total={total} />
   <Venue total={total} />
   {guest && <Rsvp c={c} i={3} total={total} guest={guest} phone={phone} />}
-  <PhotoDump c={c} i={guest ? 4 : 3} total={total} />
   <Farewell c={c} i={total - 1} total={total} showGift={!!guest?.showGift} phone={phone} />
 </main>
 </div>
