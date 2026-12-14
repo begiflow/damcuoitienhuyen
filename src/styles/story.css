@@ -333,12 +333,14 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .f6 .kicker, .f6 .hw { color: var(--soft); }
 .f6 .kicker { opacity: .8; }
 .bye { margin: 10px 0 0; font-size: clamp(34px, 10.5vw, 44px); font-weight: 700; line-height: 1.15; color: #fff; }
+.bye .bd { font-size: .78em; } /* 14/12: giờ trước ngày, dòng 2 nhỏ hơn để vừa 1 dòng */
+.glbl { position: relative; display: block; margin-top: 2px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgba(20,14,40,.8); } /* nhãn để khách biết hộp quà bấm được */
 .bye-note span { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
   .js .scr.f6:not(.in) .bye-note span { opacity: 0; }
   .js .scr.f6.in .bye-note span { animation: wd .5s ease-out calc(.4s + var(--k) * .12s) backwards; }
 }
-@container (max-height: 700px) { .bye { font-size: 32px; } .bye-note { font-size: 19px; margin-top: 6px; } }
+@container (max-height: 700px) { .bye { font-size: 32px; } .bye-note { font-size: 19px; margin-top: 6px; } .gbox, .g3 { width: 104px; } .fw > div:first-child { display: none; } } /* máy thấp: quả pháo hoa lớn nhất nổ đè lên câu lời chúc nên ẩn */
 @keyframes wd { from { opacity: 0; transform: translateY(5px); filter: blur(3px); } }
 .bye-note { margin: 12px 22px 0; font-size: 22px; line-height: 1.35; color: #fff; text-align: center; text-wrap: balance; text-shadow: 0 1px 10px rgba(20,14,40,.75), 0 0 2px rgba(20,14,40,.5); }
 .booth { flex: 1; min-height: 0; width: 100%; margin: 6px 0 4px; display: flex; justify-content: center; align-items: flex-end; } /* hộp quà căn giữa (13/12) */
@@ -370,11 +372,12 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .gbox svg { position: relative; }
 /* hộp quà 3D (GiftBox.astro): ruy băng tím nhạt hợp tông thiệp; hộp nhỏ + lấp lánh bay nhẹ */
 .g3 { display: block; width: 140px; height: auto; overflow: visible; --rb: #a99cc4; --rb2: #8d7fb0; --rb3: #bdb2d6; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .25)); }
+/* 14/12: hộp quà bắt đầu nhún cùng lúc pháo hoa nổ (sau khi câu lời chúc hiện xong, --w0) */
 @media (prefers-reduced-motion: no-preference) {
-  .gbox::before { animation: halo 2.4s ease-in-out infinite; }
-  .g3-main { transform-box: fill-box; transform-origin: 50% 100%; animation: g3b 2.6s ease-in-out infinite; } /* nhún nhảy: nén xuống, bật lên, rơi lại */
-  .g3-m { animation: g3f 4s ease-in-out infinite; } .g3-m.m2 { animation-delay: -1s; } .g3-m.m3 { animation-delay: -2s; } .g3-m.m4 { animation-delay: -3s; }
-  .g3-s { animation: g3tw 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; } .g3-s.s2 { animation-delay: -.8s; } .g3-s.s3 { animation-delay: -1.6s; }
+  .js .scr.in .gbox::before { animation: halo 2.4s ease-in-out var(--w0, 0s) infinite; }
+  .js .scr.in .g3-main { transform-box: fill-box; transform-origin: 50% 100%; animation: g3b 2.6s ease-in-out var(--w0, 0s) infinite; } /* nhún nhảy: nén xuống, bật lên, rơi lại */
+  .js .scr.in .g3-m { animation: g3f 4s ease-in-out var(--w0, 0s) infinite; } .js .scr.in .g3-m.m2 { animation-delay: calc(var(--w0, 0s) + 1s); } .js .scr.in .g3-m.m3 { animation-delay: calc(var(--w0, 0s) + 2s); } .js .scr.in .g3-m.m4 { animation-delay: calc(var(--w0, 0s) + 3s); }
+  .js .scr.in .g3-s { animation: g3tw 2.4s ease-in-out var(--w0, 0s) infinite; transform-box: fill-box; transform-origin: center; } .js .scr.in .g3-s.s2 { animation-delay: calc(var(--w0, 0s) + .8s); } .js .scr.in .g3-s.s3 { animation-delay: calc(var(--w0, 0s) + 1.6s); }
 }
 @keyframes halo { 0%, 100% { transform: scale(.8); opacity: .45; } 50% { transform: scale(1.15); opacity: 1; } }
 @keyframes g3b { 0%, 55%, 100% { translate: 0 0; scale: 1; } 64% { translate: 0 0; scale: 1.06 .92; } 74% { translate: 0 -10px; scale: .97 1.04; } 84% { translate: 0 0; scale: 1.03 .96; } 92% { scale: 1; } }
@@ -383,9 +386,9 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 @keyframes wig { 0%, 78%, 100% { transform: rotate(0); } 84% { transform: rotate(-10deg); } 90% { transform: rotate(9deg); } 95% { transform: rotate(-4deg); } }
 .gift-card img { display: block; width: 124px; height: 124px; }
 .gift-card p { margin: 0; }
-.fam { font-size: 15px; line-height: 1.5; color: var(--soft); }
+.fam { font-size: 15px; line-height: 1.5; color: var(--soft); padding: 0 40px; } /* 14/12: chừa chỗ nút nhạc góc phải */
 .fam p { margin: 0; }
-.fam a { color: #fff; font-weight: 600; text-decoration: underline; white-space: nowrap; }
+.fam a { display: inline-block; padding: 12px 4px; margin: -12px 0; pointer-events: auto; color: #fff; font-weight: 600; text-decoration: underline; white-space: nowrap; } /* vùng bấm số điện thoại ≥ 44px */
 
 
 /* ---------- hiệu ứng ----------

@@ -15,6 +15,7 @@ const { c, i, total, showGift, phone } = Astro.props;
 const words = c.byeNote.split(' ');
 const w0 = (0.4 + words.length * 0.12 + 0.35).toFixed(2);
 const h = WEDDING.helper;
+const hhmm = WEDDING.partyStart.slice(11, 16); // giờ đón khách, hiện trước ngày ở tiêu đề (14/12)
 // QR quà mừng theo tên file trong config (chỉ vào build khi có khách showGift: ảnh chỉ được import khi render thẻ)
 const QR = import.meta.glob<{ default: ImageMetadata }>('../../assets/gift-qr*.png', { eager: true });
 const qrOf = (f: string) => (f ? QR[`../../assets/${f}`]?.default : undefined);
@@ -41,11 +42,11 @@ const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
     ))}
   </div>
   <!-- 13/12 chủ thiệp: tiêu đề cố định, không theo xưng hô -->
-  <h2 class="bye">SAVE THE DATE<br />{WEDDING.dateDots}</h2>
+  <h2 class="bye">SAVE THE DATE<br /><span class="bd">{hhmm} · {WEDDING.dateDots}</span></h2>
   <p class="hw ds bye-note">{words.map((w, k) => <><span style={`--k:${k}`}>{w}</span>{k < words.length - 1 ? ' ' : ''}</>)}</p>
   <!-- hộp quà sát hàng nút, chừa giữa màn cho tranh; bấm → thẻ QR nổi (popover, không JS). 13/12: bỏ bó hoa + câu viết tay -->
   {showGift && (
-    <div class="booth"><button class="gbox" type="button" popovertarget="qua" aria-label={c.giftLabel}><GiftBox /></button></div>
+    <div class="booth" style={`--w0:${w0}s`}><button class="gbox" type="button" popovertarget="qua" aria-label={c.giftLabel}><GiftBox /><span class="glbl" aria-hidden="true">Mừng cưới</span></button></div>
   )}
   <!-- 2 nút dẫn ra ngoài (app Lịch, bản đồ) đặt ở màn cuối, sau hồi âm: khách không rời thiệp trước khi hồi âm (27/11) -->
   <div class="acts">
