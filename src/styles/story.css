@@ -497,3 +497,12 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .dtx { margin-top: 8px; font-size: 16px; line-height: 1.45; }
 .dtx b { font-size: 20px; font-weight: 700; color: var(--accent); }
 .ddate { margin-top: 10px !important; font-size: 14px; font-weight: 600; letter-spacing: .14em; color: var(--ink); font-variant-numeric: lining-nums; }
+/* 14/12 màn đếm ngược: giấy cao lên ~55% màn, ảnh thấp lại và lấy phần dưới (bớt trời), nội dung thoáng + to hơn */
+.scr.split:not(.tmn) .sp-paper { min-height: 52cqh; padding-bottom: 36px; justify-content: center; }
+.scr.split:not(.tmn) .sp-ph img { object-position: 50% 22%; } /* bớt trời nhưng giữ trọn mặt cô dâu chú rể dưới dòng tài khoản */
+.scr.split:not(.tmn) .cdl b { font-size: 42px; }
+.scr.split:not(.tmn) .cdl span { font-size: 11px; }
+.scr.split:not(.tmn) .sp-paper .dsub { margin-top: 18px; font-size: 34px; }
+.scr.split:not(.tmn) .dtx { margin-top: 12px; font-size: 17px; }
+.scr.split:not(.tmn) .ddate { margin-top: 14px !important; font-size: 15px; }
+@container (max-height: 700px) { .scr.split:not(.tmn) .sp-paper { min-height: 48cqh; padding-bottom: 28px; } .scr.split:not(.tmn) .cdl b { font-size: 38px; } .scr.split:not(.tmn) .sp-paper .dsub { margin-top: 12px; font-size: 31px; } }
