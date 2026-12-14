@@ -94,7 +94,7 @@ def ribbon(name, pts, width, tilt=0, parent=None):
 rx = g('rx', -.045); z0 = .0013 + .0011 + .0006; hy = CH/2 + .002; RW = g('rw2', .006)
 band = ribbon('band', [(rx, -hy - .0005, -.001), (rx, -hy, z0), (rx, -hy*.3, z0+.0002), (rx, hy*.3, z0+.0002), (rx, hy, z0), (rx, hy + .0005, -.001)], RW, 0, cl)
 bow = empty('bow', (rx, -.004, z0 + .0006), (0, 0, D(g('bowr', 28))), cl)
-def loop(sx, L=.024, Hh=.006):
+def loop(sx, L=g('bl', .024), Hh=g('bh', .006)):
     return [(0, 0, .0005), (sx*L*.35, Hh*.9, .004), (sx*L*.9, Hh*.8, .0035), (sx*L, 0, .002), (sx*L*.85, -Hh*.9, .001), (sx*L*.35, -Hh*.6, .0012), (0, 0, .0005)]
 ribbon('loopL', [(*p, D(15)) for p in loop(-1)], RW*.95, 0, bow)
 ribbon('loopR', [(*p, D(-15)) for p in loop(1, .022)], RW*.95, 0, bow)
@@ -102,6 +102,9 @@ ribbon('tailL', [(0, 0, .0005), (-.004, -.012, .0012), (-.002, -.026, .0004), (-
 ribbon('tailR', [(0, 0, .0005), (.004, -.011, .0012), (.009, -.024, .0005), (.007, -.035, .0002)], RW*.9, 0, bow)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=.0032, location=(0, 0, .0012)); k = bpy.context.object; k.scale = (1.3, 1, .6); k.data.materials.append(RIB); k.parent = bow
 
+# nghiêng cả mặt đặt + thiệp như tựa trên đá dốc
+root = empty('root', (0, 0, 0), (D(g('slope', 0)), 0, 0))
+for o in [x for x in [globals().get('rock'), globals().get('fl'), globals().get('pl'), op, cl] if x]: o.parent = root
 # ánh sáng: cửa sổ lớn mềm phía trên trái + đèn phụ ấm
 bpy.ops.object.light_add(type='AREA', location=(g('lx', -.35), g('ly', -.05), g('lz', .55))); L = bpy.context.object
 L.data.size = g('ls', .45); L.data.energy = g('le', 55); L.data.color = (1, .97, .92)
