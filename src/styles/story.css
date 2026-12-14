@@ -218,16 +218,11 @@ img { display: block; }
 
 /* ---------- màn 4: ảnh ---------- */
 /* màn ảnh cưới (14/12): thiệp giấy gập 3D giữa màn + 4 photocard rải quanh, bấm xem ảnh lớn như cũ */
-.suite { position: relative; width: min(84%, 340px, 52cqh); margin: 12% 0 14%; }
+.suite { position: relative; width: min(100%, 52cqh, 420px); margin: 0; aspect-ratio: var(--ar); }
 .s3d, .s3d img { display: block; width: 100%; height: auto; }
-.pc { position: absolute; width: 31%; pointer-events: auto; cursor: pointer; padding: 4px; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 8px 20px rgba(40,28,60,.22); font: inherit; color: var(--ink); text-decoration: none; }
-.pc .ph { --ar: 3 / 4; border-radius: 9px; }
-.pc:nth-of-type(1) { left: -9%; top: -19%; transform: rotate(-8deg); }
-.pc:nth-of-type(2) { right: -11%; top: -12%; transform: rotate(7deg); }
-.pc:nth-of-type(3) { left: -13%; top: 72%; transform: rotate(6deg); }
-.pc:nth-of-type(4) { right: -9%; top: 79%; transform: rotate(-7deg); }
+/* vùng bấm trong suốt đặt đúng chỗ photocard đã render sẵn trong ảnh 3D */
+.pc { position: absolute; padding: 0; border: 0; border-radius: 10px; background: none; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .play { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; }
-.pc .cap { position: absolute; left: 0; right: 0; bottom: -30px; font-size: 18px; line-height: 1.4; color: var(--ink); }
 .dump-note { margin-top: 26px; font-size: 22px; }
 /* ảnh cưới xem lớn (27/11): ảnh nhỏ là nút → popover ảnh lớn nền tối; bấm bất kỳ đâu (cả ảnh) là đóng; thanh story dừng khi xem */
 .pc.zoom { cursor: zoom-in; pointer-events: auto; -webkit-tap-highlight-color: transparent; }

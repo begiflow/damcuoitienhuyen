@@ -22,11 +22,11 @@ export const ZOOM = {
   sizes: '(max-width: 480px) 94vw, 450px',
   quality: 50,
 };
-// Thiệp giấy 3D ở màn ảnh cưới (nền trong suốt): ~76% bề ngang máy, tối đa 300px
+// Thiệp giấy 3D + photocard ở màn ảnh cưới (nền trong suốt): gần hết bề ngang máy, tối đa 420px
 export const SUITE = {
   formats: ['avif', 'webp'] as Array<'avif' | 'webp'>,
   fallbackFormat: 'webp' as const,
-  widths: [400, 600],
-  sizes: '(max-width: 480px) 84vw, 340px',
+  widths: [480, 760],
+  sizes: '(max-width: 480px) 100vw, 420px',
   quality: 60,
 };

@@ -39,6 +39,21 @@ const p3 = panel(null, h3); p3.rotation.y = Math.PI; pk.add(p3);               /
 const p4 = panel('tl.png', h3, null, true); p4.rotation.y = Math.PI; p4.position.y = T*1.1; pk.add(p4);
 // flip textures so image top faces the hinge (reads upright from camera): rotate the textured mesh uv
 p4.children[0].material[2].map.rotation = Math.PI; p4.children[0].material[2].map.center.set(.5,.5);
+// photocard nằm phẳng trên mặt thiệp: [ảnh, x, z, xoay°, cao]
+const PC = JSON.parse(decodeURIComponent(P.get('pc')||'[]')), pcs = [];
+for (const [img, x, z, rot, y] of PC) {
+  const t = tex(img), mt = new THREE.MeshLambertMaterial({ map: t, alphaTest: .5 });
+  const pw = .82, ph = pw * 844 / 644;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(pw, .008, ph), [paper, paper, mt, paper, paper, paper]);
+  m.material = [new THREE.MeshLambertMaterial({ visible:false }), new THREE.MeshLambertMaterial({ visible:false }), mt, new THREE.MeshLambertMaterial({ visible:false }), new THREE.MeshLambertMaterial({ visible:false }), new THREE.MeshLambertMaterial({ visible:false })];
+  m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: .5 });
+  m.position.set(x, y, z); m.rotation.y = rot * d; m.castShadow = m.receiveShadow = true; s.add(m); pcs.push(m);
+}
 s.rotation.y = n('ry',0)*d;
-THREE.DefaultLoadingManager.onLoad = () => { r.render(s, cam); window.done = true; };
+THREE.DefaultLoadingManager.onLoad = () => { r.render(s, cam);
+  s.updateMatrixWorld(true);
+  window.boxes = pcs.map(m => { const g = m.geometry; g.computeBoundingBox(); const b = g.boundingBox, pts = [];
+    for (const X of [b.min.x, b.max.x]) for (const Z of [b.min.z, b.max.z]) { const v = new THREE.Vector3(X, b.max.y, Z).applyMatrix4(m.matrixWorld).project(cam); pts.push([(v.x+1)/2*W, (1-v.y)/2*H]); }
+    return pts; });
+  window.done = true; };
 </script></body></html>

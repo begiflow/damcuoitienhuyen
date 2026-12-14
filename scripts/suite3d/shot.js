@@ -9,5 +9,6 @@ const srv = http.createServer((q,res)=>{ const f = path.join(__dirname, decodeUR
   await p.goto(`http://localhost:4777/${process.env.S||"scene"}.html?${process.env.Q||""}&w=${W}&h=${H}&c=${encodeURIComponent(C)}`);
   await p.waitForFunction('window.done', null, { timeout: 120000 });
   await p.locator('canvas').screenshot({ path: out, omitBackground: true });
+  fs.writeFileSync(out + '.json', JSON.stringify(await p.evaluate(() => window.boxes || [])));
   await b.close(); srv.close();
 })();
