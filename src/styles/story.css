@@ -199,7 +199,7 @@ img { display: block; }
 .scr.split.tmn .body { padding: 0; } /* như mẫu: thẻ hẹp, ảnh mờ 2 bên rộng, sát mép trên + dưới; 44px: chữ "tienvahuyen" (bắt đầu ~48px) vẫn nằm trên giấy */
 .tm-h { margin: 0; font-size: 46px; line-height: 1.2; font-weight: 400; }
 /* gợi ý trang phục ở cuối thẻ (13/12): nhãn nhỏ + 6 hình áo/đầm 1 hàng */
-.dc { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 0 20px; } /* tách khỏi danh sách như tiêu đề ở đầu thẻ */
+.dc { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 0 60px; } /* 14/12: đáy cách mép dưới bằng tiêu đề "Lịch trình" cách mép trên (đối xứng), timeline co lại cho vừa */ /* tách khỏi danh sách như tiêu đề ở đầu thẻ */
 .dc p { margin: 0; font-size: 15px; line-height: 1.2; color: var(--muted); }
 .dc-row { display: flex; gap: 10px; }
 .dc-row svg { display: block; height: var(--dch, 38px); width: auto; }
@@ -214,7 +214,7 @@ img { display: block; }
 .tm time { display: block; margin-top: 2px; font-size: 18px; font-weight: 700; color: #6b4c31; /* 13/12 chủ thiệp chọn, nâu như ảnh lịch trình; 7.1:1 trên giấy, gạch chân cùng màu */ line-height: 1.2; font-variant-numeric: lining-nums; letter-spacing: .04em; }
 .tm .circ { position: relative; display: inline-block; padding: 0 2px; }
 .tm .circ svg { position: absolute; left: -6px; bottom: -5px; width: calc(100% + 12px); height: 7px; overflow: visible; pointer-events: none; } /* gạch chân vẽ tay dưới giờ */
-@container (max-height: 660px) { .tm-h { font-size: 38px; } .dc { --dch: 26px; padding: 14px 0 14px; } .dc p { font-size: 14px; } .tm .what { font-size: 16px; } .tm time { font-size: 16px; } }
+@container (max-height: 660px) { .tm-h { font-size: 38px; } .dc { --dch: 26px; padding: 14px 0 56px; } .dc p { font-size: 14px; } .tm .what { font-size: 16px; } .tm time { font-size: 16px; } }
 
 /* ---------- màn 4: ảnh ---------- */
 .grid { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; width: 100%; max-width: 330px; }
