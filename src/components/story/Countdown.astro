@@ -14,7 +14,7 @@ const [day, month, year] = WEDDING.dateDots.split('.');
 const time = WEDDING.partyStart.slice(11, 16);
 const cd = units.map(([k, l]) => ({ k, l }));
 ---
-<!-- khung theo mẫu thư mời (13/12): 1 tấm thẻ giữa màn, ngoài thẻ là chính ảnh đó làm mờ (cùng file, không tải thêm); trong thẻ: ảnh chỉ ở nửa trên → tờ giấy xé 2 mép (chữ canh trái như mẫu: đếm ngược, tên nhà hàng, giờ đón khách, âm lịch, ngày) → dải cỏ dưới cùng (ghép từ cỏ của ảnh trên) -->
+<!-- khung theo mẫu thư mời (13/12): 1 tấm thẻ giữa màn, ngoài thẻ là chính ảnh đó làm mờ (cùng file, không tải thêm); trong thẻ: ảnh chỉ ở nửa trên → tờ giấy xé 2 mép (chữ canh trái như mẫu: đếm ngược, tên nhà hàng, giờ đón khách, ngày, âm lịch cuối cùng (15/12 chủ thiệp)) → dải cỏ dưới cùng (ghép từ cỏ của ảnh trên) -->
 <Screen i={1} total={total} label="Đếm ngược" class="soft split">
   <div class="sp-card">
   <div class="sp-ph"><Picture src={photo} {...BG} alt={`Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`} loading="lazy" /></div>
@@ -22,11 +22,9 @@ const cd = units.map(([k, l]) => ({ k, l }));
     <p class="cdl" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách"><i>còn</i>
       {cd.map(({ k, l }) => <span><b data-u={k}>–</b> {l}</span>)}</p>
     <p class="dsub hw">{WEDDING.venue.name}</p>
-    <div class="dtx">
-      <p>Đón khách lúc <b>{time}</b></p>
-      <p class="lunar">{WEDDING.lunar}</p>
-    </div>
+    <p class="dtx">Đón khách lúc <b>{time}</b></p>
     <p class="ddate"><time datetime={`${year}-${month}-${day}`}>{WEDDING.dateDow} · {WEDDING.dateDots}</time></p>
+    <p class="lunar">{WEDDING.lunar}</p>
   </div>
   </div>
 </Screen>
