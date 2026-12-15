@@ -325,6 +325,8 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .fw div { position: absolute; inset: 0; }
 .fw i { position: absolute; mix-blend-mode: screen; }
 @supports (mix-blend-mode: plus-lighter) { .fw i { mix-blend-mode: plus-lighter; } }
+/* 15/12 tranh hoàng hôn trời sáng: tia pháo hoa là ảnh có màu + độ trong, phủ thường (cộng sáng trên nền sáng gần như mất); quầng/chớp vẫn cộng sáng */
+.fw .s { mix-blend-mode: normal; filter: drop-shadow(0 0 1.5px rgb(120 60 40 / .35)); }
 .fw .s { background: var(--fw) no-repeat; }
 .fw .l, .fw .f, .fw .k { opacity: 0; border-radius: 50%; }
 .fw .l { background: radial-gradient(closest-side, var(--c), transparent); }
