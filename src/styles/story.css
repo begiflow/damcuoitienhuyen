@@ -524,24 +524,21 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .dtx b { font-size: 20px; font-weight: 700; color: var(--accent); }
 .ddate { margin-top: 10px !important; font-size: 14px; font-weight: 600; letter-spacing: .14em; color: var(--ink); font-variant-numeric: lining-nums; }
 /* 14/12 màn đếm ngược: giấy cao lên ~55% màn, ảnh thấp lại và lấy phần dưới (bớt trời), nội dung thoáng + to hơn */
-.scr.split:not(.tmn) .sp-paper { min-height: 52cqh; padding-bottom: 36px; justify-content: center; }
+.scr.split:not(.tmn) .sp-paper { min-height: 52cqh; padding-left: 40px; padding-right: 40px; padding-bottom: 36px; justify-content: center; } /* 15/12 chủ thiệp: chữ sát rìa quá → lề 2 bên 40px */
 .scr.split:not(.tmn) .sp-ph img { object-position: 50% 8%; } /* bớt trời nhưng giữ trọn mặt cô dâu chú rể dưới dòng tài khoản */
 .scr.split:not(.tmn) .cdl b { font-size: 46px; }
 .scr.split:not(.tmn) .cdl span { font-size: 14px; }
 .scr.split:not(.tmn) .cdl i { font-size: 17px; }
-.scr.split:not(.tmn) .lunar { font-size: 16px; }
-.scr.split:not(.tmn) .dtx b { font-size: 23px; }
 .scr.split:not(.tmn) .sp-paper .dsub { font-size: 42px; line-height: 1.1; color: var(--ink); }
-.scr.split:not(.tmn) .dtx { font-size: 20px; }
 .scr.split:not(.tmn) .sp-paper > * + * { margin-top: 20px !important; }
-/* 15/12 chủ thiệp: khoảng trắng THẬT giữa các dòng (đo theo nét chữ) bằng nhau: vạch → Hidden Haven → Đón khách → ngày → âm lịch (cuối cùng) = 30px (máy thấp 24px).
+/* 15/12 chủ thiệp: khoảng trắng THẬT giữa các dòng (đo theo nét chữ) bằng nhau: vạch → Hidden Haven → cụm 3 dòng (Đón khách, ngày, âm lịch cuối cùng) = 30px (máy thấp 24px).
    Pinyon có khoảng thừa dưới chân chữ nên dòng sau Hidden Haven kéo lên bớt */
 .scr.split:not(.tmn) .sp-paper > .dsub { margin-top: 29px !important; }
-.scr.split:not(.tmn) .sp-paper > .dtx { margin-top: 9px !important; }
-.scr.split:not(.tmn) .sp-paper > .ddate { margin-top: 14px !important; }
-.scr.split:not(.tmn) .sp-paper > .lunar { margin-top: 23px !important; }
-.scr.split:not(.tmn) .ddate { font-size: 20px; font-weight: 700; }
-@container (max-height: 700px) { .scr.split:not(.tmn) .sp-paper { min-height: 48cqh; padding-bottom: 28px; } .scr.split:not(.tmn) .cdl b { font-size: 42px; } .scr.split:not(.tmn) .sp-paper .dsub { font-size: 36px; } .scr.split:not(.tmn) .sp-paper > * + * { margin-top: 14px !important; } .scr.split:not(.tmn) .sp-paper > .dsub { margin-top: 23px !important; } .scr.split:not(.tmn) .sp-paper > .dtx { margin-top: 4px !important; } .scr.split:not(.tmn) .sp-paper > .ddate { margin-top: 8px !important; } .scr.split:not(.tmn) .sp-paper > .lunar { margin-top: 17px !important; } }
+.scr.split:not(.tmn) .sp-paper > .dtx { margin-top: 11px !important; }
+.scr.split:not(.tmn) .sp-paper > :is(.ddate, .lunar) { margin-top: 0 !important; }
+/* 15/12 chủ thiệp: 3 dòng dưới (giờ đón khách, ngày, âm lịch) cùng 1 kiểu chữ: cỡ, độ đậm, màu như nhau; dòng sát nhau */
+.scr.split:not(.tmn) :is(.dtx, .ddate, .lunar), .scr.split:not(.tmn) .dtx b { font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: 0; color: var(--ink); }
+@container (max-height: 700px) { .scr.split:not(.tmn) .sp-paper { min-height: 48cqh; padding-bottom: 28px; } .scr.split:not(.tmn) .cdl b { font-size: 42px; } .scr.split:not(.tmn) .sp-paper .dsub { font-size: 36px; } .scr.split:not(.tmn) .sp-paper > * + * { margin-top: 14px !important; } .scr.split:not(.tmn) .sp-paper > .dsub { margin-top: 23px !important; } .scr.split:not(.tmn) .sp-paper > .dtx { margin-top: 6px !important; } }
 
 /* 15/12 màn cuối: chữ mực trên phần trời đã làm sáng; tờ giấy xé thô ở dưới chứa hộp quà + nút + liên hệ */
 .scr.f6 .body { text-shadow: none; }
