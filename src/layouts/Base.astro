@@ -34,7 +34,8 @@ const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.sit
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:," />
     <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
-    <script is:inline>if('IntersectionObserver'in window)document.documentElement.classList.add('js')</script>
+    <script is:inline>var d=document.documentElement,u=navigator.userAgent;'IntersectionObserver'in window&&d.classList.add('js');/iP(hone|ad)/.test(u)&&/Zalo|FBA|Instagram/.test(u)&&d.classList.add(/Zalo/.test(u)?'iz':'ib')</script>
+    <!-- 15/12 iz/ib: iPhone trong Zalo / Messenger-Facebook-Instagram, cho nút Lưu vào lịch (Farewell.astro). Trình duyệt nhúng không mở được file .ics -->
   </head>
   <body>
     <slot />

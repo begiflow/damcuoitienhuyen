@@ -366,7 +366,14 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .gift-card:popover-open { display: flex; }
 .gift-card::backdrop { background: rgba(20, 12, 30, .6); }
 .gift-card .x { position: absolute; top: 6px; right: 4px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
-@supports not selector(:popover-open) { .gbox, .f6 .booth { display: none; } .gift-card { display: flex; margin-top: 12px; } .gift-card .x { display: none; } }
+@supports not selector(:popover-open) { .gbox, .f6 .booth { display: none; } .gift-card { display: flex; margin-top: 12px; } .gift-card .x { display: none; } .gift-card.lich-card, .ib .cb { display: none; } .ib .acts .cal:first-child { display: inline-flex; } }
+/* 15/12 Lưu vào lịch theo trình duyệt (class iz/ib ở Base.astro): 1 trong 3 nút hiện */
+.cz, .cb, .iz .cal:not(.cz), .ib .cal:not(.cb) { display: none; }
+.iz .cz, .ib .cb { display: inline-flex; }
+.lich-card { width: min(330px, calc(100vw - 24px)); }
+.lich-card .lc-n { padding: 18px 20px 4px; font-weight: 600; }
+.lich-card ol { margin: 0; padding: 8px 20px 22px 44px; text-align: left; font-size: 17px; line-height: 1.5; }
+.lich-card li { padding: 4px 0; }
 /* hộp quà = nút (75px, vùng chạm 84px), có màu theo tông thiệp: thân tím nhạt, nắp tím, ruy băng vàng như băng keo.
    Biết bấm được: quầng vàng phập phồng phía sau + lắc nhẹ mỗi 3s (tắt khi giảm chuyển động) */
 .gbox { position: relative; pointer-events: auto; width: 140px; height: auto; flex: none; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }

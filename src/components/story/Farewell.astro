@@ -15,6 +15,8 @@ const { c, i, total, showGift, phone } = Astro.props;
 const words = c.byeNote.split(' ');
 const w0 = (0.4 + words.length * 0.12 + 0.35).toFixed(2);
 const h = WEDDING.helper;
+// 15/12 Lưu vào lịch: iPhone trong Zalo (.iz) mở file lịch bằng Safari (x-safari-https), Messenger/Facebook (.ib) hiện hướng dẫn; class gắn ở Base.astro
+const safariIcs = `x-safari-https://${new URL(String(Astro.site)).host}/tiec-cuoi.ics`;
 const hhmm = WEDDING.partyStart.slice(11, 16); // giờ đón khách, hiện trước ngày ở tiêu đề (14/12)
 // QR quà mừng theo tên file trong config (chỉ vào build khi có khách showGift: ảnh chỉ được import khi render thẻ)
 const QR = import.meta.glob<{ default: ImageMetadata }>('../../assets/gift-qr*.png', { eager: true });
@@ -52,10 +54,9 @@ const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
   )}
   <!-- 2 nút dẫn ra ngoài (app Lịch, bản đồ) đặt ở màn cuối, sau hồi âm: khách không rời thiệp trước khi hồi âm (27/11) -->
   <div class="acts">
-    <a class="btn" href="/tiec-cuoi.ics">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
-      LƯU VÀO LỊCH
-    </a>
+    <a class="btn cal" href="/tiec-cuoi.ics"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>LƯU VÀO LỊCH</a>
+    <a class="btn cal cz" href={safariIcs}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>LƯU VÀO LỊCH</a>
+    <button class="btn cal cb" type="button" popovertarget="lich"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>LƯU VÀO LỊCH</button>
     <a class="btn" href={WEDDING.venue.mapsUrl} target="_blank" rel="noopener">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"></path></svg>
       CHỈ ĐƯỜNG
@@ -63,6 +64,12 @@ const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
   </div>
   <!-- máy không hỗ trợ popover (iOS < 17): thẻ hiện thẳng tại đây, dải ảnh ẩn (CSS @supports) -->
   <!-- 13/12 theo mẫu: dải tiêu đề + QR trong khung trắng bo góc có bóng + ngân hàng / STK / chủ tài khoản. Không nút "Lưu QR" (luật 3: không tải file) -->
+  <div id="lich" popover class="gift-card lich-card">
+    <p class="gc-h">LƯU VÀO LỊCH</p>
+    <button class="x" type="button" popovertarget="lich" popovertargetaction="hide" aria-label="Đóng">×</button>
+    <p class="lc-n">{WEDDING.calHelp.note}</p>
+    <ol>{WEDDING.calHelp.steps.map((t) => <li>{t}</li>)}</ol>
+  </div>
   {showGift && (
     <div id="qua" popover class="gift-card">
       <p class="gc-h">HỘP QUÀ MỪNG</p>

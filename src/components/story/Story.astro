@@ -25,10 +25,11 @@ const js = storyJs
   .replace(/[ \t]+\/\/ [^\n]*$/gm, '')
   .replace(/^[ \t]+/gm, '')
   .replace(/\n{2,}/g, '\n')
-  // bỏ khoảng trắng quanh dấu (ngoài chuỗi '…'/"…"): `a = b ? c : d` → `a=b?c:d`. Giữ xuống dòng (ASI)
+  // bỏ khoảng trắng quanh dấu (ngoài chuỗi '…'/"…"): `a = b ? c : d` → `a=b?c:d`. 
   .split(/('[^'\n]*'|"[^"\n]*")/)
   .map((t, i) => (i % 2 ? t : t.replace(/[ \t]*([=+\-*/?:,;{}()<>!&|])[ \t]*/g, '$1')))
-  .join('');
+  .join('')
+  .replace(/\n(?![(\[`+\-/])/g, ''); // 15/12: nối dòng để có chỗ cho nhận diện Zalo/Messenger (dòng mở đầu bằng ( [ ` + - / giữ nguyên)
 ---
 <div class="deck">
 <!-- như story: thanh tiến trình + dòng tài khoản đứng yên, chỉ các màn trượt ngang bên dưới.
