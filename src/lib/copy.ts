@@ -15,7 +15,6 @@ const G = `${WEDDING.groom} & ${WEDDING.bride}`;
 const T = {
   veilHi: ['thân gửi', 'kính gửi'], // dòng nhỏ trên tên khách ở lớp sương
   ogTitle: [`Gửi {khach} · Thiệp cưới ${G}`, `Kính mời {khach} · Thiệp cưới ${G}`], // ảnh xem trước Zalo/Messenger
-  dumpNote: ['còn nhiều ảnh lắm, tới tiệc xem nha', 'còn nhiều ảnh lắm, mời {goi} tới tiệc xem ạ'], // chữ viết tay
   // 13/12 chủ thiệp: câu viết tay trên ảnh, ngay trên tờ giấy hồi âm (thay kicker + tiêu đề + hạn + câu hỏi)
   rsvpAsk: ['Vui lòng xác nhận tham gia để {minh} có thể chuẩn bị đón tiếp {goi} thật chu đáo', 'Kính mong {goi} xác nhận tham dự để {minh} chuẩn bị đón tiếp {goi} thật chu đáo ạ'],
   byeNote: ['Sự hiện diện của {goi} là lời chúc phúc ý nghĩa nhất dành cho {minh}', 'Sự hiện diện của {goi} là lời chúc phúc ý nghĩa nhất dành cho {minh}'], // màn cuối, dưới ngày: chữ viết tay Pinyon Script
@@ -30,7 +29,7 @@ const T = {
 } satisfies Record<string, [string, string]>;
 
 type Key = keyof typeof T;
-const HW = new Set<Key>(['dumpNote', 'rsvpAsk', 'noteLabel', 'byeNote']); // font viết tay chỉ có ký tự trong scripts/hw-chars.txt
+const HW = new Set<Key>(['rsvpAsk', 'noteLabel', 'byeNote']); // font viết tay chỉ có ký tự trong scripts/hw-chars.txt
 const HW_SET = new Set(hwChars.replace(/\n/g, ''));
 const EXTRA: Partial<Record<Key, string[]>> = { ogTitle: ['khach'], retry2: ['nguoi', 'sdt'], helpAsk: ['nguoi', 'vai'] };
 const BASE = ['goi', 'Goi', 'GOI', 'minh', 'Minh', 'MINH'];
@@ -48,7 +47,6 @@ const vars = (p: { goi: string; minh: string }) => ({
 type Box = [number, number, number, number?, 1?];
 const BOX: Partial<Record<Key, Box>> = {
   veilHi: [0, 14.4, 1, 0.04], // 15/12 lời gửi 20px trong khung 288px
-  dumpNote: [3, 12.5, 2], // chữ viết tay nối nét, đo lệch hơn: chừa 3%
   // tiêu đề hồi âm: 1 dòng ở máy thấp (≤ 740px, chữ 29px); máy cao hơn chữ 33px, cho xuống 2 dòng vẫn đủ chỗ
   rsvpAsk: [4, 12.1, 3], byeNote: [4, 9.7, 4], yesLabel: [1, 13.44, 1], noteLabel: [4, 15, 2], // 15/12 Pinyon lớn hơn: chỗ (em) = cũ × cỡ cũ / cỡ mới
   // nút Gửi đổi chữ theo trạng thái, chỗ chừa đủ 3 dòng (lỗi lần 2); đã gửi thì có thêm dấu ✓ nên hẹp hơn
@@ -129,7 +127,6 @@ export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: 
     ogDescription: `${WEDDING.dateOg} · ${WEDDING.venue.name}`,
     mention: `@${handle}${kem}`,
     MINH: v.MINH,
-    dumpNote: t('dumpNote'),
     rsvpAsk: t('rsvpAsk'),
     byeNote: t('byeNote'),
     yesLabel: t('yesLabel'),
