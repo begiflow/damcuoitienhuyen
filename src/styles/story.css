@@ -350,7 +350,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 @keyframes fwk { 0%, 26% { opacity: 0; transform: none; } 32% { opacity: 1; } 44% { opacity: .3; } 52% { opacity: 1; } 62% { opacity: .4; } 78%, 100% { opacity: 0; transform: translateY(20px); } }
 .f6 .kicker, .f6 .hw { color: var(--soft); }
 .f6 .kicker { opacity: .8; }
-.bye { margin: 10px 0 0; font-size: clamp(30px, 9.2vw, 38px); font-weight: 700; line-height: 1.15; color: #fff; }
+.bye { margin: 10px 0 0; font-size: clamp(25px, 7.6vw, 31px); /* 15/12 chủ thiệp: nhỏ lại (trước clamp(30px, 9.2vw, 38px)) */ font-weight: 700; line-height: 1.15; color: #fff; }
 .bye .bd { font-size: .78em; } /* 14/12: giờ trước ngày, dòng 2 nhỏ hơn để vừa 1 dòng */
 .glbl { position: relative; display: block; margin-top: 2px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgba(20,14,40,.8); } /* nhãn để khách biết hộp quà bấm được */
 .bye-note span { display: inline-block; }
@@ -358,9 +358,9 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
   .js .scr.f6:not(.in) .bye-note span { opacity: 0; }
   .js .scr.f6.in .bye-note span { animation: wd .5s ease-out calc(.4s + var(--k) * .12s) backwards; }
 }
-@container (max-height: 700px) { .f6.gq :is(.bgp, .fw) { --up: 0px; } .f6:not(.gq) :is(.bgp, .fw) { --up: 0px; } .f6p { padding-bottom: 56px; } .bye { font-size: 28px; } .bye-note { font-size: 24px; margin-top: 6px; } .gbox, .g3 { width: 104px; } .fw > div:first-child { display: none; } } /* máy thấp: quả pháo hoa lớn nhất nổ đè lên câu lời chúc nên ẩn */
+@container (max-height: 700px) { .f6.gq :is(.bgp, .fw) { --up: 0px; } .f6:not(.gq) :is(.bgp, .fw) { --up: 0px; } .f6p { padding-bottom: 56px; } .bye { font-size: 24px; } .bye-note { font-size: 24px; margin-top: 18px; } .gbox, .g3 { width: 104px; } .fw > div:first-child { display: none; } } /* máy thấp: quả pháo hoa lớn nhất nổ đè lên câu lời chúc nên ẩn */
 @keyframes wd { from { opacity: 0; transform: translateY(5px); filter: blur(3px); } }
-.bye-note { margin: 12px 12px 0; font-size: 28px; line-height: 1.35; color: #fff; text-align: center; text-wrap: balance; text-shadow: 0 1px 10px rgba(20,14,40,.75), 0 0 2px rgba(20,14,40,.5); }
+.bye-note { margin: 28px 12px 0; /* 15/12 chủ thiệp: tách xa cụm SAVE THE DATE (trước 12px) */ font-size: 28px; line-height: 1.35; color: #fff; text-align: center; text-wrap: balance; text-shadow: 0 1px 10px rgba(20,14,40,.75), 0 0 2px rgba(20,14,40,.5); }
 .booth { flex: 1; min-height: 0; width: 100%; margin: 6px 0 4px; display: flex; justify-content: center; align-items: flex-end; } /* hộp quà căn giữa (13/12) */
 /* màn cuối: nút trên nền tím = nền --soft chữ tím; Nhắc mình + Chỉ đường cùng 1 hàng */
 .f6 .btn { background: var(--soft); color: var(--accent); box-shadow: 0 4px 14px rgba(0,0,0,.25); }
