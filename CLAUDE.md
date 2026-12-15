@@ -71,7 +71,7 @@ src/
   assets/fireworks.png    # tia các quả pháo hoa xếp chung 1 tấm (scripts/fireworks.py tách → scripts/fw-color.py tô tím); vị trí: components/story/fireworks.json
   assets/fonts/           # woff2 đã subset (scripts/subset-fonts.sh), Vite gắn hash
   assets/gift-qr.png      # QR chuyển khoản, chỉ vào build khi có khách showGift
-  assets/music/           # song.webm (Opus 32k) + song.m4a (AAC 64k dự phòng), import ?url
+  assets/music/           # song.webm (Opus 32k) + song.m4a (AAC 64k dự phòng), import ?url; 15/12 nướng sẵn fade-in 4s (tuyến tính) + fade-out 2.2s cuối bài trong file (ffmpeg afade) để vào nhạc không giật mình, vòng lặp nối êm; không làm fade bằng JS (iPhone không cho đổi volume)
 public/  _headers  robots.txt  og.jpg (bản sao ảnh xem trước: link đã gửi trước 26/11 Zalo/Messenger còn lưu og:image = /og.jpg, xoá là mất ảnh)
 src/assets/og.jpg       # ảnh xem trước 1200×630 JPEG, import ?url → /_astro/og.<hash>.jpg
 fixtures/guests.sample.json   # 7 khách: anh / ban (showGift) / co / anhchi / chu / thay / bac
