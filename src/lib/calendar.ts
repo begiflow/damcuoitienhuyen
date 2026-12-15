@@ -17,6 +17,14 @@ const fold = (line: string) => {
   return [...out, cur].join('\r\n');
 };
 
+// Android (15/12, thử trên máy thật: cách duy nhất chạy trong Zalo/Messenger): mở app Google Calendar ở màn "Thêm sự kiện" điền sẵn,
+// không tải file. Máy không có app → bản web (trong Zalo/Messenger có thể bắt đăng nhập).
+export function gcalIntent(site: string): string {
+  const e = encodeURIComponent;
+  const q = `calendar.google.com/calendar/render?action=TEMPLATE&text=${e(`Tiệc cưới ${WEDDING.groom} & ${WEDDING.bride}`)}&dates=${WEDDING.calendar.start}/${WEDDING.calendar.end}&location=${e(`${WEDDING.venue.name}, ${WEDDING.venue.address}`)}&details=${e(`${WEDDING.lunar}\n${site}`)}`;
+  return `intent://${q}#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=${e('https://' + q)};end`;
+}
+
 export function icsText(site: string): string {
   const title = `Tiệc cưới ${WEDDING.groom} & ${WEDDING.bride}`;
   const alarm = (t: string) => ['BEGIN:VALARM', `TRIGGER:${t}`, 'ACTION:DISPLAY', `DESCRIPTION:${esc(title)}`, 'END:VALARM'];

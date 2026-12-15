@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import finale from '../../assets/photos/06-finale.jpg';
 import fwPng from '../../assets/fireworks.png';
 import { WEDDING } from '../../config/wedding';
+import { gcalIntent } from '../../lib/calendar';
 import type { Copy } from '../../lib/copy';
 import Doodle from './Doodle.astro';
 import Screen from './Screen.astro';
@@ -15,7 +16,8 @@ const { c, i, total, showGift, phone } = Astro.props;
 const words = c.byeNote.split(' ');
 const w0 = (0.4 + words.length * 0.12 + 0.35).toFixed(2);
 const h = WEDDING.helper;
-// 15/12 Lưu vào lịch: iPhone trong Zalo (.iz) mở file lịch bằng Safari (x-safari-https), Messenger/Facebook (.ib) hiện hướng dẫn; class gắn ở Base.astro
+// 15/12 Lưu vào lịch: Android (.ia) mở app Google Calendar, iPhone trong Zalo (.iz) mở file lịch bằng Safari (x-safari-https), Messenger/Facebook (.ib) hiện hướng dẫn; class gắn ở Base.astro
+const gcal = gcalIntent(String(Astro.site));
 const safariIcs = `x-safari-https://${new URL(String(Astro.site)).host}/tiec-cuoi.ics`;
 const hhmm = WEDDING.partyStart.slice(11, 16); // giờ đón khách, hiện trước ngày ở tiêu đề (14/12)
 // QR quà mừng theo tên file trong config (chỉ vào build khi có khách showGift: ảnh chỉ được import khi render thẻ)
@@ -56,6 +58,7 @@ const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
   <div class="acts">
     <a class="btn cal" href="/tiec-cuoi.ics"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>LƯU VÀO LỊCH</a>
     <a class="btn cal cz" href={safariIcs}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>LƯU VÀO LỊCH</a>
+    <a class="btn cal ca" href={gcal}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>LƯU VÀO LỊCH</a>
     <button class="btn cal cb" type="button" popovertarget="lich"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>LƯU VÀO LỊCH</button>
     <a class="btn" href={WEDDING.venue.mapsUrl} target="_blank" rel="noopener">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"></path></svg>
