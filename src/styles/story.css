@@ -325,13 +325,13 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .fw div { position: absolute; inset: 0; }
 .fw i { position: absolute; mix-blend-mode: screen; }
 @supports (mix-blend-mode: plus-lighter) { .fw i { mix-blend-mode: plus-lighter; } }
-/* 15/12 tranh hoàng hôn trời sáng: tia pháo hoa là ảnh có màu + độ trong, phủ thường (cộng sáng trên nền sáng gần như mất); quầng/chớp vẫn cộng sáng */
-.fw .s { mix-blend-mode: normal; filter: drop-shadow(0 0 1.5px rgb(120 60 40 / .35)); }
+/* 15/12 tranh hoàng hôn trời sáng: tia pháo hoa là ảnh có màu + độ trong (tím lavender nhạt, scripts/fw-color.py), phủ thường (cộng sáng trên nền sáng gần như mất); quầng/chớp vẫn cộng sáng */
+.fw .s { mix-blend-mode: normal; filter: drop-shadow(0 0 1.5px rgb(90 60 150 / .22)); }
 .fw .s { background: var(--fw) no-repeat; }
 .fw .l, .fw .f, .fw .k { opacity: 0; border-radius: 50%; }
 .fw .l { background: radial-gradient(closest-side, var(--c), transparent); }
 .fw .f { background: radial-gradient(closest-side, #fffaf0, var(--c) 25%, transparent 75%); }
-.fw .k { width: 2px; height: 2px; background: #fff4d8; box-shadow: 0 0 4px 1px var(--c); }
+.fw .k { width: 2px; height: 2px; background: #f8f4ff; box-shadow: 0 0 4px 1px var(--c); }
 /* mỗi quả: vệt bay lên lộ dần từ dưới → nổ bung từ tâm + chớp sáng → rơi nhẹ, tắt dần; ánh hắt lên trời + mặt sông; kim tuyến rơi.
    Chu kỳ mỗi quả khác nhau (fireworks.json) nên không lặp đều. Không JS / giảm chuyển động: đứng yên = tranh gốc */
 @media (prefers-reduced-motion: no-preference) {
