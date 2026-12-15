@@ -5,6 +5,10 @@
  * GET  ?action=guests&token=…              → build đọc danh sách khách (không trả sdt, nhom) + tab Config + tab XungHo + tab CauChu
  * POST {action:"rsvp", guestID, attending, soNguoi, ghiChu}   (text/plain)
  * POST {action:"view", guestID}                               (sendBeacon)
+ * POST {action:"lay", guestID, key}                          (trang gửi thiệp /gui/<key>: ghi 1 dòng tab LayLink)
+ *
+ * 15/12 trang gửi thiệp: GET trả thêm invites (guestID, nguoiMoi, tenGoc, nhom: chỉ dùng cho trang /gui/<key>, chủ thiệp
+ * duyệt ngoại lệ luật 5), gui (tab GuiThiep: nguoiMoi | key | link) và daLay (guestID đã lấy link, tab LayLink).
  *
  * 12/12: lượt xem chỉ ghi thêm 1 dòng vào tab Views, không khoá, không ghi vào tab Guests (cột views/lastSeen cũ thôi cập nhật;
  * số lượt xem tính ở tab TongHopHoiAm, menu admin tạo). Nhờ vậy gửi Zalo hàng loạt, lượt xem dồn về không bắt hồi âm xếp hàng chờ khoá.
@@ -14,13 +18,15 @@ var ID_RE = /^[a-z0-9-]{4,40}$/;
 var PUBLIC_COLS = ['guestID', 'ten', 'xungHo', 'diCung', 'handle', 'showGift'];
 var RATE = 10; // request / giờ / guestID / action
 var CONFIG_KEYS = ['sdtHoTro', 'phimCuoi']; // chỉ các ô này của tab Config được đưa vào build
+var INVITE_COLS = ['guestID', 'nguoiMoi', 'tenGoc', 'nhom']; // chỉ cho trang gửi thiệp, không vào trang khách
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.action !== 'guests') return json_({ ok: false, error: 'bad_action' });
   var token = prop_('TOKEN');
   if (!token || p.token !== token) return json_({ ok: false, error: 'unauthorized' });
-  return json_({ ok: true, guests: readGuests_(), config: readConfig_(), xungHo: readTab_('XungHo'), cauChu: readTab_('CauChu') });
+  return json_({ ok: true, guests: readGuests_(), config: readConfig_(), xungHo: readTab_('XungHo'), cauChu: readTab_('CauChu'),
+    invites: readCols_(INVITE_COLS), gui: readTab_('GuiThiep'), daLay: readTab_('LayLink').map(function (r) { return r.guestID; }) });
 }
 
 function doPost(e) {
@@ -28,11 +34,19 @@ function doPost(e) {
   try { b = JSON.parse(e.postData.contents); } catch (_) { return json_({ ok: false, error: 'bad_json' }); }
   var id = String(b.guestID || '');
   if (!ID_RE.test(id)) return json_({ ok: false, error: 'bad_id' });
-  if (b.action !== 'rsvp' && b.action !== 'view') return json_({ ok: false, error: 'bad_action' });
+  if (b.action !== 'rsvp' && b.action !== 'view' && b.action !== 'lay') return json_({ ok: false, error: 'bad_action' });
   if (!allow_(b.action, id)) return json_({ ok: false, error: 'rate_limited' });
 
   if (b.action === 'view') {
     log_('Views', ['ts', 'guestID'], [new Date(), id]); // appendRow tự an toàn khi nhiều người ghi cùng lúc
+    return json_({ ok: true });
+  }
+
+  // Lấy link ở trang gửi thiệp: chỉ nhận khi key đúng 1 dòng tab GuiThiep (link bí mật của người mời)
+  if (b.action === 'lay') {
+    var who = readTab_('GuiThiep').filter(function (r) { return r.key && r.key === String(b.key || ''); })[0];
+    if (!who) return json_({ ok: false, error: 'bad_key' });
+    log_('LayLink', ['ts', 'guestID', 'nguoiMoi'], [new Date(), id, who.nguoiMoi]);
     return json_({ ok: true });
   }
 
@@ -74,6 +88,16 @@ function readGuests_() {
       o.showGift = o.showGift === true;
       return o;
     });
+}
+
+// Các cột chọn của tab Guests (trang gửi thiệp); cột nào chưa có thì trả chuỗi rỗng
+function readCols_(cols) {
+  var g = guestsSheet_();
+  var rows = g.sheet.getDataRange().getDisplayValues().slice(1);
+  var ix = cols.map(function (c) { return g.head.indexOf(c); });
+  return rows
+    .filter(function (r) { return String(r[ix[0]]).trim(); })
+    .map(function (r) { var o = {}; cols.forEach(function (c, k) { o[c] = ix[k] < 0 ? '' : String(r[ix[k]]).trim(); }); return o; });
 }
 
 // Tab log chỉ append; tự tạo nếu chưa có

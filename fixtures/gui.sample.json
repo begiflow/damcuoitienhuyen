@@ -1,0 +1,60 @@
+{
+ "_note": "Dữ liệu mẫu trang gửi thiệp /gui/<key> (không có SHEET_API_URL). Key thật nằm ở tab GuiThiep.",
+ "gui": [
+  {
+   "nguoiMoi": "Mẹ Hoa",
+   "key": "mau-mehoa1"
+  },
+  {
+   "nguoiMoi": "Chú Rể",
+   "key": "mau-chure1"
+  }
+ ],
+ "invites": [
+  {
+   "guestID": "tuan-x7k2",
+   "nguoiMoi": "Chú Rể",
+   "tenGoc": "Anh Tuấn công ty cũ",
+   "nhom": "Đồng nghiệp"
+  },
+  {
+   "guestID": "linh-p3m9",
+   "nguoiMoi": "Chú Rể",
+   "tenGoc": "Linh",
+   "nhom": "Bạn đại học"
+  },
+  {
+   "guestID": "hanh-c4t8",
+   "nguoiMoi": "Mẹ Hoa",
+   "tenGoc": "Cô Hạnh Gò Vấp",
+   "nhom": "Bạn mẹ"
+  },
+  {
+   "guestID": "nam-thao-k8r2",
+   "nguoiMoi": "Chú Rể",
+   "tenGoc": "Anh Nam chị Thảo",
+   "nhom": "Đồng nghiệp"
+  },
+  {
+   "guestID": "hung-v5d3",
+   "nguoiMoi": "Mẹ Hoa",
+   "tenGoc": "Chú Hùng",
+   "nhom": "Họ hàng"
+  },
+  {
+   "guestID": "nghiem-t4k7",
+   "nguoiMoi": "Chú Rể",
+   "tenGoc": "Thầy Nghiêm",
+   "nhom": ""
+  },
+  {
+   "guestID": "tu-b7k3",
+   "nguoiMoi": "Mẹ Hoa",
+   "tenGoc": "Bác Tư Thủ Đức",
+   "nhom": "Họ hàng"
+  }
+ ],
+ "daLay": [
+  "hung-v5d3"
+ ]
+}

@@ -4,6 +4,7 @@
 
 import fixtures from '../../fixtures/guests.sample.json';
 import fixtureConfig from '../../fixtures/config.sample.json';
+import fixtureInvites from '../../fixtures/gui.sample.json';
 import { isXungHo, mergePresets, PRESETS, type XungHo } from '../config/xungho';
 import { mergeCopy } from './copy';
 
@@ -82,27 +83,47 @@ export function normalizePhone(v: unknown): string {
   return s;
 }
 
-type Raw = { guests: unknown; config: unknown; xungHo?: unknown; cauChu?: unknown };
+type Raw = { guests: unknown; config: unknown; xungHo?: unknown; cauChu?: unknown; invites?: unknown; gui?: unknown; daLay?: unknown };
 
 async function fetchSheet(): Promise<Raw> {
   const url = env('SHEET_API_URL');
   if (!url) {
     console.warn('[guests] Không có SHEET_API_URL → dùng fixtures/');
-    return { guests: fixtures, config: fixtureConfig };
+    return { guests: fixtures, config: fixtureConfig, invites: fixtureInvites.invites, gui: fixtureInvites.gui, daLay: fixtureInvites.daLay };
   }
   const token = env('SHEET_TOKEN');
   if (!token) throw new Error('Có SHEET_API_URL nhưng thiếu SHEET_TOKEN.');
   const res = await fetch(`${url}?action=guests&token=${encodeURIComponent(token)}`, { redirect: 'follow' });
   if (!res.ok) throw new Error(`Apps Script trả HTTP ${res.status}.`);
-  const body = (await res.json()) as { ok?: boolean; guests?: unknown; config?: unknown; xungHo?: unknown; cauChu?: unknown; error?: string };
+  const body = (await res.json()) as Raw & { ok?: boolean; error?: string };
   if (!body.ok) throw new Error(`Apps Script từ chối: ${body.error ?? 'không rõ lỗi'}.`);
-  return { guests: body.guests, config: body.config, xungHo: body.xungHo, cauChu: body.cauChu }; // tab XungHo, CauChu (Apps Script cũ không trả → chỉ dùng bộ trong code)
+  return body; // tab XungHo, CauChu, invites/gui/daLay (Apps Script cũ không trả → bộ trong code, không có trang gửi thiệp)
 }
 
 // Dòng tab XungHo / CauChu bị bỏ lúc build: in ra /cau-chu.txt cho chủ thiệp xem (không có dữ liệu khách)
 export const sheetWarnings: string[] = [];
 
-let cache: Promise<{ guests: Guest[]; config: SheetConfig }> | undefined;
+// Trang gửi thiệp /gui/<key> (15/12): người mời + tên gốc + nhóm của từng khách. Ngoại lệ luật 5 chủ thiệp duyệt:
+// CHỈ trang gửi thiệp được dùng, trang khách không bao giờ đọc phần này.
+export type Inviter = { nguoiMoi: string; key: string };
+export type Invite = { guestID: string; nguoiMoi: string; tenGoc: string; nhom: string };
+export type Invites = { inviters: Inviter[]; byGuest: Map<string, Invite>; daLay: Set<string> };
+
+function toInvites(raw: Raw): Invites {
+  const arr = (v: unknown) => (Array.isArray(v) ? (v as Record<string, unknown>[]) : []);
+  const inviters = arr(raw.gui)
+    .map((r) => ({ nguoiMoi: nfc(r.nguoiMoi), key: nfc(r.key) }))
+    .filter((r) => r.nguoiMoi && /^[a-z0-9-]{8,40}$/.test(r.key));
+  const byGuest = new Map<string, Invite>();
+  for (const r of arr(raw.invites)) {
+    const i = { guestID: nfc(r.guestID), nguoiMoi: nfc(r.nguoiMoi), tenGoc: nfc(r.tenGoc), nhom: nfc(r.nhom) };
+    if (i.guestID) byGuest.set(i.guestID, i);
+  }
+  const daLay = new Set((Array.isArray(raw.daLay) ? raw.daLay : []).map((v) => nfc(v)));
+  return { inviters, byGuest, daLay };
+}
+
+let cache: Promise<{ guests: Guest[]; config: SheetConfig; invites: Invites }> | undefined;
 
 function loadSheet() {
   cache ??= (async () => {
@@ -123,10 +144,11 @@ function loadSheet() {
     const config: SheetConfig = { sdtHoTro: normalizePhone(cfg.sdtHoTro), phimCuoi: youtubeId(cfg.phimCuoi) };
     if (!config.sdtHoTro) console.warn('[guests] Ô sdtHoTro (tab Config) đang trống → ẩn dòng "Lạc đường?"');
     console.log(`[guests] ${guests.length} khách`);
-    return { guests, config };
+    return { guests, config, invites: toInvites(raw) };
   })();
   return cache;
 }
 
 export const loadGuests = async () => (await loadSheet()).guests;
 export const loadConfig = async () => (await loadSheet()).config;
+export const loadInvites = async () => (await loadSheet()).invites;

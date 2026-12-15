@@ -1,0 +1,175 @@
+---
+// Trang gửi thiệp (15/12, chủ thiệp duyệt mẫu "tìm tên + chia nhóm"): mỗi người mời 1 link bí mật /gui/<key> (tab GuiThiep),
+// chỉ thấy khách của mình, bấm LẤY LINK → chép link thiệp của khách để dán vào Zalo. Đã lấy vẫn lấy lại được.
+// Ngoại lệ luật 5 (chủ thiệp duyệt): trang này có tên gốc + nhóm. Không trang khách nào dùng loadInvites.
+import { buildCopy } from '../../lib/copy';
+import { loadGuests, loadInvites, type Guest } from '../../lib/guests';
+
+type Item = { id: string; g: string; ten: string; tenGoc: string; nhom: string; s: string; done: boolean };
+type Group = { nhom: string; items: Item[] };
+
+export async function getStaticPaths() {
+  const [guests, inv] = await Promise.all([loadGuests(), loadInvites()]);
+  const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
+  return inv.inviters.map(({ nguoiMoi, key }) => {
+    const groups = new Map<string, Item[]>();
+    for (const guest of guests as Guest[]) {
+      const i = inv.byGuest.get(guest.guestID);
+      if (!i || i.nguoiMoi !== nguoiMoi) continue;
+      const g = buildCopy(guest).veilTo.toLocaleUpperCase('vi');
+      const nhom = i.nhom || 'Khác';
+      const it = { id: guest.guestID, g, ten: fold(guest.ten), tenGoc: i.tenGoc, nhom, s: fold(`${g} ${i.tenGoc} ${guest.ten} ${nhom}`), done: inv.daLay.has(guest.guestID) };
+      groups.set(nhom, [...(groups.get(nhom) ?? []), it]);
+    }
+    // nhóm "Khác" cuối; trong nhóm khách chưa lấy link lên trước (lúc build theo tab LayLink, mở trang thì theo cả máy này)
+    const list: Group[] = [...groups].map(([nhom, items]) => ({ nhom, items: items.sort((a, b) => +a.done - +b.done) }))
+      .sort((a, b) => +(a.nhom === 'Khác') - +(b.nhom === 'Khác'));
+    return { params: { key }, props: { nguoiMoi, key, list } };
+  });
+}
+
+const { nguoiMoi, key, list } = Astro.props as { nguoiMoi: string; key: string; list: Group[] };
+const total = list.reduce((n, g) => n + g.items.length, 0);
+const done = list.reduce((n, g) => n + g.items.filter((i) => i.done).length, 0);
+const api = import.meta.env.PUBLIC_API_URL || '';
+---
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#4e3a7a" />
+  <title>Gửi thiệp · {nguoiMoi}</title>
+  <style is:global>
+    :root { --a: #4e3a7a; --p: #f6f3fa; --ink: #241f2e; --mu: #5d5468; --ok: #1f7a4a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 17px/1.4 system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--p); -webkit-text-size-adjust: 100%; }
+    .top { position: sticky; top: 0; z-index: 2; background: var(--a); color: #fff; padding: 14px 16px 12px; }
+    h1 { margin: 0; font-size: 21px; }
+    .top p { margin: 2px 0 0; font-size: 15px; opacity: .9; }
+    .bar { height: 6px; border-radius: 3px; background: rgb(255 255 255 / .3); margin-top: 8px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: #fff; border-radius: 3px; transition: width .3s; }
+    #q { display: block; width: calc(100% - 32px); margin: 16px 16px 6px; padding: 16px; font: 20px system-ui, sans-serif; border: 3px solid var(--a); border-radius: 14px; background: #fff; color: var(--ink); -webkit-appearance: none; appearance: none; }
+    .hint { margin: 0 16px 10px; color: var(--mu); font-size: 15px; }
+    .hint button { border: 0; background: none; padding: 8px 4px; font: inherit; color: var(--a); text-decoration: underline; }
+    .warn { margin: 6px 16px 10px; font-size: 15px; color: var(--mu); }
+    details { background: #fff; border-bottom: 1px solid #e4def0; }
+    summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 16px; min-height: 56px; font-weight: 700; color: var(--a); font-size: 16px; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    summary small { font-weight: 500; color: var(--mu); letter-spacing: 0; text-transform: none; font-size: 15px; }
+    summary::after { content: '▸'; } details[open] summary::after { content: '▾'; }
+    .it { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid #eee8f5; }
+    .t { flex: 1; min-width: 0; }
+    .g { font-weight: 700; font-size: 18px; letter-spacing: .02em; }
+    .sub { color: var(--mu); font-size: 15px; }
+    .xem { color: var(--a); font-size: 14px; }
+    .tag { display: none; margin-top: 4px; padding: 2px 8px; border-radius: 6px; background: #efeaf7; color: var(--a); font-size: 13px; font-weight: 600; }
+    .btn { flex: none; min-height: 52px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--a); color: #fff; font: 700 16px system-ui, sans-serif; letter-spacing: .05em; cursor: pointer; }
+    .done .btn { background: #e7f3ec; color: var(--ok); }
+    .btn::after { content: 'LẤY LINK'; } .done .btn::after { content: '✓ ĐÃ LẤY'; }
+    /* đang tìm: bỏ tiêu đề nhóm, mỗi khách thành thẻ to, nút rộng hết thẻ */
+    .q summary { display: none; } .q details { background: none; border: 0; }
+    .q .it { display: block; margin: 0 16px 12px; padding: 16px; background: #fff; border: 0; border-radius: 16px; box-shadow: 0 2px 8px rgb(0 0 0 / .06); }
+    .q .g { font-size: 20px; } .q .tag { display: inline-block; } .q .btn { display: block; width: 100%; margin-top: 12px; min-height: 56px; font-size: 18px; }
+    [hidden] { display: none !important; }
+    #toast { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 3; padding: 14px 16px; border-radius: 14px; background: var(--ok); color: #fff; font-size: 17px; box-shadow: 0 6px 20px rgb(0 0 0 / .25); -webkit-user-select: text; user-select: text; }
+    #toast b { display: block; font-size: 19px; }
+    #toast.bad { background: #8a2b2b; }
+    .end { height: 120px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1>Gửi thiệp · {nguoiMoi}</h1>
+    <p>Đã lấy link <b id="n">{done}</b> / {total} khách</p>
+    <div class="bar"><i id="bar" style={`width:${total ? (done / total) * 100 : 0}%`}></i></div>
+  </div>
+  <input id="q" type="search" placeholder="🔍 Gõ tên khách để tìm" autocomplete="off" autocorrect="off" spellcheck="false" />
+  <p class="hint" id="hint">Không cần gõ dấu. Hoặc mở từng nhóm bên dưới</p>
+  <p class="warn" id="warn" hidden></p>
+  <main data-k={key} data-api={api} data-site={String(Astro.site)}>
+    {list.map((grp, k) => (
+      <details open={k === 0}>
+        <summary><span>{grp.nhom} <small>· đã lấy <span class="c">{grp.items.filter((i) => i.done).length}</span>/{grp.items.length}</small></span></summary>
+        {grp.items.map((i) => (
+          <div class={i.done ? 'it done' : 'it'} data-id={i.id} data-g={i.g} data-s={i.s} data-ten={i.ten}>
+            <div class="t">
+              <div class="g">{i.g}</div>
+              <div class="sub">{i.tenGoc}</div>
+              <span class="tag">{grp.nhom}</span>
+              <div><a class="xem" href={`/k/${i.id}?preview=1`} target="_blank" rel="noopener">Xem thiệp</a></div>
+            </div>
+            <button class="btn" type="button" aria-label={`Lấy link của ${i.g}`}></button>
+          </div>
+        ))}
+      </details>
+    ))}
+  </main>
+  <div class="end"></div>
+  <div id="toast" role="status" hidden></div>
+  <script is:inline>
+(function () {
+  var d = document, m = d.querySelector('main'), q = d.getElementById('q'), T = d.getElementById('toast');
+  var W = d.getElementById('warn'), H = d.getElementById('hint'), its = [].slice.call(d.querySelectorAll('.it')), tm, saved;
+  var fold = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase(); };
+  var count = function () {
+    var n = d.querySelectorAll('.it.done').length;
+    d.getElementById('n').textContent = n;
+    d.getElementById('bar').style.width = (its.length ? n / its.length * 100 : 0) + '%';
+    d.querySelectorAll('details').forEach(function (g) { g.querySelector('.c').textContent = g.querySelectorAll('.it.done').length; });
+  };
+  // khách đã lấy link trên máy này (chưa kịp build lại) → đánh dấu + xuống cuối nhóm
+  its.forEach(function (it) {
+    try { if (localStorage.getItem('lay:' + it.dataset.id) && !it.classList.contains('done')) it.classList.add('done'), it.parentNode.appendChild(it); } catch (_) {}
+  });
+  count();
+  // chữ thường (textContent), không đưa tên khách vào innerHTML (luật 8)
+  var toast = function (title, body, bad) {
+    var b = d.createElement('b'); b.textContent = title;
+    T.textContent = ''; T.appendChild(b); T.appendChild(d.createTextNode(body)); T.className = bad ? 'bad' : ''; T.hidden = false;
+    clearTimeout(tm); tm = setTimeout(function () { T.hidden = true; }, bad ? 15000 : 5000);
+  };
+  // Chép: execCommand trong lúc bấm (chạy được trong Zalo/Messenger), không được thì Clipboard API
+  var copy = function (t) {
+    var a = d.createElement('textarea'), ok = false;
+    a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    d.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length);
+    try { ok = d.execCommand('copy'); } catch (_) {}
+    d.body.removeChild(a);
+    if (ok || !navigator.clipboard) return Promise.resolve(ok);
+    return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return false; });
+  };
+  m.addEventListener('click', function (e) {
+    var b = e.target.closest('.btn');
+    if (!b) return;
+    var it = b.closest('.it'), id = it.dataset.id, u = m.dataset.site + 'k/' + id;
+    copy(u).then(function (ok) {
+      if (!ok) return toast('Chưa chép được', 'Bấm giữ vào link này để chép: ' + u, 1);
+      try { localStorage.setItem('lay:' + id, '1'); } catch (_) {}
+      it.classList.add('done'); count();
+      toast('✓ Đã chép link của ' + it.dataset.g, 'Mở Zalo → giữ ngón tay trong ô chat → Dán');
+      if (m.dataset.api && navigator.sendBeacon) navigator.sendBeacon(m.dataset.api, JSON.stringify({ action: 'lay', guestID: id, key: m.dataset.k }));
+    });
+  });
+  // Tìm: không dấu; đang tìm thì mở hết nhóm, chỉ hiện khách khớp (thẻ to); xoá thì trả nhóm về như cũ
+  var find = function () {
+    var v = fold(q.value.trim()), hit = [], gs = d.querySelectorAll('details');
+    if (v && !saved) saved = [].map.call(gs, function (g) { return g.open; });
+    d.body.classList.toggle('q', !!v);
+    its.forEach(function (it) { var ok = !v || it.dataset.s.indexOf(v) >= 0; it.hidden = !ok; if (v && ok) hit.push(it); });
+    gs.forEach(function (g, k) { g.hidden = !!v && !g.querySelector('.it:not([hidden])'); if (v) g.open = true; else if (saved) g.open = saved[k]; });
+    if (!v) saved = 0;
+    H.innerHTML = v ? (hit.length ? hit.length + ' khách khớp' : 'Không thấy khách nào') + ' · <button type="button" id="x">Xoá tìm</button>' : 'Không cần gõ dấu. Hoặc mở từng nhóm bên dưới';
+    var same = {}, dup = '';
+    hit.forEach(function (it) { var t = it.dataset.ten; same[t] = (same[t] || 0) + 1; if (same[t] === 2) dup = t; });
+    W.hidden = !dup;
+    if (dup) W.textContent = '⚠ Có ' + same[dup] + ' khách cùng tên, xem kỹ dòng chữ nhỏ dưới tên';
+  };
+  q.addEventListener('input', find);
+  H.addEventListener('click', function (e) { if (e.target.id === 'x') { q.value = ''; find(); q.focus(); } });
+})();
+  </script>
+</body>
+</html>

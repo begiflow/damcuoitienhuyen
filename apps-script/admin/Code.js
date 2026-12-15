@@ -24,6 +24,7 @@ function onOpen() {
     .addItem('Đoán xưng hô cho dòng còn trống', 'doanXungHo')
     .addItem('Build lại thiệp', 'rebuild')
     .addItem('Tạo / cập nhật tab TongHopHoiAm', 'tongHop')
+    .addItem('Tạo link gửi thiệp cho người mời', 'taoLinkGui')
     .addToUi();
 }
 
@@ -598,3 +599,35 @@ function take_(list, used) { if (!list) return -1; for (var i = 0; i < list.leng
 function flags_(v) { return nfc_(v).split(/\s*;\s*/).filter(String); }
 function addFlag_(f, x) { if (f.indexOf(x) < 0) f.push(x); }
 function delFlag_(f, x) { var i = f.indexOf(x); if (i >= 0) f.splice(i, 1); }
+
+/**
+ * 15/12 Trang gửi thiệp: mỗi người mời (cột nguoiMoi tab Guests) 1 link bí mật tienhuyen.online/gui/<key>,
+ * chỉ thấy khách của mình, bấm LẤY LINK để chép link thiệp từng khách. Tab GuiThiep: nguoiMoi | key | link.
+ * Chỉ thêm dòng cho người mời mới, không đổi key đã có (link đã gửi vẫn chạy). Muốn đổi link 1 người: xoá ô key của người đó rồi chạy lại.
+ */
+function taoLinkGui() {
+  var b = SpreadsheetApp.getActive();
+  var g = b.getSheetByName('Guests');
+  var head = g.getRange(1, 1, 1, g.getLastColumn()).getValues()[0].map(String);
+  var c = head.indexOf('nguoiMoi');
+  if (c < 0 || g.getLastRow() < 2) return SpreadsheetApp.getUi().alert('Tab Guests chưa có cột nguoiMoi hoặc chưa có khách.');
+  var ai = {};
+  g.getRange(2, c + 1, g.getLastRow() - 1, 1).getDisplayValues().forEach(function (r) { var v = String(r[0]).trim(); if (v) ai[v] = 1; });
+  var sh = b.getSheetByName('GuiThiep') || b.insertSheet('GuiThiep');
+  if (sh.getLastRow() === 0) sh.appendRow(['nguoiMoi', 'key', 'link']);
+  var rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 2).getDisplayValues() : [];
+  var moi = 0;
+  rows.forEach(function (r, i) {
+    var who = String(r[0]).trim();
+    if (!who) return;
+    delete ai[who];
+    if (!String(r[1]).trim()) { var k = key_(); sh.getRange(i + 2, 2, 1, 2).setValues([[k, 'https://tienhuyen.online/gui/' + k]]); moi++; }
+  });
+  Object.keys(ai).forEach(function (who) { var k = key_(); sh.appendRow([who, k, 'https://tienhuyen.online/gui/' + k]); moi++; });
+  sh.setColumnWidth(1, 180); sh.setColumnWidth(3, 340);
+  b.setActiveSheet(sh);
+  SpreadsheetApp.getUi().alert(moi ? 'Đã tạo ' + moi + ' link mới ở tab GuiThiep.\n\nBấm "Build lại thiệp" để link chạy. Gửi riêng từng link cho đúng người (link có danh sách khách, đừng gửi vào nhóm chung).'
+    : 'Người mời nào cũng đã có link (tab GuiThiep).');
+}
+
+function key_() { return Utilities.getUuid().replace(/-/g, '').slice(0, 12); }

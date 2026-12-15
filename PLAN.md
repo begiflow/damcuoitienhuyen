@@ -194,6 +194,12 @@ Cấu hình bắt buộc: `output: 'static'`, `build.format: 'file'`, `trailingS
 - **Cập nhật khách từ danh sách cũ**: các tab "Khách …" (mỗi người tự nhập) vẫn là nơi thêm khách. Nút này khớp dòng theo (người mời, ghi chú, tên): khách mới → thêm vào `Guests` (đoán tên gọi, xưng hô, đi cùng, kênh) rồi sinh guestID cho dòng online; khách cũ → chỉ cập nhật `nhom`, `duKien`, `soDiCung`; khách bị xoá ở tab gốc → giữ dòng, ghi vào `canXem`. Không bao giờ sửa `ten`, `xungHo`, `diCung`, `kenh`, `guestID` đã có. Đổi tên ở tab gốc = 1 dòng mới + dòng cũ bị đánh dấu → muốn sửa tên trên thiệp thì sửa cột `ten` trong `Guests`.
 - Clipboard trong iframe HtmlService có thể bị chặn → fallback `execCommand('copy')`, test ở M3.
 
+### Trang gửi thiệp cho người mời (15/12, chủ thiệp duyệt mẫu "tìm tên + chia nhóm")
+- Menu admin **Tạo link gửi thiệp cho người mời** → tab `GuiThiep` (nguoiMoi | key | link): mỗi người mời trong cột `nguoiMoi` 1 link bí mật `tienhuyen.online/gui/<key>` (key ngẫu nhiên 12 ký tự, không đổi khi chạy lại; xoá ô key để đổi link).
+- Trang chỉ có khách của người đó: ô tìm to (không dấu), nhóm theo cột `nhom` (trống → "Khác"), mỗi khách: dòng chào như trên thiệp + tên gốc + nút **LẤY LINK** (chép `https://tienhuyen.online/k/<id>`, đã lấy vẫn lấy lại được) + "Xem thiệp" (`?preview=1`, không tính lượt xem). Trùng tên thì cảnh báo.
+- Lấy link → ✓ trên máy đó (localStorage) + POST `{action:"lay", guestID, key}` → tab `LayLink`; build sau đọc tab này để đánh dấu ✓ trên mọi máy.
+- Ngoại lệ luật 5 (chủ thiệp duyệt): trang này có `tenGoc`, `nhom`, `nguoiMoi`. Trang khách không dùng.
+
 ### Tin nhắn mẫu (tab `Templates`)
 Placeholder lấy từ preset xưng hô: `{chao}` (= `ten` nếu `ban`, ngược lại `{Goi} {ten}`), `{goi}`, `{minh}`, `{tail}` (` nha` / ` ạ`).
 
