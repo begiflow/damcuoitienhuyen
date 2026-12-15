@@ -14,7 +14,7 @@ const G = `${WEDDING.groom} & ${WEDDING.bride}`;
 // câu mặc định [cụm thân, cụm lễ]
 const T = {
   veilHi: ['thân gửi', 'kính gửi'], // dòng nhỏ trên tên khách ở lớp sương
-  ogTitle: [`Gửi {khach} · ${G} cưới rồi!`, `Kính mời {khach} · Thiệp cưới ${G}`], // ảnh xem trước Zalo/Messenger
+  ogTitle: [`Gửi {khach} · Thiệp cưới ${G}`, `Kính mời {khach} · Thiệp cưới ${G}`], // ảnh xem trước Zalo/Messenger
   dumpNote: ['còn nhiều ảnh lắm, tới tiệc xem nha', 'còn nhiều ảnh lắm, mời {goi} tới tiệc xem ạ'], // chữ viết tay
   // 13/12 chủ thiệp: câu viết tay trên ảnh, ngay trên tờ giấy hồi âm (thay kicker + tiêu đề + hạn + câu hỏi)
   rsvpAsk: ['Vui lòng xác nhận tham gia để {minh} có thể chuẩn bị đón tiếp {goi} thật chu đáo', 'Kính mong {goi} xác nhận tham dự để {minh} chuẩn bị đón tiếp {goi} thật chu đáo ạ'],
