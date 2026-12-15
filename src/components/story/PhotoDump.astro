@@ -18,6 +18,7 @@ const { phimCuoi } = await loadConfig();
 const yt = phimCuoi ? `https://www.youtube-nocookie.com/embed/${phimCuoi}?autoplay=1&playsinline=1&rel=0` : '';
 // 15/12 bố cục 2 cột so le (theo mẫu chủ thiệp gửi): cột phải nhô lên, cột trái hạ xuống; ảnh cận + ảnh toàn xen chéo.
 // Ô theo thứ tự: trái trên, trái dưới, phải trên (ô phim nếu có phimCuoi), phải dưới
+// 15/12 bộ ảnh mới: 2 ảnh áo cưới đậm màu ở hàng trên cho ấn tượng (trái cổng cây, phải nắm tay đi), hàng dưới sáng (phải sau lưng, trái nhẫn sát câu viết tay)
 const cells = [{ p: p3 }, { p: p2 }, { p: vid, film: !!yt }, { p: p1 }];
 const big = cells.filter((x) => !x.film).map((x) => x.p); // ảnh mở lớn, theo thứ tự ô (bỏ ô phim)
 const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
