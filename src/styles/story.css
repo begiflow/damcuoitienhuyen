@@ -539,7 +539,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 /* 15/12 chủ thiệp: 3 dòng dưới (giờ đón khách, ngày, âm lịch) cùng cỡ, cùng màu; riêng dòng ngày in đậm; dòng sát nhau */
 .scr.split:not(.tmn) :is(.dtx, .ddate, .lunar), .scr.split:not(.tmn) .dtx b { font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: 0; color: var(--ink); }
 .scr.split:not(.tmn) .ddate { font-weight: 700; } /* chủ thiệp: dòng ngày vẫn in đậm */
-.scr.split:not(.tmn) .dtx b { font-weight: 700; color: var(--accent); } /* chủ thiệp: làm nổi giờ 16:30 (tím đậm, cùng cỡ) */
+.scr.split:not(.tmn) .dtx b { font-weight: 700; } /* chủ thiệp: giờ 16:30 in đậm màu mực, cùng cỡ */
 .scr.split:not(.tmn) .lunar { color: var(--muted); } /* chủ thiệp: âm lịch giữ màu phụ như cũ */
 @container (max-height: 700px) { .scr.split:not(.tmn) .sp-paper { min-height: 48cqh; padding-bottom: 28px; } .scr.split:not(.tmn) .cdl b { font-size: 42px; } .scr.split:not(.tmn) .sp-paper .dsub { font-size: 36px; } .scr.split:not(.tmn) .sp-paper > * + * { margin-top: 14px !important; } .scr.split:not(.tmn) .sp-paper > .dsub { margin-top: 23px !important; } .scr.split:not(.tmn) .sp-paper > .dtx { margin-top: 6px !important; } }
 
