@@ -228,12 +228,12 @@ img { display: block; }
 .play { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; }
 .frame .cap { position: absolute; left: 0; right: 0; bottom: 2px; font-size: 18px; line-height: 1.4; color: var(--ink); }
 .dump-note { position: absolute; left: 50%; top: calc(100% + (100cqh - 100%) / 4); transform: translate(-50%, -50%); margin: 0; font-size: min(22px, (100cqw - 40px) / 15.8); line-height: 1.3; text-align: center; white-space: nowrap; } /* 15/12 chủ thiệp: câu tiếng Anh cố định, Cormorant, 1 dòng (câu rộng 15.55em) */
-/* 15/12 căn dọc (chủ thiệp): khối ảnh nằm đúng giữa màn (mép trên màn → ảnh = ảnh → mép dưới màn = 20% màn),
+/* 15/12 căn dọc (chủ thiệp): khối ảnh nằm đúng giữa màn (mép trên màn → ảnh = ảnh → mép dưới màn = 22.5% màn),
    câu không tính vào phần căn, nằm giữa mép dưới ảnh và mép dưới màn (khoảng trống dưới = (100cqh − cao khối) / 2, câu ở nửa khoảng đó) */
 .scr.dump .body { padding: 0 20px; }
 /* 15/12 màn ảnh cưới kiểu mẫu chủ thiệp: 4 ảnh dọc 2:3, 2 cột so le (phải nhô lên, trái hạ xuống), khe 8px, không khung/băng keo/nghiêng.
    Bề ngang 1 ảnh theo chiều cao màn để vừa 360×640: cao cả khối = 3.3 × rộng + 8 */
-.mosaic { --w: min(180px, (60cqh - 8px) / 3.3, 43cqw); /* 15/12 chủ thiệp: khối ảnh cao 60% màn (cột cao 3.3 × bề ngang ảnh + khe) */ display: flex; gap: 8px; justify-content: center; position: relative; }
+.mosaic { --w: min(180px, (55cqh - 8px) / 3.3, 43cqw); /* 15/12 chủ thiệp: khối ảnh cao 55% màn (cột cao 3.3 × bề ngang ảnh + khe) */ display: flex; gap: 8px; justify-content: center; position: relative; }
 .mcol { display: flex; flex-direction: column; gap: 8px; }
 .mcol:first-child { margin-top: calc(var(--w) * .3); }
 .mcol:last-child { margin-bottom: calc(var(--w) * .3); }
