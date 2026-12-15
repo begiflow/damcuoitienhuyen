@@ -238,6 +238,7 @@ img { display: block; }
 .mcol { display: flex; flex-direction: column; gap: calc(var(--u) * .072); }
 .mcol:first-child { align-items: flex-end; margin-top: calc(var(--u) * .455); }
 .mcol:last-child { align-items: flex-start; }
+:is(.mph, .lb) img { filter: saturate(.82) contrast(.94) brightness(1.03); } /* 15/12 chủ thiệp (phương án B): ảnh film rực quá trên nền pastel → dịu nhẹ */
 .mph { position: relative; display: block; width: calc(var(--u) * var(--k, 1)); aspect-ratio: var(--ar, 2 / 3); padding: 0; border: 0; background: #e9e4dc; overflow: hidden; pointer-events: auto; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
 .mph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mph .play { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgb(255 255 255 / .85); display: grid; place-items: center; }
