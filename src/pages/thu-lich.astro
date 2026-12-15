@@ -1,0 +1,50 @@
+---
+// Trang thử tạm (15/12): tìm cách "Lưu vào lịch" chạy được khi mở thiệp trong Zalo/Messenger.
+// Không có dữ liệu khách. Xoá sau khi chốt cách sửa.
+import { WEDDING } from '../config/wedding';
+
+const host = new URL(String(Astro.site)).host;
+const ics = `${host}/tiec-cuoi.ics`;
+const ms = (s: string) => Date.parse(s.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z$/, '$1-$2-$3T$4:$5:$6Z'));
+const e = encodeURIComponent;
+const title = `Tiệc cưới ${WEDDING.groom} & ${WEDDING.bride}`;
+const where = `${WEDDING.venue.name}, ${WEDDING.venue.address}`;
+
+const tests = [
+  ['1', 'Nút hiện tại (để so)', 'Mọi máy', '/tiec-cuoi.ics'],
+  ['2', 'Mở file lịch bằng Chrome', 'Android', `intent://${ics}#Intent;scheme=https;package=com.android.chrome;end`],
+  ['3', 'Mở file lịch bằng trình duyệt mặc định', 'Android', `intent://${ics}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`],
+  ['4', 'Mở thẳng app Lịch (thêm sự kiện)', 'Android',
+    `intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/event;S.title=${e(title)};S.eventLocation=${e(where)};l.beginTime=${ms(WEDDING.calendar.start)};l.endTime=${ms(WEDDING.calendar.end)};end`],
+  ['5', 'Mở file lịch bằng Safari', 'iPhone', `x-safari-https://${ics}`],
+  ['6', 'Đăng ký lịch (webcal)', 'iPhone', `webcal://${ics}`],
+];
+---
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Thử nút lưu lịch</title>
+  <style>
+    body { margin: 0; padding: 20px 16px 40px; font: 17px/1.45 system-ui, sans-serif; color: #241f2e; background: #f6f3fa; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    p { margin: 0 0 14px; }
+    a { display: flex; gap: 12px; align-items: center; margin: 0 0 12px; padding: 14px 16px; min-height: 56px; box-sizing: border-box;
+        border-radius: 12px; background: #4e3a7a; color: #fff; text-decoration: none; font-weight: 600; }
+    a b { font-size: 26px; min-width: 28px; }
+    a small { display: block; font-weight: 400; opacity: .85; }
+    code { display: block; margin-top: 18px; padding: 10px; font-size: 12px; word-break: break-all; background: #fff; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Thử nút "Lưu vào lịch"</h1>
+  <p>Mở trang này <b>trong Zalo và trong Messenger</b>, bấm lần lượt từng nút của máy mình, quay lại trang sau mỗi lần. Ghi lại số nào mở được app Lịch / hỏi thêm sự kiện.</p>
+  {tests.map(([n, label, os, href]) => (
+    <a href={href}><b>{n}</b><span>{label}<small>{os}</small></span></a>
+  ))}
+  <code id="ua">(không có JS)</code>
+  <script>document.getElementById('ua').textContent = navigator.userAgent;</script>
+</body>
+</html>
