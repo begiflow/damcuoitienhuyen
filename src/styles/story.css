@@ -204,15 +204,15 @@ img { display: block; }
 .dc p { margin: 0; font-size: 15px; line-height: 1.2; color: var(--muted); }
 .dc-row { display: flex; gap: 10px; }
 .dc-row svg { display: block; height: var(--dch, 38px); width: auto; }
-.tm { --ih: clamp(34px, 34px + (100cqh - 640px) / 9, 54px); position: relative; flex: 1 1 auto; min-height: 0; width: 100%; margin: 0; padding: 4px 0 10px; list-style: none; display: grid; grid-template-rows: .4fr repeat(5, 1fr) .8fr; padding-bottom: 0; } /* hàng đầu trống: đoạn cong chéo vào như mẫu */
+.tm { --ih: clamp(24px, 24px + (100cqh - 640px) / 16, 36px); /* 15/12 chủ thiệp: hình nhỏ theo chữ */ position: relative; flex: 1 1 auto; min-height: 0; width: 100%; margin: 0; padding: 4px 0 10px; list-style: none; display: grid; grid-template-rows: .4fr repeat(5, 1fr) 1.8fr; padding-bottom: 0; } /* 15/12 chủ thiệp: 5 mục căng đều phần trên, 1/4 dưới cho trang phục */ /* hàng đầu trống: đoạn cong chéo vào như mẫu */
 .tm-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; color: var(--ink); opacity: .45; }
 .tm li { grid-column: 1; position: relative; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 1px; width: 62%; text-align: center; }
 .tm .l { justify-self: start; margin-left: 3%; }
 .tm .r { justify-self: end; margin-right: 3%; }
 .tm .art { display: flex; align-items: flex-end; gap: 6px; }
-.tm .art img { display: block; height: calc(var(--ih) * 1.2 * var(--k)); width: auto; } /* ảnh nền trong suốt (trắng → alpha), không dùng mix-blend-mode: hiệu ứng opacity tạo lớp riêng làm multiply mất tác dụng → viền trắng */
-.tm .what { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; text-wrap: balance; }
-.tm time { display: block; margin-top: 2px; font-size: 18px; font-weight: 700; color: #6b4c31; /* 13/12 chủ thiệp chọn, nâu như ảnh lịch trình; 7.1:1 trên giấy, gạch chân cùng màu */ line-height: 1.2; font-variant-numeric: lining-nums; letter-spacing: .04em; }
+.tm .art img { display: block; height: var(--ih); width: auto; } /* 15/12 chủ thiệp: mọi hình cùng cao, nhỏ theo chữ */ /* ảnh nền trong suốt (trắng → alpha), không dùng mix-blend-mode: hiệu ứng opacity tạo lớp riêng làm multiply mất tác dụng → viền trắng */
+.tm .what { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; text-wrap: balance; color: var(--ink); }
+.tm time { display: block; margin-top: 2px; font-size: 17px; font-weight: 700; color: var(--ink); /* 15/12 chủ thiệp: cùng màu + cỡ với tên mục (trước nâu #6b4c31 18px); gạch chân cùng màu */ line-height: 1.2; font-variant-numeric: lining-nums; letter-spacing: .04em; }
 .tm .circ { position: relative; display: inline-block; padding: 0 2px; }
 .tm .circ svg { position: absolute; left: -6px; bottom: -5px; width: calc(100% + 12px); height: 7px; overflow: visible; pointer-events: none; } /* gạch chân vẽ tay dưới giờ */
 @container (max-height: 660px) { .tm-h { font-size: 36px; } .dc { --dch: 26px; } .tm-card { padding-bottom: 56px; } .dc p { font-size: 14px; } .tm .what { font-size: 16px; } .tm time { font-size: 16px; } }

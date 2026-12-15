@@ -19,12 +19,10 @@ const SZ: Record<string, [number, number]> = { welcome: [67, 100], camera: [75, 
 const src = (k: string) => TL[`../../assets/tl/${k}.webp`].default;
 // Hiện lần lượt từng mục (chủ thiệp yêu cầu 12/12): hiện giờ → gạch chân giờ (13/12: thay vòng khoanh) → gạch xong thì hiện chữ + vẽ hình
 // → sang mục sau. t0: giờ hiện, t0 + .1: bắt đầu gạch (.55s), t1: chữ + hình. Không JS / giảm chuyển động: hiện sẵn hết.
-const S = 0.85;
-const at = (k: number) => ({ t0: +(0.2 + k * S).toFixed(2), t1: +(0.85 + k * S).toFixed(2) });
 // Đường cong chữ S (15/12 góp ý designer: gọn, nhỏ lại, không tràn ra 2 mép): đỉnh phải 74% / đáy trái 26% ngang tầm từng mục
 // (mục ở phía đối diện), bắt đầu giữa thẻ ngay dưới tiêu đề, kết thúc ngay dưới mục cuối (trước phần trang phục).
 // Toạ độ 300×600 ≈ tỉ lệ khung thật. Không dùng vector-effect non-scaling-stroke: Chrome tính sai nét đứt pathLength → đứt khúc.
-const X = 3, Y = 6, LEAD = 0.4, DCR = 0.8;            // LEAD: khoảng đầu cho đoạn chéo vào; DCR: hàng cuối (trang phục) cao 0.8 hàng
+const X = 3, Y = 6, LEAD = 0.4, DCR = 1.8;            // LEAD: khoảng đầu cho đoạn chéo vào; DCR: hàng trang phục = 1/4 dưới (15/12 chủ thiệp: 1.8 / (0.4 + 5 + 1.8))
 const rows = n + LEAD + DCR;
 const pts = items.map((_, k) => [(k % 2 ? 26 : 74) * X, ((LEAD + k + 0.5) / rows) * 100 * Y]);
 const dy = (100 / rows) * Y;
@@ -34,6 +32,19 @@ for (let k = 1; k < n; k++) d += ` C ${pts[k - 1][0]} ${pts[k - 1][1] + dy * 0.5
 const [lx, ly] = pts[n - 1];
 // kết thúc ngay dưới mục cuối, không đi qua phần trang phục
 d += ` C ${lx} ${ly + dy * 0.35}, ${58 * X} ${ly + dy * 0.5}, ${50 * X} ${ly + dy * 0.55}`;
+// 15/12 chủ thiệp "line và chữ chưa khớp": đo độ dài đường cong lúc build, mỗi mục hiện đúng lúc nét vẽ chạy tới ngang mục đó
+// (nét vẽ đều tốc độ: DRAW giây cho cả đường). t0: giờ hiện, t0 + .1: gạch chân, t1: chữ + hình.
+const DRAW = 4.4, START = 0.2;
+const segs: number[][][] = [];
+{ const nums = d.match(/-?[\d.]+/g)!.map(Number); let p0 = [nums[0], nums[1]];
+  for (let i = 2; i < nums.length; i += 6) { const q = [p0, [nums[i], nums[i + 1]], [nums[i + 2], nums[i + 3]], [nums[i + 4], nums[i + 5]]]; segs.push(q); p0 = q[3]; } }
+const blen = (q: number[][]) => { let L = 0, px = q[0][0], py = q[0][1];
+  for (let j = 1; j <= 40; j++) { const t = j / 40, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, e = t * t * t;
+    const x = a * q[0][0] + b * q[1][0] + c * q[2][0] + e * q[3][0], y = a * q[0][1] + b * q[1][1] + c * q[2][1] + e * q[3][1];
+    L += Math.hypot(x - px, y - py); px = x; py = y; } return L; };
+const lens = segs.map(blen), len = lens.reduce((a, b) => a + b, 0);
+const arrive = items.map((_, k) => START + (DRAW * lens.slice(0, k + 1).reduce((a, b) => a + b, 0)) / len); // đoạn k kết thúc tại mục k
+const at = (k: number) => ({ t0: +(arrive[k] - 0.15).toFixed(2), t1: +(arrive[k] + 0.5).toFixed(2) });
 ---
 <Screen i={2} total={total} label="Lịch trình" class="soft split tmn">
   <div class="sp-card tm-card">
