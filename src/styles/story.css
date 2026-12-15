@@ -232,10 +232,10 @@ img { display: block; }
    câu không tính vào phần căn, nằm giữa mép dưới ảnh và mép dưới màn (khoảng trống dưới = (100cqh − cao khối) / 2, câu ở nửa khoảng đó) */
 .scr.dump .body { padding: 0 20px; }
 /* 15/12 màn ảnh cưới y chang mẫu chủ thiệp (đo trên ảnh mẫu, đơn vị u = bề ngang ảnh nhỏ): 2 cột ôm sát khe giữa, mép ngoài so le;
-   trái trên 1u (2:3), trái dưới 1.155u (454:589), phải trên 1.122u (2:3, cao nhất), phải dưới 1u (2:3); cột trái hạ .455u; khe giữa 2 cột .041u, khe trên dưới .036u (mẫu: 16px / 14px khi u = 393px).
-   Cả khối cao 3.491u = 55% màn (chủ thiệp: 50% nhỏ, 60% to), rộng 2.318u; không khung/băng keo/nghiêng */
-.mosaic { --u: min(165px, 55cqh / 3.491, (100cqw - 40px) / 2.318); display: flex; gap: calc(var(--u) * .041); justify-content: center; align-items: flex-start; position: relative; }
-.mcol { display: flex; flex-direction: column; gap: calc(var(--u) * .036); }
+   trái trên 1u (2:3), trái dưới 1.155u (454:589), phải trên 1.122u (2:3, cao nhất), phải dưới 1u (2:3); cột trái hạ .455u; khe giữa 2 cột .082u, khe trên dưới .072u (gấp đôi mẫu 16px / 14px khi u = 393px, chủ thiệp 15/12).
+   Cả khối cao 3.527u = 55% màn (chủ thiệp: 50% nhỏ, 60% to), rộng 2.359u; không khung/băng keo/nghiêng */
+.mosaic { --u: min(165px, 55cqh / 3.527, (100cqw - 40px) / 2.359); display: flex; gap: calc(var(--u) * .082); justify-content: center; align-items: flex-start; position: relative; }
+.mcol { display: flex; flex-direction: column; gap: calc(var(--u) * .072); }
 .mcol:first-child { align-items: flex-end; margin-top: calc(var(--u) * .455); }
 .mcol:last-child { align-items: flex-start; }
 .mph { position: relative; display: block; width: calc(var(--u) * var(--k, 1)); aspect-ratio: var(--ar, 2 / 3); padding: 0; border: 0; background: #e9e4dc; overflow: hidden; pointer-events: auto; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
