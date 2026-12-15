@@ -34,7 +34,7 @@ const [lx, ly] = pts[n - 1];
 const yEnd = ((LEAD + n + 0.5) / rows) * 100 * Y;
 d += ` C ${lx} ${ly + dy * 0.6}, ${50 * X} ${yEnd - dy * 0.45}, ${50 * X} ${yEnd}`;
 // 15/12 chủ thiệp "line và chữ chưa khớp": đo độ dài đường cong lúc build, mỗi mục hiện đúng lúc nét vẽ chạy tới ngang mục đó
-// (nét vẽ đều tốc độ: DRAW giây cho cả đường). t0: giờ hiện, t0 + .1: gạch chân, t1: chữ + hình.
+// (nét vẽ đều tốc độ: DRAW giây cho cả đường). t0: giờ hiện, t1: chữ + hình (15/12 bỏ gạch chân dưới giờ).
 const DRAW = 4.4, START = 0.2;
 const segs: number[][][] = [];
 { const nums = d.match(/-?[\d.]+/g)!.map(Number); let p0 = [nums[0], nums[1]];
@@ -45,7 +45,7 @@ const blen = (q: number[][]) => { let L = 0, px = q[0][0], py = q[0][1];
     L += Math.hypot(x - px, y - py); px = x; py = y; } return L; };
 const lens = segs.map(blen), len = lens.reduce((a, b) => a + b, 0);
 const arrive = items.map((_, k) => START + (DRAW * lens.slice(0, k + 1).reduce((a, b) => a + b, 0)) / len); // đoạn k kết thúc tại mục k
-const at = (k: number) => ({ t0: +(arrive[k] - 0.15).toFixed(2), t1: +(arrive[k] + 0.5).toFixed(2) });
+const at = (k: number) => ({ t0: +(arrive[k] - 0.15).toFixed(2), t1: +(arrive[k] + 0.3).toFixed(2) });
 const tEnd = +(START + DRAW - 0.1).toFixed(2); // nét vẽ tới chấm cuối → hiện phần trang phục
 // 15/12 review: hình mỗi mục cùng diện tích thị giác (không cùng chiều cao): cao = --ih × √(cao/rộng)
 const opt = (a: string) => +Math.sqrt(SZ[a][1] / SZ[a][0]).toFixed(3);
@@ -61,11 +61,7 @@ const opt = (a: string) => +Math.sqrt(SZ[a][1] / SZ[a][0]).toFixed(3);
         <li class={k % 2 ? 'r' : 'l'} style={`grid-row:${k + 2};--t0:${at(k).t0}s;--t1:${at(k).t1}s`}>
           <span class="art">{art.map((a) => <img src={src(a)} width={SZ[a][0]} height={SZ[a][1]} style={`--k:${opt(a)}`} alt="" loading="lazy" decoding="async" />)}</span>
           <span class="what">{what}</span>
-          <time><span class="circ">{t}
-            <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
-              <path class="draw" pathLength="1" d="M2 6 C 25 3.5, 60 8, 98 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke" style={`animation-delay:${+(at(k).t0 + 0.1).toFixed(2)}s`}></path>
-            </svg>
-          </span></time>
+          <time>{t}</time>
         </li>
       ))}
       <!-- gợi ý trang phục: hàng cuối của lưới (15/12 designer: cách mục cuối bằng khoảng cách giữa các mục) -->

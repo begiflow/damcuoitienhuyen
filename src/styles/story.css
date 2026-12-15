@@ -213,9 +213,7 @@ img { display: block; }
 .tm .art { display: flex; align-items: flex-end; gap: 6px; }
 .tm .art img { display: block; height: calc(var(--ih) * var(--k)); width: auto; filter: grayscale(1) brightness(.62) contrast(1.35); } /* 15/12 review: cùng diện tích thị giác (--k = √(cao/rộng)), cùng 1 tông mực */ /* ảnh nền trong suốt (trắng → alpha), không dùng mix-blend-mode: hiệu ứng opacity tạo lớp riêng làm multiply mất tác dụng → viền trắng */
 .tm .what { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; text-wrap: balance; color: var(--ink); }
-.tm time { display: block; margin-top: 2px; font-size: 17px; font-weight: 700; color: var(--ink); /* 15/12 chủ thiệp: cùng màu + cỡ với tên mục (trước nâu #6b4c31 18px); gạch chân cùng màu */ line-height: 1.2; font-variant-numeric: lining-nums; letter-spacing: .1em; } /* 15/12 review: giờ giãn chữ số thêm ~2px cho nổi mà vẫn cùng màu, cùng cỡ */
-.tm .circ { position: relative; display: inline-block; padding: 0 2px; }
-.tm .circ svg { position: absolute; left: -6px; bottom: -5px; width: calc(100% + 12px); height: 7px; overflow: visible; pointer-events: none; } /* gạch chân vẽ tay dưới giờ */
+.tm time { display: block; margin-top: 2px; font-size: 17px; font-weight: 700; color: var(--ink); /* 15/12 chủ thiệp: cùng màu + cỡ với tên mục (trước nâu #6b4c31 18px); */ line-height: 1.2; font-variant-numeric: lining-nums; letter-spacing: .1em; } /* 15/12 review: giờ giãn chữ số thêm ~2px cho nổi mà vẫn cùng màu, cùng cỡ */
 @container (max-width: 370px) { .tm-line { left: 8.3%; width: 83.4%; } } /* 15/12 review: máy hẹp thu biên độ cong 74/26 → 70/30, khỏi sát chữ */
 @container (max-height: 660px) { .tm-h { font-size: 36px; } .dc { --dch: 26px; } .tm-card { padding-bottom: 56px; } .dc p { font-size: 16px; } .tm .what { font-size: 16px; } .tm time { font-size: 16px; } }
 
@@ -444,12 +442,10 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 }
 @keyframes draw { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
 /* lịch trình (12/12): từng mục hiện giờ → khoanh tròn (.55s, mục lẻ khoanh ngược chiều) → hiện chữ; mốc thời gian --t0/--t1 ở Venue.astro; đường cong vẽ dần suốt chuỗi (13/12) */
-.tm .r .circ svg { transform: scaleX(-1); } /* mục bên phải gạch từ phải sang */
 @media (prefers-reduced-motion: no-preference) {
   .js .scr:not(.in) .tm time, .js .scr:not(.in) .tm .what, .js .scr:not(.in) .tm .art { opacity: 0; }
   .js .scr.in .tm time { animation: tlin .25s ease-out var(--t0) both; }
   .js .scr.in .tm .what, .js .scr.in .tm .art { animation: tlin .35s ease-out var(--t1) both; }
-  .js .scr.in .tm .circ .draw { animation-duration: .55s; animation-timing-function: ease-in-out; }
   .js .scr.in .tm-line .draw { animation: draw 4.4s linear .2s both; }
   .js .scr:not(.in) .tm li.dc { opacity: 0; } .js .scr.in .tm li.dc { animation: tlin .4s ease-out var(--t0) both; }
 }
