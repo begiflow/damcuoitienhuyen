@@ -25,7 +25,7 @@ const st = (x: { k?: number; ar?: string }) => (x.k ? `--k:${x.k}` : '') + (x.ar
 const big = cells.filter((x) => !x.film).map((x) => x.p); // ảnh mở lớn, theo thứ tự ô (bỏ ô phim)
 const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
 ---
-<Screen i={i} total={total} label="Ảnh cưới" class="soft dump">
+<Screen i={i} total={total} label="Ảnh cưới" class="dump">
   <div class="grow"></div>
   <div class="mosaic">
     {[0, 2].map((c0) => (
