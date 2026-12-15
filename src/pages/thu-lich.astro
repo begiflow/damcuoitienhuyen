@@ -9,6 +9,8 @@ const ms = (s: string) => Date.parse(s.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d
 const e = encodeURIComponent;
 const title = `Tiệc cưới ${WEDDING.groom} & ${WEDDING.bride}`;
 const where = `${WEDDING.venue.name}, ${WEDDING.venue.address}`;
+// Google Calendar "Thêm sự kiện" (không có file): mở bằng Chrome/app Lịch để thoát trình duyệt nhúng (Google chặn đăng nhập trong đó)
+const gq = `calendar.google.com/calendar/render?action=TEMPLATE&text=${e(title)}&dates=${WEDDING.calendar.start}/${WEDDING.calendar.end}&location=${e(where)}&details=${e(`${WEDDING.lunar}\n${Astro.site}`)}`;
 
 const tests = [
   ['1', 'Nút hiện tại (để so)', 'Mọi máy', '/tiec-cuoi.ics'],
@@ -18,6 +20,10 @@ const tests = [
     `intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/event;S.title=${e(title)};S.eventLocation=${e(where)};l.beginTime=${ms(WEDDING.calendar.start)};l.endTime=${ms(WEDDING.calendar.end)};end`],
   ['5', 'Mở file lịch bằng Safari', 'iPhone', `x-safari-https://${ics}`],
   ['6', 'Đăng ký lịch (webcal)', 'iPhone', `webcal://${ics}`],
+  ['7', 'Google Calendar (link thường)', 'Android', `https://${gq}`],
+  ['8', 'Google Calendar mở bằng Chrome', 'Android', `intent://${gq}#Intent;scheme=https;package=com.android.chrome;end`],
+  ['9', 'Google Calendar mở bằng app Lịch', 'Android', `intent://${gq}#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=${e('https://' + gq)};end`],
+  ['10', 'Mở file lịch bằng Chrome', 'iPhone (cần cài Chrome)', `googlechromes://${ics}`],
 ];
 ---
 <!doctype html>
@@ -44,7 +50,19 @@ const tests = [
   {tests.map(([n, label, os, href]) => (
     <a href={href}><b>{n}</b><span>{label}<small>{os}</small></span></a>
   ))}
+  <a href="#" id="sh"><b>11</b><span>Chia sẻ file lịch (bảng chia sẻ của máy)<small>iPhone</small></span></a>
+  <p id="out"></p>
   <code id="ua">(không có JS)</code>
-  <script>document.getElementById('ua').textContent = navigator.userAgent;</script>
+  <script>
+    document.getElementById('ua').textContent = navigator.userAgent;
+    var out = document.getElementById('out'), file;
+    fetch('/tiec-cuoi.ics').then(function (r) { return r.blob(); }).then(function (b) { file = new File([b], 'tiec-cuoi.ics', { type: 'text/calendar' }); });
+    document.getElementById('sh').onclick = function (ev) {
+      ev.preventDefault();
+      if (!file) return (out.textContent = '11: chưa tải xong file, bấm lại');
+      if (!navigator.canShare || !navigator.canShare({ files: [file] })) return (out.textContent = '11: máy/app không hỗ trợ chia sẻ file');
+      navigator.share({ files: [file] }).then(function () { out.textContent = '11: đã mở bảng chia sẻ'; }, function (x) { out.textContent = '11: lỗi ' + x; });
+    };
+  </script>
 </body>
 </html>
