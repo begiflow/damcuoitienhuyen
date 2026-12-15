@@ -18,7 +18,7 @@ const T = {
   dumpNote: ['còn nhiều ảnh lắm, tới tiệc xem nha', 'còn nhiều ảnh lắm, mời {goi} tới tiệc xem ạ'], // chữ viết tay
   // 13/12 chủ thiệp: câu viết tay trên ảnh, ngay trên tờ giấy hồi âm (thay kicker + tiêu đề + hạn + câu hỏi)
   rsvpAsk: ['Vui lòng xác nhận tham gia để {minh} có thể chuẩn bị đón tiếp {goi} thật chu đáo', 'Kính mong {goi} xác nhận tham dự để {minh} chuẩn bị đón tiếp {goi} thật chu đáo ạ'],
-  byeNote: ['Sự hiện diện của {goi} là lời chúc phúc ý nghĩa nhất dành cho {minh}', 'Sự hiện diện của {goi} là lời chúc phúc ý nghĩa nhất dành cho {minh}'], // màn cuối, dưới ngày: chữ viết tay Dancing Script
+  byeNote: ['Sự hiện diện của {goi} là lời chúc phúc ý nghĩa nhất dành cho {minh}', 'Sự hiện diện của {goi} là lời chúc phúc ý nghĩa nhất dành cho {minh}'], // màn cuối, dưới ngày: chữ viết tay Pinyon Script
   yesLabel: ['Tới chứ!', 'Có, sẽ tới'],
   noteLabel: ['Lời nhắn nhủ (lời chúc, đăng kí hát một bài, đi cùng...)', 'Lời nhắn (lời chúc, người đi cùng...)'], // viết tay, thay nhãn in hoa + gợi ý ô nhắn
   pickFirst: ['Chọn tới hay không trước nha', '{Goi} chọn giúp {minh} nhé ạ'], // dòng lỗi khi bấm Gửi mà chưa chọn (14/12)
