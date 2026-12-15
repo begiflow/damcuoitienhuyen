@@ -47,7 +47,7 @@ const vars = (p: { goi: string; minh: string }) => ({
 // [font: 0 = Cormorant 500, 1 = 600, 2 = 700, 3 = viết tay; khung (em); số dòng tối đa; giãn chữ (em); in hoa]
 type Box = [number, number, number, number?, 1?];
 const BOX: Partial<Record<Key, Box>> = {
-  veilHi: [0, 14.4, 1, 0.04], // 15/12 lời gửi 20px trong khung 288px dumpNote: [3, 13.7, 2], // chữ viết tay nối nét, đo lệch hơn: chừa 3%
+  veilHi: [0, 14.4, 1, 0.04], // 15/12 lời gửi 20px trong khung 288px dumpNote: [3, 12.5, 2], // chữ viết tay nối nét, đo lệch hơn: chừa 3%
   // tiêu đề hồi âm: 1 dòng ở máy thấp (≤ 740px, chữ 29px); máy cao hơn chữ 33px, cho xuống 2 dòng vẫn đủ chỗ
   rsvpAsk: [4, 10.6, 4], byeNote: [4, 9.7, 4], yesLabel: [1, 13.44, 1], noteLabel: [4, 15, 2], // 15/12 Pinyon lớn hơn: chỗ (em) = cũ × cỡ cũ / cỡ mới
   // nút Gửi đổi chữ theo trạng thái, chỗ chừa đủ 3 dòng (lỗi lần 2); đã gửi thì có thêm dấu ✓ nên hẹp hơn
