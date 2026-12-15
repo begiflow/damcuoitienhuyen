@@ -38,7 +38,7 @@ export const WEDDING = {
   // Số điện thoại KHÔNG nằm ở đây: điền ô `sdtHoTro` trong tab Config của Sheet (đọc lúc build).
   helper: { name: 'Mai', role: 'bạn cô dâu' },
   // 15/12: Messenger/Facebook/Instagram trên iPhone không mở được file lịch (.ics) và chặn mọi cách tự chuyển sang Safari → hướng dẫn tay; chữ khớp menu Messenger iPhone thật (ảnh chủ thiệp gửi 15/12)
-  dumpNote: ['We finally welcome you', 'to our wedding'], // 15/12 chủ thiệp: câu dưới ảnh màn ảnh cưới, tiếng Anh cố định, chữ Cormorant (không viết tay); 2 dòng ngắt đúng cụm
+  dumpNote: 'We finally welcome you to our wedding', // 15/12 chủ thiệp: câu dưới ảnh màn ảnh cưới, tiếng Anh cố định, chữ Cormorant (không viết tay), 1 dòng
   calHelp: { note: 'Ứng dụng này chưa mở được app Lịch.', steps: ['Bấm nút ••• ở góc trên bên phải', 'Chọn “Mở bằng trình duyệt bên ngoài”', 'Lướt tới trang cuối, bấm lại Lưu vào lịch'] },
   // Quà mừng (13/12): mỗi người 1 cột trong thẻ QR. qr = tên file trong src/assets/ (VietQR cắt từ ảnh ngân hàng); trống = ô QR để trống
   // 14/12: chỉ còn QR chú rể (bỏ cột cô dâu), thẻ quà 1 cột căn giữa

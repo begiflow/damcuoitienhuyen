@@ -18,7 +18,7 @@ const { phimCuoi } = await loadConfig();
 const yt = phimCuoi ? `https://www.youtube-nocookie.com/embed/${phimCuoi}?autoplay=1&playsinline=1&rel=0` : '';
 // 15/12 bố cục 2 cột so le (theo mẫu chủ thiệp gửi): cột phải nhô lên, cột trái hạ xuống; ảnh cận + ảnh toàn xen chéo.
 // Ô theo thứ tự: trái trên, trái dưới, phải trên (ô phim nếu có phimCuoi), phải dưới
-// 15/12 bộ ảnh mới: 2 ảnh áo cưới đậm màu ở hàng trên cho ấn tượng (trái cổng cây, phải nắm tay đi), hàng dưới sáng (phải sau lưng, trái nhẫn sát câu viết tay)
+// 15/12 bộ ảnh mới (chủ thiệp xếp): trái trên nhẫn, trái dưới cổng cây, phải trên nắm tay đi, phải dưới sau lưng → sáng/đậm xen kẽ như bàn cờ
 const cells = [{ p: p3 }, { p: p2 }, { p: vid, film: !!yt }, { p: p1 }];
 const big = cells.filter((x) => !x.film).map((x) => x.p); // ảnh mở lớn, theo thứ tự ô (bỏ ô phim)
 const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
@@ -51,6 +51,6 @@ const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
       <button type="button" class="lbx" popovertarget="phim" popovertargetaction="hide" aria-label="Đóng phim">×</button>
     </div>
   )}
-  <p class="ink dump-note">{WEDDING.dumpNote[0]}<br />{WEDDING.dumpNote[1]}</p>
+  <p class="ink dump-note">{WEDDING.dumpNote}</p>
   <div class="grow"></div>
 </Screen>
