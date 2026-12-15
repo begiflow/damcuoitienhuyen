@@ -9,32 +9,14 @@ import Doodle from './Doodle.astro';
 import Screen from './Screen.astro';
 import GiftBox from './GiftBox.astro';
 import FW from './fireworks.json';
-import WID from '../../lib/font-widths.json';
+import { diamond } from '../../lib/diamond';
 
 interface Props { c: Copy; i: number; total: number; showGift: boolean; phone: string }
 const { c, i, total, showGift, phone } = Astro.props;
 // Câu lời chúc hiện từng chữ (cách nhau 0.12s, bắt đầu sau 0.4s); pháo hoa đợi câu hiện xong mới nổ (--w0)
 const words = c.byeNote.split(' ');
-// 15/12 designer: câu lời chúc 3 dòng hình thoi (ngắn – dài – ngắn), dòng giữa dài nhất. Ngắt dòng lúc build theo độ rộng chữ
-// Pinyon (font-widths.json cột 3); mỗi dòng ≤ 11.8em (vừa máy 360 cỡ 28px). Không có cách ngắt hợp lệ → để trình duyệt tự xuống dòng.
-const em = (s: string) => [...s].reduce((a, ch) => a + ((WID as Record<string, number[]>)[ch]?.[3] ?? 0.5), 0);
-const line = (a: number, b: number) => em(words.slice(a, b).join(' '));
-// không ngắt sau từ nối, không tách cụm xưng hô đôi ("anh chị", "cô chú"); ưu tiên ngắt trước "là", "dành"
-const NOI = new Set(['của', 'cho', 'và', 'với', 'để', 'những', 'các', 'được', 'ở', 'tụi', 'thật', 'rất']);
-const XH = new Set(['anh', 'chị', 'cô', 'chú', 'bác', 'ông', 'bà', 'em', 'cậu', 'dì', 'mợ', 'thím', 'thầy']);
-const cut = (k: number) => {
-  const a = words[k - 1].toLowerCase(), b = words[k].toLowerCase();
-  return (NOI.has(a) ? 3 : 0) + (XH.has(a) && XH.has(b) ? 3 : 0) - (b === 'là' || b === 'dành' ? 1 : 0);
-};
-let brk: number[] = [];
-let best = Infinity;
-for (let i = 1; i < words.length - 1; i++) for (let j = i + 1; j < words.length; j++) {
-  const [l1, l2, l3] = [line(0, i), line(i, j), line(j, words.length)];
-  const gap = l2 - Math.max(l1, l3);
-  if (l2 > 11.8 || gap < 1) continue;
-  const score = Math.abs(l1 - l3) - 0.3 * gap + cut(i) + cut(j); // 2 dòng ngoài dài bằng nhau, dòng giữa dài rõ, ngắt đúng cụm từ
-  if (score < best) (best = score), (brk = [i, j]);
-}
+// 15/12 designer: câu lời chúc 3 dòng hình thoi, dòng giữa dài nhất; mỗi dòng ≤ 11.8em (vừa máy 360 cỡ 28px)
+const brk = diamond(words, 11.8);
 const w0 = (0.4 + words.length * 0.12 + 0.35).toFixed(2);
 const h = WEDDING.helper;
 // 15/12 Lưu vào lịch: Android (.ia) mở app Google Calendar, iPhone trong Zalo (.iz) mở file lịch bằng Safari (x-safari-https), Messenger/Facebook (.ib) hiện hướng dẫn; class gắn ở Base.astro

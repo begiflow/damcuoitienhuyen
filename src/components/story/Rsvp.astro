@@ -1,4 +1,5 @@
 ---
+import { diamond } from '../../lib/diamond';
 import type { Copy } from '../../lib/copy';
 import type { Guest } from '../../lib/guests';
 import { WEDDING } from '../../config/wedding';
@@ -11,10 +12,14 @@ const { c, i, total, guest, phone } = Astro.props;
 // Mặc định 2 người nếu có "đi cùng" hoặc dòng ghi 2 người ("Dũng & Ngân", xưng hô anh chị), còn lại 1.
 // 1–6 người đúng số (12/12, trước là "4+" lưu thành 4: tiệc mặn đặt suất theo bàn nên cần số thật; Apps Script cũng chặn ở 6).
 const defaultCount = 1; // 14/12 chủ thiệp: số người mặc định luôn là 1
+// 15/12 chủ thiệp: câu hồi âm căn giữa, 3 dòng hình thoi (dòng giữa dài nhất); mỗi dòng ≤ 12.4em (khung = màn − 48px; máy 360–390 chữ tự nhỏ còn ~25–27.6px để vừa)
+const ask = c.rsvpAsk.split(' ');
+const b5 = diamond(ask, 12.4, 0.5); // dòng giữa dài rõ; không được thì chấp nhận dài hơn ít
+const brk = b5.length ? b5 : diamond(ask, 12.4, 0.2);
 ---
 <Screen bg={photo} i={i} total={total} label="Xác nhận tham dự" id="hoi-am">
   <Doodle slot="deco" name="envelope" w={46} delay={.3} class="w corner" />
-  <p slot="above" class="rsvp-hi hw ds">{c.rsvpAsk}</p>
+  <p slot="above" class="rsvp-hi hw ds">{ask.map((w, k) => <>{brk.includes(k) ? <br /> : k ? ' ' : ''}{w}</>)}</p>
   <form class="rsvp" id="rsvp" method="dialog" data-ok={c.thanks} data-no={c.thanksNo} data-err={c.retry} data-err2={phone ? c.retry2(WEDDING.helper.name, phone) : undefined} data-busy="Đang gửi…">
     <fieldset>
       <legend class="sr">Xác nhận tham dự</legend>
