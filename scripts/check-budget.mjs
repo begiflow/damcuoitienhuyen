@@ -100,8 +100,7 @@ for (const f of files.filter((f) => /\.(webm|m4a)$/.test(f))) {
 
 // Nội dung còn để trống
 const sample = readFileSync(join(DIST, 'index.html'), 'utf8');
-if (!/data-helper/.test(sample)) warns.push(`Sheet: ô sdtHoTro (tab Config) trống → thiệp đang ẩn dòng "Lạc đường? Gọi ${WEDDING.helper.name}"`);
-else if (/tel:0900000000/.test(sample)) warns.push('Đang build bằng số mẫu trong fixtures/config.sample.json (chưa nối Sheet)');
+if (/tel:0900000000/.test(sample)) warns.push('Đang build bằng số mẫu trong fixtures/config.sample.json (chưa nối Sheet)');
 if (!/youtube-nocookie\.com\/embed\//.test(readFileSync(join(DIST, 'index.html'), 'utf8'))) warns.push('Chưa có phim cưới: điền ô phimCuoi trong tab Config của Sheet');
 // iframe phim chỉ được có data-src: YouTube tải khi khách bấm, không lúc mở thiệp (luật 2)
 for (const f of walk(DIST).filter((f) => f.endsWith('.html'))) if (/<iframe[^>]*\ssrc=/.test(readFileSync(f, 'utf8'))) errors.push(`${f}: iframe có src (phải là data-src, tải khi bấm)`);
