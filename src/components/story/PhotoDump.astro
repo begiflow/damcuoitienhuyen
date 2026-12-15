@@ -38,6 +38,7 @@ const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
         ))}
       </div>
     ))}
+    <p class="ink dump-note">{WEDDING.dumpNote}</p>
   </div>
   <!-- bấm ảnh nhỏ → ảnh lớn nổi giữa màn (popover, không JS); bấm bất kỳ đâu, kể cả lên ảnh, là đóng. Đang xem thì thanh story dừng (CSS) -->
   {big.map((p, k) => (
@@ -51,6 +52,5 @@ const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
       <button type="button" class="lbx" popovertarget="phim" popovertargetaction="hide" aria-label="Đóng phim">×</button>
     </div>
   )}
-  <p class="ink dump-note">{WEDDING.dumpNote}</p>
   <div class="grow"></div>
 </Screen>
