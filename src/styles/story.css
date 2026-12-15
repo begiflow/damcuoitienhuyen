@@ -502,14 +502,15 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 /* 14/12 màn đếm ngược: giấy cao lên ~55% màn, ảnh thấp lại và lấy phần dưới (bớt trời), nội dung thoáng + to hơn */
 .scr.split:not(.tmn) .sp-paper { min-height: 52cqh; padding-bottom: 36px; justify-content: center; }
 .scr.split:not(.tmn) .sp-ph img { object-position: 50% 8%; } /* bớt trời nhưng giữ trọn mặt cô dâu chú rể dưới dòng tài khoản */
-.scr.split:not(.tmn) .cdl b { font-size: 42px; }
-.scr.split:not(.tmn) .cdl span { font-size: 13px; }
-.scr.split:not(.tmn) .cdl i { font-size: 15px; }
-.scr.split:not(.tmn) .lunar { font-size: 15px; }
-.scr.split:not(.tmn) .sp-paper .dsub { margin-top: 18px; font-size: 34px; }
-.scr.split:not(.tmn) .dtx { margin-top: 12px; font-size: 17px; }
-.scr.split:not(.tmn) .ddate { margin-top: 14px !important; font-size: 18px; font-weight: 700; }
-@container (max-height: 700px) { .scr.split:not(.tmn) .sp-paper { min-height: 48cqh; padding-bottom: 28px; } .scr.split:not(.tmn) .cdl b { font-size: 38px; } .scr.split:not(.tmn) .sp-paper .dsub { margin-top: 12px; font-size: 31px; } }
+.scr.split:not(.tmn) .cdl b { font-size: 46px; }
+.scr.split:not(.tmn) .cdl span { font-size: 14px; }
+.scr.split:not(.tmn) .cdl i { font-size: 17px; }
+.scr.split:not(.tmn) .lunar { font-size: 16px; }
+.scr.split:not(.tmn) .dtx b { font-size: 23px; }
+.scr.split:not(.tmn) .sp-paper .dsub { margin-top: 18px; font-size: 37px; }
+.scr.split:not(.tmn) .dtx { margin-top: 12px; font-size: 20px; }
+.scr.split:not(.tmn) .ddate { margin-top: 14px !important; font-size: 20px; font-weight: 700; }
+@container (max-height: 700px) { .scr.split:not(.tmn) .sp-paper { min-height: 48cqh; padding-bottom: 28px; } .scr.split:not(.tmn) .cdl b { font-size: 42px; } .scr.split:not(.tmn) .sp-paper .dsub { margin-top: 12px; font-size: 34px; } }
 
 /* 15/12 màn cuối: chữ mực trên phần trời đã làm sáng; tờ giấy xé thô ở dưới chứa hộp quà + nút + liên hệ */
 .scr.f6 .body { text-shadow: none; }
