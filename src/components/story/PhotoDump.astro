@@ -19,7 +19,9 @@ const yt = phimCuoi ? `https://www.youtube-nocookie.com/embed/${phimCuoi}?autopl
 // 15/12 bố cục 2 cột so le (theo mẫu chủ thiệp gửi): cột phải nhô lên, cột trái hạ xuống; ảnh cận + ảnh toàn xen chéo.
 // Ô theo thứ tự: trái trên, trái dưới, phải trên (ô phim nếu có phimCuoi), phải dưới
 // 15/12 bộ ảnh mới (chủ thiệp xếp): trái trên nhẫn, trái dưới cổng cây, phải trên nắm tay đi, phải dưới sau lưng → sáng/đậm xen kẽ như bàn cờ
-const cells = [{ p: p3 }, { p: p2 }, { p: vid, film: !!yt }, { p: p1 }];
+// k = bề ngang theo ảnh nhỏ, ar = tỉ lệ khung (mặc định 2:3), đo trên ảnh mẫu
+const cells: { p: typeof p1; film?: boolean; k?: number; ar?: string }[] = [{ p: p3 }, { p: p2, k: 1.155, ar: '454 / 589' }, { p: vid, film: !!yt, k: 1.122 }, { p: p1 }];
+const st = (x: { k?: number; ar?: string }) => (x.k ? `--k:${x.k}` : '') + (x.ar ? `;--ar:${x.ar}` : '') || undefined;
 const big = cells.filter((x) => !x.film).map((x) => x.p); // ảnh mở lớn, theo thứ tự ô (bỏ ô phim)
 const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
 ---
@@ -29,12 +31,12 @@ const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
     {[0, 2].map((c0) => (
       <div class="mcol">
         {cells.slice(c0, c0 + 2).map((x) => x.film ? (
-          <button class="mph" type="button" popovertarget="phim" aria-label="Xem phim cưới">
+          <button class="mph" type="button" style={st(x)} popovertarget="phim" aria-label="Xem phim cưới">
             <Picture src={x.p} {...DUMP} alt="" loading="lazy" />
             <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#2a2421"></path></svg></span>
           </button>
         ) : (
-          <button class="mph zoom" type="button" popovertarget={`anh${big.indexOf(x.p) + 1}`} aria-label="Xem ảnh lớn"><Picture src={x.p} {...DUMP} alt={alt} loading="lazy" /></button>
+          <button class="mph zoom" type="button" style={st(x)} popovertarget={`anh${big.indexOf(x.p) + 1}`} aria-label="Xem ảnh lớn"><Picture src={x.p} {...DUMP} alt={alt} loading="lazy" /></button>
         ))}
       </div>
     ))}

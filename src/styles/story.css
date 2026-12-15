@@ -231,13 +231,14 @@ img { display: block; }
 /* 15/12 căn dọc (chủ thiệp): khối ảnh nằm đúng giữa màn (mép trên màn → ảnh = ảnh → mép dưới màn = 22.5% màn),
    câu không tính vào phần căn, nằm giữa mép dưới ảnh và mép dưới màn (khoảng trống dưới = (100cqh − cao khối) / 2, câu ở nửa khoảng đó) */
 .scr.dump .body { padding: 0 20px; }
-/* 15/12 màn ảnh cưới kiểu mẫu chủ thiệp: 4 ảnh dọc 2:3, 2 cột so le (phải nhô lên, trái hạ xuống), khe 8px, không khung/băng keo/nghiêng.
-   Bề ngang 1 ảnh theo chiều cao màn để vừa 360×640: cao cả khối = 3.3 × rộng + 8 */
-.mosaic { --w: min(180px, (55cqh - 8px) / 3.3, 43cqw); /* 15/12 chủ thiệp: khối ảnh cao 55% màn (cột cao 3.3 × bề ngang ảnh + khe) */ display: flex; gap: 8px; justify-content: center; position: relative; }
-.mcol { display: flex; flex-direction: column; gap: 8px; }
-.mcol:first-child { margin-top: calc(var(--w) * .3); }
-.mcol:last-child { margin-bottom: calc(var(--w) * .3); }
-.mph { position: relative; display: block; width: var(--w); aspect-ratio: 2 / 3; padding: 0; border: 0; background: #e9e4dc; overflow: hidden; pointer-events: auto; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+/* 15/12 màn ảnh cưới y chang mẫu chủ thiệp (đo trên ảnh mẫu, đơn vị u = bề ngang ảnh nhỏ): 2 cột ôm sát khe giữa, mép ngoài so le;
+   trái trên 1u (2:3), trái dưới 1.155u (454:589), phải trên 1.122u (2:3, cao nhất), phải dưới 1u (2:3); cột trái hạ .455u; khe .04u.
+   Cả khối cao 3.495u = 55% màn (chủ thiệp: 50% nhỏ, 60% to), rộng 2.317u; không khung/băng keo/nghiêng */
+.mosaic { --u: min(165px, 55cqh / 3.495, (100cqw - 40px) / 2.317); --g: calc(var(--u) * .04); display: flex; gap: var(--g); justify-content: center; align-items: flex-start; position: relative; }
+.mcol { display: flex; flex-direction: column; gap: var(--g); }
+.mcol:first-child { align-items: flex-end; margin-top: calc(var(--u) * .455); }
+.mcol:last-child { align-items: flex-start; }
+.mph { position: relative; display: block; width: calc(var(--u) * var(--k, 1)); aspect-ratio: var(--ar, 2 / 3); padding: 0; border: 0; background: #e9e4dc; overflow: hidden; pointer-events: auto; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
 .mph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mph .play { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgb(255 255 255 / .85); display: grid; place-items: center; }
 /* ảnh cưới xem lớn (27/11): ảnh nhỏ là nút → popover ảnh lớn nền tối; bấm bất kỳ đâu (cả ảnh) là đóng; thanh story dừng khi xem */
