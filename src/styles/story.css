@@ -308,7 +308,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 /* chữ thẳng trên tranh: trời trên đủ tối cho tiêu đề; nửa dưới phủ tối dần cho hộp quà, nút, song thân */
 .scr.f6 .body { justify-content: flex-start; padding: clamp(70px, 11cqh, 96px) 16px 0; /* 14/12: đáy cách mép như màn lịch trình */ filter: none; text-shadow: 0 1px 2px rgb(0 0 0 / .35), 0 0 18px rgb(0 0 0 / .3); }
 .scr.f6 .body::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 100%; background: linear-gradient(rgb(238 232 247 / .92), rgb(238 232 247 / .5) 26%, rgb(238 232 247 / 0) 44%); } /* 15/12: trên cùng mờ sang màu giấy, chữ mực tím */
-.f6 .bgp img { filter: brightness(1.18) saturate(.72) hue-rotate(-8deg); } /* tranh tông pastel hợp màn 2–3 */
+/* 15/12 tranh mới (cô dâu chú rể + cún bên sông, màu nước pastel sẵn) không cần lọc màu */
 .f6 .btn { text-shadow: none; }
 /* Tranh 941×1871 (fireworks.json: 200px trên cùng là trời nối thêm). Tỉ lệ như bản J đã duyệt: phủ kín phần tranh gốc 941×1671
    (--s = px màn / px tranh), rồi kéo tranh lên hết mức để thấy nhiều bãi cỏ, nhưng pháo hoa (từ y 540) luôn dưới tiêu đề
@@ -318,7 +318,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 @supports (width: 1cqw) {   /* máy cũ không có đơn vị cq (iOS < 16): tranh phủ kiểu cover, không pháo hoa */
   .f6 { --s: max(100cqw / 941, 100cqh / 1671); }
   .f6 .bgp, .fw { position: absolute; inset: auto; width: calc(var(--s) * 941); height: calc(var(--s) * 1871); left: calc(50% - var(--s) * 470.5); top: calc(min(0px, max(100cqh - var(--s) * 1871, 11cqh + 215px - var(--s) * 540)) - var(--up, 0px)); }
-  .f6 :is(.bgp, .fw) { --up: max(0px, 174px - 20cqh); } .f6.gq :is(.bgp, .fw) { --up: max(0px, 294px - 20cqh); } /* 15/12: đẩy tranh lên để cổng hoa nằm trên mép tờ giấy (có hộp quà thì giấy cao hơn) */
+  .f6 :is(.bgp, .fw) { --up: max(0px, 174px - 20cqh); } .f6.gq :is(.bgp, .fw) { --up: max(0px, 262px - 20cqh); } /* 15/12: đẩy tranh lên để cổng hoa nằm trên mép tờ giấy (có hộp quà thì giấy cao hơn) */
   .f6 .bgp { object-fit: fill; }
   .fw { display: block; }
 }
@@ -355,7 +355,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
   .js .scr.f6:not(.in) .bye-note span { opacity: 0; }
   .js .scr.f6.in .bye-note span { animation: wd .5s ease-out calc(.4s + var(--k) * .12s) backwards; }
 }
-@container (max-height: 700px) { .f6.gq :is(.bgp, .fw) { --up: 64px; } .f6p { padding-bottom: 56px; } .bye { font-size: 28px; } .bye-note { font-size: 24px; margin-top: 6px; } .gbox, .g3 { width: 104px; } .fw > div:first-child { display: none; } } /* máy thấp: quả pháo hoa lớn nhất nổ đè lên câu lời chúc nên ẩn */
+@container (max-height: 700px) { .f6.gq :is(.bgp, .fw) { --up: 0px; } .f6:not(.gq) :is(.bgp, .fw) { --up: 0px; } .f6p { padding-bottom: 56px; } .bye { font-size: 28px; } .bye-note { font-size: 24px; margin-top: 6px; } .gbox, .g3 { width: 104px; } .fw > div:first-child { display: none; } } /* máy thấp: quả pháo hoa lớn nhất nổ đè lên câu lời chúc nên ẩn */
 @keyframes wd { from { opacity: 0; transform: translateY(5px); filter: blur(3px); } }
 .bye-note { margin: 12px 12px 0; font-size: 28px; line-height: 1.35; color: #fff; text-align: center; text-wrap: balance; text-shadow: 0 1px 10px rgba(20,14,40,.75), 0 0 2px rgba(20,14,40,.5); }
 .booth { flex: 1; min-height: 0; width: 100%; margin: 6px 0 4px; display: flex; justify-content: center; align-items: flex-end; } /* hộp quà căn giữa (13/12) */
