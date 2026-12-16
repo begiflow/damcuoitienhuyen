@@ -16,7 +16,7 @@ export async function getStaticPaths() {
     for (const guest of guests as Guest[]) {
       const i = inv.byGuest.get(guest.guestID);
       if (!i || i.nguoiMoi !== nguoiMoi) continue;
-      const g = buildCopy(guest).veilTo.toLocaleUpperCase('vi');
+      const g = buildCopy(guest).veilTo;
       const nhom = i.nhom || 'Khác';
       const it = { id: guest.guestID, g, ten: fold(guest.ten), tenGoc: i.tenGoc, nhom, s: fold(`${g} ${i.tenGoc} ${guest.ten} ${nhom}`), done: inv.daLay.has(guest.guestID) };
       groups.set(nhom, [...(groups.get(nhom) ?? []), it]);
