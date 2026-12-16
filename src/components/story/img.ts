@@ -3,7 +3,7 @@ export const DUMP = {
   formats: ['avif', 'webp'] as Array<'avif' | 'webp'>,
   widths: [320, 480],
   sizes: '(max-width: 480px) 42vw, 160px',
-  quality: 60,
+  quality: 52, // 16/12: 6 ảnh + nền mờ, ảnh film nhiều hạt → hạ 60 → 52 cho vừa budget lazy 800KB
 };
 // Ảnh nền tràn màn (màn 1, 2, 3, 5, 6): rộng 100% màn ≤ 480px. Fallback webp cho nhẹ (mọi trình duyệt hiện nay đều đọc được).
 export const BG = {
