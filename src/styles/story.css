@@ -320,7 +320,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 @supports (width: 1cqw) {   /* máy cũ không có đơn vị cq (iOS < 16): tranh phủ kiểu cover, không pháo hoa */
   .f6 { --s: max(100cqw / 941, 100cqh / 1671); }
   .f6 .bgp, .fw { position: absolute; inset: auto; width: calc(var(--s) * 941); height: calc(var(--s) * 1871); left: calc(50% - var(--s) * 470.5); top: calc(min(0px, max(100cqh - var(--s) * 1871, 11cqh + 215px - var(--s) * 540)) - var(--up, 0px)); }
-  .f6 :is(.bgp, .fw) { --up: max(0px, 174px - 20cqh); } .f6.gq :is(.bgp, .fw) { --up: max(0px, 262px - 20cqh); } /* 15/12: đẩy tranh lên để cổng hoa nằm trên mép tờ giấy (có hộp quà thì giấy cao hơn) */
+  .f6 :is(.bgp, .fw) { --up: max(0px, min(174px - 20cqh, var(--s) * 815 - 11cqh - 235px)); } .f6.gq :is(.bgp, .fw) { --up: max(0px, min(262px - 20cqh, var(--s) * 815 - 11cqh - 235px)); } /* 15/12: đẩy tranh lên để cổng hoa nằm trên mép tờ giấy (có hộp quà thì giấy cao hơn); 16/12 khách báo chữ đè đầu chú rể (máy 390×740–800, có quà): đẩy tối đa tới khi đầu 2 bạn (y≈815 trong khung 941×1871) còn cách đáy câu lời chúc (≈ 11cqh + 219px) 16px */
   .f6 .bgp { object-fit: fill; }
   .fw { display: block; }
 }
