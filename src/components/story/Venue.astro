@@ -65,9 +65,10 @@ const opt = (a: string) => +Math.sqrt(SZ[a][1] / SZ[a][0]).toFixed(3);
         </li>
       ))}
       <!-- gợi ý trang phục: hàng cuối của lưới (15/12 designer: cách mục cuối bằng khoảng cách giữa các mục) -->
-      <li class="dc" style={`grid-row:${n + 3};--t0:${tEnd}s`} role="img" aria-label={`Gợi ý trang phục: ${dc.join(', ')}`}>
-        <p>Gợi ý trang phục</p>
+      <li class="dc" style={`grid-row:${n + 3};--t0:${tEnd}s`} role="img" aria-label={`${WEDDING.dressTitle}: ${dc.join(', ')}. ${WEDDING.dressNote}`}>
+        <p>{WEDDING.dressTitle}</p>
         <span class="dc-row">{DC.items.map(({ mau, d, vb }) => <svg viewBox={vb} aria-hidden="true"><path fill-rule="evenodd" fill={mau} d={d}></path></svg>)}</span>
+        <small>{WEDDING.dressNote}</small>
       </li>
     </ol>
   </div>
