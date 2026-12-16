@@ -5,7 +5,7 @@
 import fixtures from '../../fixtures/guests.sample.json';
 import fixtureConfig from '../../fixtures/config.sample.json';
 import fixtureInvites from '../../fixtures/gui.sample.json';
-import { isXungHo, mergePresets, PRESETS, type XungHo } from '../config/xungho';
+import { ghepTen, isXungHo, mergePresets, type XungHo } from '../config/xungho';
 import { mergeCopy } from './copy';
 
 export type Guest = {
@@ -44,8 +44,7 @@ function toGuest(row: Record<string, unknown>, i: number): Guest {
   const raw = nfc(row.xungHo).toLowerCase();
   if (raw && !isXungHo(raw)) console.warn(`[guests] xungHo "${raw}" không hợp lệ ở ${where} → dùng "ban".`);
   const xungHo: XungHo = isXungHo(raw) ? raw : 'ban';
-  const goi = PRESETS[xungHo].goi;
-  const handle = slugHandle(nfc(row.handle) || (xungHo === 'ban' ? ten : `${goi} ${ten}`)) || 'ban';
+  const handle = slugHandle(nfc(row.handle) || ghepTen(xungHo, ten)) || 'ban';
   const g = row.showGift;
   return {
     guestID,

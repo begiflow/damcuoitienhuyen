@@ -7,7 +7,7 @@
 import hwChars from '../../scripts/hw-chars.txt?raw';
 import FW from './font-widths.json';
 import { WEDDING } from '../config/wedding';
-import { isLe, PRESETS, type Preset, type XungHo } from '../config/xungho';
+import { ghepTen, isLe, PRESETS, type Preset, type XungHo } from '../config/xungho';
 
 const G = `${WEDDING.groom} & ${WEDDING.bride}`;
 
@@ -111,8 +111,8 @@ export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: 
   const p = PRESETS[xungHo], le = isLe(p);
   const v = vars(p);
   const t = (k: Key, x: Record<string, string> = {}) => fill(OVR[k]?.[p.cum] ?? T[k][le ? 1 : 0], { ...v, ...x });
-  // Gọi trong câu: bạn bè gọi tên trống, còn lại "anh Tuấn", "cô Hạnh"
-  const ai = ten ? (xungHo === 'ban' ? ten : `${p.goi} ${ten}`) : '';
+  // Gọi trong câu: bạn bè gọi tên trống, còn lại "anh Tuấn", "cô Hạnh"; ten đã có chữ gọi thì giữ nguyên
+  const ai = ghepTen(xungHo, ten);
   // Với người lớn, "người thương" thành "gia đình" (thầy Nghiêm & gia đình)
   const dc = le && diCung === 'người thương' ? 'gia đình' : diCung;
   const kem = dc ? ` & ${dc}` : '';

@@ -45,6 +45,14 @@ export const PRESETS: Record<XungHo, Preset> = {
   ongba: { goi: 'ông bà', minh: 'tụi cháu', cum: 'ongba' },
 };
 
+// Tên khách để gọi: thêm chữ gọi phía trước ("anh" + "Tuấn"), trừ bạn bè và khi cột ten đã tự ghi chữ gọi
+// ("anh Kha và chị Thọ", "bạn Cường và em Châu": 16/12 chủ thiệp muốn giữ nguyên tên như ghi, không thành "anh anh Kha…")
+export function ghepTen(xungHo: XungHo, ten: string): string {
+  if (!ten || xungHo === 'ban') return ten;
+  const dau = new Set(['bạn', 'bé', ...Object.values(PRESETS).flatMap((q) => q.goi.split(' '))]);
+  return dau.has(ten.split(' ')[0].toLowerCase()) ? ten : `${PRESETS[xungHo].goi} ${ten}`;
+}
+
 export const isXungHo = (v: unknown): v is XungHo => typeof v === 'string' && Object.hasOwn(PRESETS, v);
 
 const nfc = (v: unknown) => (v == null ? '' : String(v)).normalize('NFC').trim().replace(/\s+/g, ' ');
