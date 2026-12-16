@@ -407,7 +407,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 }
 @keyframes halo { 0%, 100% { transform: scale(.8); opacity: .45; } 50% { transform: scale(1.15); opacity: 1; } }
 /* 16/12 chủ thiệp: hiệu ứng gây chú ý cho biết hộp bấm được: nhún xong lắc qua lại (kiểu tada) rồi nghỉ */
-@keyframes g3b { 0%, 40%, 100% { translate: 0 0; scale: 1; rotate: 0deg; } 46% { scale: 1.06 .92; } 53% { translate: 0 -10px; scale: .97 1.04; } 60% { translate: 0 0; scale: 1.03 .96; } 64% { scale: 1.08; rotate: -6deg; } 70% { scale: 1.08; rotate: 6deg; } 76% { scale: 1.08; rotate: -5deg; } 82% { scale: 1.06; rotate: 4deg; } 88% { scale: 1; rotate: 0deg; } }
+@keyframes g3b { 0%, 40%, 100% { translate: 0 0; scale: 1; rotate: 0deg; } 46% { scale: 1.06 .92; } 53% { translate: 0 -10px; scale: .97 1.04; } 60% { translate: 0 0; scale: 1.03 .96; } 64% { scale: 1.05; rotate: -3.5deg; } 70% { scale: 1.05; rotate: 3.5deg; } 76% { scale: 1.05; rotate: -2.5deg; } 82% { scale: 1.03; rotate: 2deg; } 88% { scale: 1; rotate: 0deg; } }
 @keyframes g3f { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
 @keyframes g3tw { 0%, 100% { opacity: .3; scale: .7; } 50% { opacity: 1; scale: 1; } }
 @keyframes wig { 0%, 78%, 100% { transform: rotate(0); } 84% { transform: rotate(-10deg); } 90% { transform: rotate(9deg); } 95% { transform: rotate(-4deg); } }
