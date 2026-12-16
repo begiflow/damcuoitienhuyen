@@ -325,7 +325,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
   .f6 .bgp { object-fit: fill; }
   .fw { display: block; }
   /* 16/12 chủ thiệp: máy thấp (< 860px cao) hộp quà ở giữa luôn đè váy cô dâu → đặt hộp lên bàn tiệc bên trái (mặt bàn y≈1150, tâm x≈210 trong khung tranh 941×1871), cùng công thức đặt tranh */
-  @container (max-height: 859px) { .f6p .booth { position: absolute; width: auto; margin: 0; left: calc(50% - var(--s) * 260.5); bottom: calc(100cqh - var(--s) * 1158 - min(0px, max(100cqh - var(--s) * 1871, 11cqh + 215px - var(--s) * 540)) + var(--up, 0px)); transform: translateX(-50%); } .f6 .f6p .gbox, .f6 .f6p .g3 { width: 68px; } .f6p .g3 { filter: drop-shadow(0 1px 2px rgb(0 0 0 / .3)); } }
+  @container (max-height: 859px) { .f6p .booth { position: absolute; width: auto; margin: 0; left: calc(50% - var(--s) * 260.5); bottom: calc(100cqh - var(--s) * 1158 - min(0px, max(100cqh - var(--s) * 1871, 11cqh + 215px - var(--s) * 540)) + var(--up, 0px)); transform: translateX(-50%); } .f6 .f6p .gbox, .f6 .f6p .g3 { width: 68px; } .f6p .gbox::before, .f6p .g3-m { display: none; } .f6p .g3 { filter: drop-shadow(0 1px 2px rgb(0 0 0 / .3)); } }
 }
 .fw div { position: absolute; inset: 0; }
 .fw i { position: absolute; mix-blend-mode: screen; }
@@ -406,7 +406,8 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
   .js .scr.in .g3-s { animation: g3tw 2.4s ease-in-out var(--w0, 0s) infinite; transform-box: fill-box; transform-origin: center; } .js .scr.in .g3-s.s2 { animation-delay: calc(var(--w0, 0s) + .8s); } .js .scr.in .g3-s.s3 { animation-delay: calc(var(--w0, 0s) + 1.6s); }
 }
 @keyframes halo { 0%, 100% { transform: scale(.8); opacity: .45; } 50% { transform: scale(1.15); opacity: 1; } }
-@keyframes g3b { 0%, 55%, 100% { translate: 0 0; scale: 1; } 64% { translate: 0 0; scale: 1.06 .92; } 74% { translate: 0 -10px; scale: .97 1.04; } 84% { translate: 0 0; scale: 1.03 .96; } 92% { scale: 1; } }
+/* 16/12 chủ thiệp: hiệu ứng gây chú ý cho biết hộp bấm được: nhún xong lắc qua lại (kiểu tada) rồi nghỉ */
+@keyframes g3b { 0%, 40%, 100% { translate: 0 0; scale: 1; rotate: 0deg; } 46% { scale: 1.06 .92; } 53% { translate: 0 -10px; scale: .97 1.04; } 60% { translate: 0 0; scale: 1.03 .96; } 64% { scale: 1.08; rotate: -6deg; } 70% { scale: 1.08; rotate: 6deg; } 76% { scale: 1.08; rotate: -5deg; } 82% { scale: 1.06; rotate: 4deg; } 88% { scale: 1; rotate: 0deg; } }
 @keyframes g3f { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
 @keyframes g3tw { 0%, 100% { opacity: .3; scale: .7; } 50% { opacity: 1; scale: 1; } }
 @keyframes wig { 0%, 78%, 100% { transform: rotate(0); } 84% { transform: rotate(-10deg); } 90% { transform: rotate(9deg); } 95% { transform: rotate(-4deg); } }
