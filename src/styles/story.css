@@ -558,3 +558,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .f6p .acts { margin-top: 12px; }
 .f6 .f6p .btn { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(78,58,122,.25); }
 .f6p .fam { color: var(--muted); } .f6p .fam a { color: var(--accent); }
+/* 16/12 chủ thiệp: khách có quà → 2 nút gọn lại (thấp + hẹp + chữ nhỏ), hộp quà vẫn ở giữa phía trên */
+.f6.gq .f6p .acts { gap: 8px; margin-top: 8px; }
+.f6.gq .f6p .acts .btn { flex: 0 1 auto; min-height: 38px; padding: 0 14px; gap: 6px; font-size: 13px; letter-spacing: .03em; border-radius: 10px; }
+.f6.gq .f6p .acts .btn svg { width: 14px; height: 14px; }
