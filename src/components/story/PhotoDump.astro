@@ -4,6 +4,7 @@ import p1 from '../../assets/photos/04-dump-1.jpg';
 import p2 from '../../assets/photos/04-dump-2.jpg';
 import p3 from '../../assets/photos/04-dump-3.jpg';
 import vid from '../../assets/photos/04-video.jpg';
+import nen from '../../assets/photos/04-dump-bg.jpg'; // 16/12 chủ thiệp: ảnh nền mờ (làm mờ sẵn bằng PIL, 720px, Gaussian 2.5) thay nền giấy
 import { WEDDING } from '../../config/wedding';
 import type { Copy } from '../../lib/copy';
 import Screen from './Screen.astro';
@@ -26,6 +27,7 @@ const big = cells.filter((x) => !x.film).map((x) => x.p); // ảnh mở lớn, t
 const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
 ---
 <Screen i={i} total={total} label="Ảnh cưới" class="dump">
+  <Picture slot="deco" src={nen} formats={['avif', 'webp']} widths={[360, 540]} sizes="100vw" alt="" class="dbg" loading="lazy" />
   <div class="grow"></div>
   <div class="mosaic">
     {[0, 2].map((c0) => (
