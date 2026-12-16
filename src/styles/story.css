@@ -325,7 +325,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
   .f6 .bgp { object-fit: fill; }
   .fw { display: block; }
   /* 16/12 chủ thiệp: máy thấp (< 860px cao) hộp quà ở giữa luôn đè váy cô dâu → đặt hộp lên bàn tiệc bên trái (mặt bàn y≈1150, tâm x≈210 trong khung tranh 941×1871), cùng công thức đặt tranh */
-  @container (max-height: 859px) { .f6p .booth { position: absolute; width: auto; margin: 0; left: calc(50% - var(--s) * 260.5); bottom: calc(100cqh - var(--s) * 1192 - min(0px, max(100cqh - var(--s) * 1871, 11cqh + 215px - var(--s) * 540)) + var(--up, 0px)); transform: translateX(-50%); } .f6p .gbox, .f6p .g3 { width: 74px; } }
+  @container (max-height: 859px) { .f6p .booth { position: absolute; width: auto; margin: 0; left: calc(50% - var(--s) * 260.5); bottom: calc(100cqh - var(--s) * 1158 - min(0px, max(100cqh - var(--s) * 1871, 11cqh + 215px - var(--s) * 540)) + var(--up, 0px)); transform: translateX(-50%); } .f6p .gbox, .f6p .g3 { width: 74px; } .f6p .g3 { filter: drop-shadow(0 1px 2px rgb(0 0 0 / .3)); } }
 }
 .fw div { position: absolute; inset: 0; }
 .fw i { position: absolute; mix-blend-mode: screen; }
