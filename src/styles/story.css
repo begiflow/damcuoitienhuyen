@@ -129,10 +129,6 @@ img { display: block; }
    trên máy yếu). Chỗ ảnh tối nhất nền giấy chỉ còn ~L 0.36 → chữ phụ + giờ (tím) gốc chỉ 3.5–3.7:1; đậm hơn riêng màn này
    cho đạt ≥ 4.5:1 (đo trên ảnh thật bằng review/contrast3.js) */
 #hoi-am .sheet { --muted: #36303f; --accent: #3d2b66; background: rgb(246 243 250 / .65); }
-/* 16/12 chữ đè bó hoa (máy 390×740–930): hạ ảnh xuống để bó hoa (đỉnh ≈ 15.6% cao ảnh, phía phải) nằm dưới dòng giữa của câu; khoảng trời phía trên là màu trời của mép ảnh + mép ảnh mờ dần. Máy thấp (≤ 720px) giữ nguyên: hạ thêm thì đầu 2 bạn chui dưới tờ giấy */
-#hoi-am { background: linear-gradient(90deg, rgb(130 147 180), rgb(105 128 168)); }
-#hoi-am .bgp { --dn: max(0px, 192px - 15.6cqh); transform: translateY(var(--dn)); -webkit-mask-image: linear-gradient(transparent, #000 56px); mask-image: linear-gradient(transparent, #000 56px); }
-@container (max-height: 720px) { #hoi-am .bgp { --dn: 0px; -webkit-mask-image: none; mask-image: none; } }
 #hoi-am ::placeholder { color: #4d4659; } /* gợi ý ô nhắn: #7a728a gốc mờ quá trên giấy trong */
 .sheet .grow { flex: 0 1 18px; }
 /* nét vẽ tay & nhãn nằm trên ảnh: nét trắng như bút vẽ của story, bóng nhẹ cho ảnh sáng */
