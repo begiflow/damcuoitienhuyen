@@ -558,3 +558,17 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .f6p .acts { margin-top: 12px; }
 .f6 .f6p .btn { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(78,58,122,.25); }
 .f6p .fam { color: var(--muted); } .f6p .fam a { color: var(--accent); }
+/* 16/12 chủ thiệp: hộp quà nằm giữa 2 nút (cùng 1 hàng), 2 nút gọn lại; không còn đè váy cô dâu ở máy cỡ trung */
+@supports selector(:popover-open) {
+  .f6.gq .f6p { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; column-gap: 8px; padding-left: 14px; padding-right: 14px; }
+  .f6.gq .f6p .acts { display: contents; }
+  .f6.gq .f6p .booth { grid-column: 2; grid-row: 1; margin: 0; width: auto; }
+  .f6.gq .f6p .cal { grid-column: 1; grid-row: 1; }
+  .f6.gq .f6p .acts > .btn:not(.cal) { grid-column: 3; grid-row: 1; }
+  .f6.gq .f6p .btn { max-width: none; min-height: 44px; padding: 0 8px; gap: 6px; font-size: 13px; letter-spacing: .02em; margin-bottom: 26px; }
+  .f6.gq .f6p .gbox, .f6.gq .f6p .g3 { width: 84px; }
+  .f6.gq .f6p .glbl { white-space: nowrap; letter-spacing: .08em; }
+  .f6.gq .f6p { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .f6.gq :is(.bgp, .fw) { --up: max(0px, min(174px - 20cqh, var(--s) * 815 - 11cqh - 235px)); } /* hộp quà nằm cùng hàng nút: không cần đẩy tranh lên thêm */
+}
+@container (max-width: 380px) { .f6.gq .f6p .btn svg { display: none; } .f6.gq .f6p .btn { font-size: 12.5px; } }
