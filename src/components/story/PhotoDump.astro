@@ -25,10 +25,10 @@ const yt = phimCuoi ? `https://www.youtube-nocookie.com/embed/${phimCuoi}?autopl
 // pos = object-position để ô vuông / ngang cắt đúng chủ thể. Ô phim (khi có phimCuoi) là ô giữa trên.
 // f = bộ lọc riêng từng ảnh nhỏ (16/12 chủ thiệp: đồng điệu tone): đo độ sáng/tương phản/độ bão hoà/ấm lạnh từng ảnh rồi kéo về cùng mức (sáng ~140, bão hoà vừa, hơi ấm)
 const cells: { p: typeof p2; film?: boolean; r: [number, number, number, number]; pos?: string; z?: number; fit?: boolean; f?: string }[] = [
-  { p: p2, r: [58, 111, 221, 278], f: 'brightness(1.15) contrast(.92) saturate(.7)' },                             // trái trên: cổng cây
+  { p: p1, r: [58, 111, 221, 278], pos: '50% 55%', f: 'brightness(.97)' },      // trái trên: chú rể áo jean đi sau lưng (16/12 đổi chỗ với cổng cây)
   { p: p7, r: [0, 415, 279, 350], pos: '50% 50%', f: 'brightness(1.25) contrast(.85) saturate(.62)' },             // trái dưới (to nhất): chú rể vén voan cô dâu (ảnh ngang, cắt 2 mép)
   { p: vid, film: !!yt, r: [298, 0, 281, 278], pos: '50% 42%', f: 'brightness(1.1) contrast(.93) saturate(.8)' }, // giữa trên (gần vuông): chú rể dắt tay cô dâu
-  { p: p1, r: [298, 296, 221, 304], pos: '50% 55%', f: 'brightness(.97)' },            // giữa: chú rể áo jean đi sau lưng (16/12 thay ảnh cầm voan)
+  { p: p2, r: [298, 296, 221, 304], f: 'brightness(1.15) contrast(.92) saturate(.7)' }, // giữa: cô dâu chú rể đối diện dưới vòm cây
   { p: p5, r: [298, 618, 221, 204], pos: '50% 30%', z: 1.06, f: 'brightness(.92) contrast(1.12) sepia(.12)' }, // giữa dưới (hơi ngang): cô dâu hoa đỏ, cắt ngang + phóng 1.06 cho mặt bằng mặt chú rể ô phải (16/12)
   { p: p6, r: [538, 415, 203, 294], pos: '50% 35%', f: 'brightness(.97) contrast(1.03) sepia(.15)' },            // phải: chú rể vest trắng
 ];
