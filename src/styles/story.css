@@ -203,9 +203,8 @@ img { display: block; }
 .dc { gap: 4px; } /* 14/12: đáy cách mép dưới bằng tiêu đề "Lịch trình" cách mép trên (đối xứng), timeline co lại cho vừa */ /* tách khỏi danh sách như tiêu đề ở đầu thẻ */
 .dc p { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.2; color: var(--ink); } /* 15/12 review: cùng kiểu tên mục, thành mục cuối của hành trình */
 .tm li.dc::before { content: ''; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--ink); opacity: .55; } /* chấm cuối đường cong */
-.dc-row { display: flex; gap: 10px; }
-.dc small { margin-top: 2px; font-size: 15px; font-weight: 500; line-height: 1.2; color: var(--muted); } /* 16/12: dòng "Không bắt buộc" dưới hàng áo */
-.dc-row svg { display: block; height: var(--dch, 38px); width: auto; }
+.dc-row { display: flex; gap: 10px; margin-top: 4px; }
+.dc-row i { width: var(--dch, 26px); height: var(--dch, 26px); border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1); } /* 16/12: chấm màu thay hình áo */
 .tm { --ih: clamp(24px, 24px + (100cqh - 640px) / 16, 36px); /* 15/12 chủ thiệp: hình nhỏ theo chữ */ position: relative; flex: 1 1 auto; min-height: 0; width: 100%; margin: 0; padding: 4px 0 10px; list-style: none; display: grid; grid-template-rows: .4fr repeat(5, 1fr) .5fr 1.3fr; padding-bottom: 0; } /* 15/12 chủ thiệp: 5 mục căng đều phần trên, 1/4 dưới (.5 hàng nối + 1.3 hàng trang phục) */ /* hàng đầu trống: đoạn cong chéo vào như mẫu */
 .tm-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; color: var(--ink); opacity: .45; }
 .tm li { grid-column: 1; position: relative; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 1px; width: 62%; text-align: center; }
@@ -216,7 +215,7 @@ img { display: block; }
 .tm .what { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; text-wrap: balance; color: var(--ink); }
 .tm time { display: block; margin-top: 2px; font-size: 17px; font-weight: 700; color: var(--ink); /* 15/12 chủ thiệp: cùng màu + cỡ với tên mục (trước nâu #6b4c31 18px); */ line-height: 1.2; font-variant-numeric: lining-nums; letter-spacing: .1em; } /* 15/12 review: giờ giãn chữ số thêm ~2px cho nổi mà vẫn cùng màu, cùng cỡ */
 @container (max-width: 370px) { .tm-line { left: 8.3%; width: 83.4%; } } /* 15/12 review: máy hẹp thu biên độ cong 74/26 → 70/30, khỏi sát chữ */
-@container (max-height: 660px) { .tm-h { font-size: 36px; } .dc { --dch: 26px; } .tm-card { padding-bottom: 56px; } .dc p { font-size: 16px; } .tm .what { font-size: 16px; } .tm time { font-size: 16px; } }
+@container (max-height: 660px) { .tm-h { font-size: 36px; } .dc { --dch: 22px; } .tm-card { padding-bottom: 56px; } .dc p { font-size: 16px; } .tm .what { font-size: 16px; } .tm time { font-size: 16px; } }
 
 /* ---------- màn 4: ảnh ---------- */
 .grid { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; width: 100%; max-width: 330px; }

@@ -8,7 +8,7 @@ import DC from './dresscode.json';
 interface Props { total: number }
 const { total } = Astro.props;
 const items = WEDDING.schedule;
-// gợi ý trang phục: 6 hình áo/đầm dò lại từ ảnh mẫu chủ thiệp gửi 13/12 (giữ nguyên dáng + màu), mỗi hình 1 path tô đặc
+// gợi ý tông màu trang phục: 6 chấm màu lấy từ dresscode.json (16/12: hình áo vest đen làm khách tưởng bắt mặc vest)
 const dc = WEDDING.dressCode;
 const n = items.length;
 // hình từng mục: ảnh nhỏ cắt từ ảnh lịch trình chủ thiệp gửi (13/12), giữ màu gốc; nền trong suốt (trắng → alpha, 13/12: multiply lộ viền trắng khi đang chạy hiệu ứng).
@@ -65,10 +65,9 @@ const opt = (a: string) => +Math.sqrt(SZ[a][1] / SZ[a][0]).toFixed(3);
         </li>
       ))}
       <!-- gợi ý trang phục: hàng cuối của lưới (15/12 designer: cách mục cuối bằng khoảng cách giữa các mục) -->
-      <li class="dc" style={`grid-row:${n + 3};--t0:${tEnd}s`} role="img" aria-label={`${WEDDING.dressTitle}: ${dc.join(', ')}. ${WEDDING.dressNote}`}>
+      <li class="dc" style={`grid-row:${n + 3};--t0:${tEnd}s`} role="img" aria-label={`${WEDDING.dressTitle}: ${dc.join(', ')}`}>
         <p>{WEDDING.dressTitle}</p>
-        <span class="dc-row">{DC.items.map(({ mau, d, vb }) => <svg viewBox={vb} aria-hidden="true"><path fill-rule="evenodd" fill={mau} d={d}></path></svg>)}</span>
-        <small>{WEDDING.dressNote}</small>
+        <span class="dc-row">{DC.items.map(({ mau }) => <i style={`background:${mau}`}></i>)}</span>
       </li>
     </ol>
   </div>
