@@ -237,7 +237,7 @@ img { display: block; }
 /* 15/12 màn ảnh cưới y chang mẫu chủ thiệp (đo trên ảnh mẫu, đơn vị u = bề ngang ảnh nhỏ): 2 cột ôm sát khe giữa, mép ngoài so le;
    trái trên 1u (2:3), trái dưới 1.155u (454:589), phải trên 1.122u (2:3, cao nhất), phải dưới 1u (2:3); cột trái hạ .455u; khe giữa 2 cột .082u, khe trên dưới .072u (gấp đôi mẫu 16px / 14px khi u = 393px, chủ thiệp 15/12).
    Cả khối cao 3.527u = 55% màn (chủ thiệp: 50% nhỏ, 60% to), rộng 2.359u; không khung/băng keo/nghiêng */
-.mosaic { --w: min(420px, 69cqw, 58cqh * 741 / 822); position: relative; width: var(--w); aspect-ratio: 741 / 822; margin: 0 auto; } /* 16/12 bố cục 3 cột theo mẫu PREWEDDING: khối 741×822, mỗi ô đặt bằng % (PhotoDump.astro); rộng 69% màn như mẫu (lề 2 bên ~15%) */
+.mosaic { --w: min(462px, 75.9cqw, 63.8cqh * 741 / 822); position: relative; width: var(--w); aspect-ratio: 741 / 822; margin: 0 auto; } /* 16/12 bố cục 3 cột theo mẫu PREWEDDING: khối 741×822, mỗi ô đặt bằng % (PhotoDump.astro); 16/12 phóng 10%: rộng 75.9% màn */
 :is(.mph, .lb) img { filter: saturate(.82) contrast(.94) brightness(1.03); } /* 15/12 chủ thiệp (phương án B): ảnh film rực quá trên nền pastel → dịu nhẹ */
 .mph { position: absolute; display: block; padding: 0; border: 0; background: #e9e4dc; overflow: hidden; pointer-events: auto; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
 .mph :is(picture, img) { display: block; width: 100%; height: 100%; object-fit: var(--fit, cover); object-position: var(--pos, 50% 50%); }
