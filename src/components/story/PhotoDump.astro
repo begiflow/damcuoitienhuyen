@@ -23,16 +23,16 @@ const yt = phimCuoi ? `https://www.youtube-nocookie.com/embed/${phimCuoi}?autopl
 // 16/12 bố cục 3 cột theo mẫu chủ thiệp (PREWEDDING shoot): trái 2 ô, giữa 3 ô, phải 1 ô; toạ độ đo trên ảnh mẫu (khối 741×822),
 // đổi ra % của khối: x y w h. Ảnh studio 04-dump-4..7.
 // pos = object-position để ô vuông / ngang cắt đúng chủ thể. Ô phim (khi có phimCuoi) là ô giữa trên.
-const cells: { p: typeof p2; film?: boolean; r: [number, number, number, number]; pos?: string; z?: number }[] = [
+const cells: { p: typeof p2; film?: boolean; r: [number, number, number, number]; pos?: string; z?: number; fit?: boolean }[] = [
   { p: p2, r: [58, 111, 221, 278] },                             // trái trên: cổng cây
-  { p: p6, r: [0, 415, 279, 350], pos: '50% 38%' },             // trái dưới (to nhất): chú rể vest trắng (16/12 đổi chỗ với cô dâu)
+  { p: p7, r: [0, 415, 279, 350], pos: '50% 50%' },             // trái dưới (to nhất): chú rể vén voan cô dâu (ảnh ngang, cắt 2 mép)
   { p: vid, film: !!yt, r: [298, 0, 281, 278], pos: '50% 42%' }, // giữa trên (gần vuông): chú rể dắt tay cô dâu
   { p: p1, r: [298, 296, 221, 304], pos: '50% 55%' },            // giữa: chú rể áo jean đi sau lưng (16/12 thay ảnh cầm voan)
-  { p: p7, r: [298, 618, 221, 204], pos: '56% 50%' },            // giữa dưới (hơi ngang): ảnh ngang vén voan
-  { p: p5, r: [538, 415, 203, 294] },                          // phải: cô dâu hoa đỏ, khung 2:3 đúng tỉ lệ ảnh nên không cắt
+  { p: p5, r: [298, 618, 221, 204], fit: true },               // giữa dưới (hơi ngang): cô dâu hoa đỏ, không cắt (contain, nền ô cùng màu nền ảnh)
+  { p: p6, r: [538, 415, 203, 294], pos: '50% 35%' },            // phải: chú rể vest trắng
 ];
 const pc = (v: number, t: number) => `${+(v / t * 100).toFixed(2)}%`;
-const st = (x: { r: number[]; pos?: string; z?: number }) => `left:${pc(x.r[0], 741)};top:${pc(x.r[1], 822)};width:${pc(x.r[2], 741)};height:${pc(x.r[3], 822)}` + (x.pos ? `;--pos:${x.pos}` : '') + (x.z ? `;--z:${x.z}` : '');
+const st = (x: { r: number[]; pos?: string; z?: number; fit?: boolean }) => `left:${pc(x.r[0], 741)};top:${pc(x.r[1], 822)};width:${pc(x.r[2], 741)};height:${pc(x.r[3], 822)}` + (x.pos ? `;--pos:${x.pos}` : '') + (x.z ? `;--z:${x.z}` : '') + (x.fit ? ';--fit:contain;background:#d6d3de' : '');
 const big = cells.filter((x) => !x.film).map((x) => x.p); // ảnh mở lớn, theo thứ tự ô (bỏ ô phim)
 const alt = `Ảnh cưới ${WEDDING.groom} và ${WEDDING.bride}`;
 ---
