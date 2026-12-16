@@ -242,7 +242,7 @@ img { display: block; }
 :is(.mph, .lb) img { filter: saturate(.82) contrast(.94) brightness(1.03); } /* 15/12 chủ thiệp (phương án B): ảnh film rực quá trên nền pastel → dịu nhẹ */
 .mph { position: absolute; display: block; padding: 0; border: 0; background: #e9e4dc; overflow: hidden; pointer-events: auto; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
 .mph :is(picture, img) { display: block; width: 100%; height: 100%; object-fit: var(--fit, cover); object-position: var(--pos, 50% 50%); }
-.mph img { scale: var(--z, 1); transform-origin: var(--pos, 50% 50%); } /* --z: phóng ảnh trong ô để bớt nền (ảnh lớn không phóng) */
+.mph img { scale: var(--z, 1); transform-origin: var(--pos, 50% 50%); filter: var(--f, brightness(1)) sepia(.06); } /* --f: chỉnh tone riêng từng ảnh nhỏ cho đồng điệu (16/12) */ /* --z: phóng ảnh trong ô để bớt nền (ảnh lớn không phóng) */
 .mph .play { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgb(255 255 255 / .85); display: grid; place-items: center; }
 /* ảnh cưới xem lớn (27/11): ảnh nhỏ là nút → popover ảnh lớn nền tối; bấm bất kỳ đâu (cả ảnh) là đóng; thanh story dừng khi xem */
 .grid .zoom { width: 100%; border: 0; font: inherit; text-align: inherit; cursor: zoom-in; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
