@@ -562,3 +562,4 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .f6.gq .f6p .acts { gap: 8px; margin-top: 8px; }
 .f6.gq .f6p .acts .btn { flex: 0 1 auto; min-height: 38px; padding: 0 14px; gap: 6px; font-size: 13px; letter-spacing: .03em; border-radius: 10px; }
 .f6.gq .f6p .acts .btn svg { width: 14px; height: 14px; }
+.f6p .glbl { display: none; } /* 16/12 chủ thiệp: bỏ chữ MỪNG CƯỚI dưới hộp quà (hộp thấp xuống, bớt đè váy cô dâu); nút vẫn có aria-label */
