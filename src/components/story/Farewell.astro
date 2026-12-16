@@ -54,7 +54,7 @@ const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
   <!-- 15/12: tờ giấy xé mép (kiểu xé thô) ở dưới, chứa hộp quà + 2 nút + dòng liên hệ; tranh làm dịu tông pastel cho hợp màn 2–3 -->
   <div class="f6p">
   {showGift && (
-    <div class="booth" style={`--w0:${w0}s`}><button class="gbox" type="button" popovertarget="qua" aria-label={c.giftLabel}><GiftBox /><span class="glbl" aria-hidden="true">Mừng cưới</span></button></div>
+    <div class="booth" style={`--w0:${w0}s`}><button class="gbox" type="button" popovertarget="qua" aria-label={c.giftLabel}><GiftBox /></button></div>
   )}
   <!-- 2 nút dẫn ra ngoài (app Lịch, bản đồ) đặt ở màn cuối, sau hồi âm: khách không rời thiệp trước khi hồi âm (27/11) -->
   <div class="acts">

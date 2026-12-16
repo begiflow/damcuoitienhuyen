@@ -354,7 +354,6 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .f6 .kicker { opacity: .8; }
 .bye { margin: 10px 0 0; font-size: clamp(25px, 7.6vw, 31px); /* 15/12 chủ thiệp: nhỏ lại (trước clamp(30px, 9.2vw, 38px)) */ font-weight: 700; line-height: 1.15; color: #fff; }
 .bye .bd { font-size: .78em; } /* 14/12: giờ trước ngày, dòng 2 nhỏ hơn để vừa 1 dòng */
-.glbl { position: relative; display: block; margin-top: 2px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgba(20,14,40,.8); } /* nhãn để khách biết hộp quà bấm được */
 .bye-note span { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
   .js .scr.f6:not(.in) .bye-note span { opacity: 0; }
@@ -553,7 +552,6 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .f6p::after { background: var(--paper); }
 .f6p::before, .f6p::after { display: none; } /* 15/12 chủ thiệp: bỏ tờ giấy, tranh tràn hết màn (phương án A) */
 .f6p .booth { flex: none; margin: -30px 0 0; }
-.f6p .glbl { color: var(--muted); text-shadow: 0 0 4px #fff, 0 0 10px rgb(255 255 255 / .9); } /* nằm thẳng trên cỏ: quầng trắng cho dễ đọc */
 .f6p .gbox, .f6p .g3 { width: 100px; }
 .f6p .acts { margin-top: 12px; }
 .f6 .f6p .btn { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(78,58,122,.25); }
