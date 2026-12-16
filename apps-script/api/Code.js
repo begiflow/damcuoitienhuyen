@@ -69,7 +69,8 @@ function doPost(e) {
     var val = attending ? 'co' : 'khong';
     var n = attending ? Math.min(6, Math.max(1, Math.floor(Number(b.soNguoi)) || 1)) : 0;
     var note = safe_(String(b.ghiChu || '').slice(0, 300));
-    log_('RSVP', ['ts', 'guestID', 'attending', 'soNguoi', 'ghiChu'], [new Date(), id, val, n, note]);
+    // 16/12 chủ thiệp: cột cuối tenGoc (tên gốc ở tab Guests) để nhìn tab RSVP biết ngay khách nào
+    log_('RSVP', ['ts', 'guestID', 'attending', 'soNguoi', 'ghiChu', 'tenGoc'], [new Date(), id, val, n, note, getIf_(g, row, 'tenGoc') || getIf_(g, row, 'ten')]);
     var prev = getIf_(g, row, 'rsvp');
     setIf_(g, row, 'rsvp', val);
     setIf_(g, row, 'soNguoi', n);
@@ -113,6 +114,7 @@ function log_(name, head, row) {
   var b = book_();
   var sh = b.getSheetByName(name) || b.insertSheet(name);
   if (sh.getLastRow() === 0) sh.appendRow(head);
+  else if (sh.getLastColumn() < head.length) sh.getRange(1, 1, 1, head.length).setValues([head]); // tab cũ thiếu cột mới (vd. tenGoc) thì thêm tiêu đề
   sh.appendRow(row);
 }
 

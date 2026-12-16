@@ -205,14 +205,29 @@ function rebuild() {
  * Tab "TongHopHoiAm" (12/12, khác tab TongHop đếm khách dự kiến): chỉ công thức, tự tính từ tab Guests (cột rsvp, soNguoi, ghiChu do API ghi) + tab Views (lượt xem).
  * Chạy lại lúc nào cũng được: chỉ xoá và viết lại tab này. Thiếu cột rsvp/soNguoi/ghiChu ở Guests thì thêm vào cuối hàng tiêu đề.
  */
+// 16/12 chủ thiệp: tab RSVP có cột cuối tenGoc. Hồi âm mới do API ghi sẵn; dòng cũ (trước khi có cột) điền giá trị từ tab Guests theo guestID
+function rsvpTenGoc_(b, g, head) {
+  var sh = b.getSheetByName('RSVP');
+  if (sh.getLastRow() < 1) return;
+  sh.getRange(1, 6).setValue('tenGoc');
+  if (sh.getLastRow() < 2) return;
+  var gi = head.indexOf('guestID'), ti = head.indexOf('tenGoc') >= 0 ? head.indexOf('tenGoc') : head.indexOf('ten');
+  var ten = {};
+  g.getDataRange().getValues().slice(1).forEach(function (r) { ten[String(r[gi]).trim()] = r[ti]; });
+  var rg = sh.getRange(2, 2, sh.getLastRow() - 1, 5).getValues();
+  var out = rg.map(function (r) { return [r[4] !== '' ? r[4] : (ten[String(r[0]).trim()] || '')]; });
+  sh.getRange(2, 6, out.length, 1).setValues(out);
+}
+
 function tongHop() {
   var b = SpreadsheetApp.getActive();
-  [['RSVP', ['ts', 'guestID', 'attending', 'soNguoi', 'ghiChu']], ['Views', ['ts', 'guestID']]].forEach(function (t) {
+  [['RSVP', ['ts', 'guestID', 'attending', 'soNguoi', 'ghiChu', 'tenGoc']], ['Views', ['ts', 'guestID']]].forEach(function (t) {
     var sh = b.getSheetByName(t[0]) || b.insertSheet(t[0]);
     if (sh.getLastRow() === 0) sh.appendRow(t[1]);
   });
   var g = b.getSheetByName('Guests');
   var head = g.getRange(1, 1, 1, g.getLastColumn()).getValues()[0].map(String);
+  rsvpTenGoc_(b, g, head);
   ['rsvp', 'soNguoi', 'ghiChu'].forEach(function (k) {
     if (head.indexOf(k) < 0) { head.push(k); g.getRange(1, head.length).setValue(k); }
   });
