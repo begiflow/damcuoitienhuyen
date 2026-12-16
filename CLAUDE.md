@@ -94,7 +94,7 @@ type Guest = {
   xungHo: XungHo;       // trống/không hợp lệ → 'ban' (khách người lớn mà trống xưng hô sẽ thành "bạn": dùng menu Đoán xưng hô)
   diCung: string;       // "" | "người thương" | "gia đình" (preset lễ: "người thương" hiện thành "gia đình")
   handle?: string;      // trống → tự sinh từ goi + ten ("anh.tuan"), ≤ 22 ký tự
-  showGift: boolean;    // admin tự điền khi Cập nhật khách theo Trạng thái tab gốc (13/12): Có thể đi / Không đi → true, Chắc chắn đi → false, trống → giữ ô
+  showGift: boolean;    // admin tự điền khi Cập nhật khách theo Trạng thái tab gốc (13/12): Có thể đi / Không đi → true, Chắc chắn đi → false, trống → giữ ô; 16/12: khách của Cô Dâu luôn true (QUA_HET trong admin)
 };
 ```
 Tab `Config` (key/giá trị) → `config: { sdtHoTro, phimCuoi }`. `sdtHoTro` chuẩn hoá về `0xxxxxxxxx`, chỉ còn dùng trong câu lỗi hồi âm lần 2 (`c.retry2`; dòng "Lạc đường?" ở màn cuối đã bỏ 15/12). `phimCuoi` (4/12): dán nguyên link YouTube, build tách ra ID 11 ký tự (sai dạng → build lỗi); trống thì ô ảnh thứ 3 ở màn ảnh cưới chỉ để xem ảnh lớn; có phim thì ô đó mở phim **nổi trong thiệp** (popover `#phim`, 4/12: đo trình phát YouTube ~1MB nén, 15 request, chỉ tải khi bấm; nhạc nền tạm dừng, thanh story dừng). Thêm key mới phải thêm vào `CONFIG_KEYS` (apps-script/api) rồi deploy lại Apps Script. Không hardcode số điện thoại trong code.

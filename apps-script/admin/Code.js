@@ -219,24 +219,29 @@ function tongHop() {
   var col = function (k) { var c = letter_(head.indexOf(k) + 1); return 'Guests!' + c + '2:' + c; };
   var id = col('guestID'), r = col('rsvp'), n = col('soNguoi'), m = col('ghiChu');
   var ten = col(head.indexOf('tenGoc') >= 0 ? 'tenGoc' : 'ten');
-  var xem = 'COUNTIF(Views!B2:B,' + id + ')';
   var sh = b.getSheetByName('TongHopHoiAm') || b.insertSheet('TongHopHoiAm');
   sh.clear();
-  sh.getRange(1, 1, 7, 2).setValues([
-    ['Tổng hợp hồi âm (tự tính từ tab Guests + Views, đừng sửa tay)', ''],
-    ['', ''],
-    ['Khách có link', '=COUNTIF(' + id + ',"?*")'],
-    ['Sẽ tới', '=COUNTIF(' + r + ',"co")'],
-    ['Tổng số người sẽ tới', '=SUMIF(' + r + ',"co",' + n + ')'],
-    ['Không tới', '=COUNTIF(' + r + ',"khong")'],
-    ['Chưa hồi âm', '=COUNTIFS(' + id + ',"?*",' + r + ',"")'],
+  // 16/12: Sheet để vùng Việt Nam (số 32,4) thì công thức dùng dấu ; chứ không phải dấu , → viết bằng dấu , ra #ERROR!.
+  // Thử 1 công thức nhỏ để biết Sheet nhận dấu nào; không dùng mảng {a,b} (dấu tách cột cũng đổi theo vùng).
+  sh.getRange('Z1').setFormula('=SUM(1,2)');
+  SpreadsheetApp.flush();
+  var S = sh.getRange('Z1').getDisplayValue() === '3' ? ',' : ';';
+  sh.getRange('Z1').clear();
+  var f = function () { return '=' + [].slice.call(arguments).join(''); };
+  var xem = 'COUNTIF(Views!B2:B' + S + id + ')';
+  sh.getRange(1, 1, 7, 1).setValues([['Tổng hợp hồi âm (tự tính từ tab Guests + Views, đừng sửa tay)'], [''], ['Khách có link'], ['Sẽ tới'], ['Tổng số người sẽ tới'], ['Không tới'], ['Chưa hồi âm']]);
+  sh.getRange(3, 2, 5, 1).setFormulas([
+    [f('COUNTIF(', id, S, '"?*")')],
+    [f('COUNTIF(', r, S, '"co")')],
+    [f('SUMIF(', r, S, '"co"', S, n, ')')],
+    [f('COUNTIF(', r, S, '"khong")')],
+    [f('COUNTIFS(', id, S, '"?*"', S, r, S, '"")')],
   ]);
-  sh.getRange(9, 1, 2, 5).setValues([
-    ['Đã xem thiệp, chưa hồi âm (nên nhắc)', '', 'Chưa mở thiệp', '', 'Lời nhắn của khách'],
-    ['=IFERROR(FILTER(' + ten + ',' + id + '<>"",' + r + '="",' + xem + '>0),"Không có")', '',
-     '=IFERROR(FILTER(' + ten + ',' + id + '<>"",' + r + '="",' + xem + '=0),"Không có")', '',
-     '=IFERROR(FILTER({' + ten + ',' + m + '},' + m + '<>""),"Chưa có")'],
-  ]);
+  sh.getRange(9, 1, 1, 5).setValues([['Đã xem thiệp, chưa hồi âm (nên nhắc)', '', 'Chưa mở thiệp', '', 'Lời nhắn của khách']]);
+  sh.getRange(10, 1).setFormula(f('IFERROR(FILTER(', ten, S, id, '<>""', S, r, '=""', S, xem, '>0)', S, '"Không có")'));
+  sh.getRange(10, 3).setFormula(f('IFERROR(FILTER(', ten, S, id, '<>""', S, r, '=""', S, xem, '=0)', S, '"Không có")'));
+  sh.getRange(10, 5).setFormula(f('IFERROR(FILTER(', ten, S, m, '<>"")', S, '"Chưa có")'));
+  sh.getRange(10, 6).setFormula(f('IFERROR(FILTER(', m, S, m, '<>"")', S, '"")'));
   sh.getRange('A1').setFontWeight('bold');
   sh.getRange(9, 1, 1, 5).setFontWeight('bold');
   sh.setColumnWidths(1, 6, 200);
@@ -288,7 +293,10 @@ var CAN_COT = ['guestID', 'ten', 'xungHo', 'diCung', 'nguoiMoi', 'nhom', 'tenGoc
 
 // showGift theo cột "Trạng thái" ở tab gốc (13/12 chủ thiệp): "Có thể đi" / "Không đi" → có hộp quà (mừng từ xa);
 // "Chắc chắn đi" → không (mừng trực tiếp ở tiệc). Trạng thái trống hoặc chữ khác → giữ nguyên ô (khách mới: không quà).
-function qua_(duKien, cu) {
+// 16/12 cô dâu: mọi khách của Cô Dâu đều có hộp quà, không theo Trạng thái.
+var QUA_HET = ['Cô Dâu'];
+function qua_(duKien, cu, who) {
+  if (QUA_HET.indexOf(nfc_(who)) >= 0) return true;
   var t = String(duKien || '').toLowerCase();
   if (/chắc chắn/.test(t)) return false;
   if (/có thể|không/.test(t)) return true;
@@ -329,7 +337,7 @@ function dongBo_(accept) {
     r[c.nhom] = s.nhom;
     r[c.duKien] = s.duKien;
     r[c.soDiCung] = s.soDiCung;
-    r[c.showGift] = qua_(s.duKien, r[c.showGift]);
+    r[c.showGift] = qua_(s.duKien, r[c.showGift], r[c.nguoiMoi]);
     if (oldDi !== s.soDiCung) addFlag_(flags, 'đi cùng đổi ' + oldDi + '→' + s.soDiCung + ', kiểm diCung');
     delFlag_(flags, CO_LAI);
     r[c.canXem] = flags.join('; ');
@@ -404,7 +412,7 @@ function dongBo_(accept) {
       if (seen[k]) a.flags.push('có thể trùng người');
       seen[k] = true;
       a.canXem = a.flags.join('; ');
-      a.showGift = qua_(a.duKien, false);
+      a.showGift = qua_(a.duKien, false, a.nguoiMoi);
       return head.map(function (h) { return h in a ? a[h] : (h === 'daGui' ? false : ''); });
     });
     // Dòng cuối có dữ liệu thật (cột hộp kiểm làm getLastRow() tính cả dòng trống chỉ có FALSE)
