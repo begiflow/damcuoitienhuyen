@@ -84,8 +84,7 @@ const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
           <div class="gc-col">
             <p class="gc-who">{g.who}</p>
             <span class="gc-qr">{qrOf(g.qr) ? <Image src={qrOf(g.qr)!} alt={`Mã QR chuyển khoản ${g.who}`} width={124} height={124} densities={[2]} format="png" loading="lazy" /> : <i class="gc-empty" aria-label="Chưa có mã QR"></i>}</span>
-            <p class="gc-bank">{g.bank || '\u00a0'}</p>
-            <p class="gc-acc">{g.account || '\u00a0'}</p>
+            {/* 16/12 chủ thiệp: ẩn ngân hàng + STK, chỉ còn QR + tên chủ tài khoản */}
             <p class="gc-name">{g.holder || '\u00a0'}</p>
           </div>
         ))}

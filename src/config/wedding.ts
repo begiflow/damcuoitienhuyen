@@ -43,7 +43,7 @@ export const WEDDING = {
   dumpNote: 'We finally welcome you to our wedding..', // 15/12 chủ thiệp: câu dưới ảnh màn ảnh cưới, tiếng Anh cố định, chữ Cormorant (không viết tay), 1 dòng
   calHelp: { note: 'Ứng dụng này chưa mở được app Lịch.', steps: ['Bấm nút ••• ở góc trên bên phải', 'Chọn “Mở bằng trình duyệt bên ngoài”', 'Lướt tới trang cuối, bấm lại Lưu vào lịch'] },
   // Quà mừng (13/12): mỗi người 1 cột trong thẻ QR. qr = tên file trong src/assets/ (VietQR cắt từ ảnh ngân hàng); trống = ô QR để trống
-  // 14/12: chỉ còn QR chú rể (bỏ cột cô dâu), thẻ quà 1 cột căn giữa
+  // 14/12: chỉ còn QR chú rể (bỏ cột cô dâu), thẻ quà 1 cột căn giữa. 16/12: thẻ không hiện bank + account (chỉ QR + holder); account giữ để budget kiểm lộ STK
   gift: [
     { who: 'Chú rể · Tiên', bank: 'Vietcombank', account: '0071000877122', holder: 'NGUYEN XUAN TIEN', qr: 'gift-qr.png' },
   ],
