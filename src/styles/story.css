@@ -321,9 +321,11 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 @supports (width: 1cqw) {   /* máy cũ không có đơn vị cq (iOS < 16): tranh phủ kiểu cover, không pháo hoa */
   .f6 { --s: max(100cqw / 941, 100cqh / 1671); }
   .f6 .bgp, .fw { position: absolute; inset: auto; width: calc(var(--s) * 941); height: calc(var(--s) * 1871); left: calc(50% - var(--s) * 470.5); top: calc(min(0px, max(100cqh - var(--s) * 1871, 11cqh + 215px - var(--s) * 540)) - var(--up, 0px)); }
-  .f6 :is(.bgp, .fw) { --up: max(0px, min(174px - 20cqh, var(--s) * 815 - 11cqh - 235px)); } .f6.gq :is(.bgp, .fw) { --up: max(0px, min(262px - 20cqh, var(--s) * 815 - 11cqh - 235px)); } /* 15/12: đẩy tranh lên để cổng hoa nằm trên mép tờ giấy (có hộp quà thì giấy cao hơn); 16/12 khách báo chữ đè đầu chú rể (máy 390×740–800, có quà): đẩy tối đa tới khi đầu 2 bạn (y≈815 trong khung 941×1871) còn cách đáy câu lời chúc (≈ 11cqh + 219px) 16px */
+  .f6 :is(.bgp, .fw, .booth) { --up: max(0px, min(174px - 20cqh, var(--s) * 815 - 11cqh - 235px)); } .f6.gq :is(.bgp, .fw, .booth) { --up: max(0px, min(262px - 20cqh, var(--s) * 815 - 11cqh - 235px)); } /* 15/12: đẩy tranh lên để cổng hoa nằm trên mép tờ giấy (có hộp quà thì giấy cao hơn); 16/12 khách báo chữ đè đầu chú rể (máy 390×740–800, có quà): đẩy tối đa tới khi đầu 2 bạn (y≈815 trong khung 941×1871) còn cách đáy câu lời chúc (≈ 11cqh + 219px) 16px */
   .f6 .bgp { object-fit: fill; }
   .fw { display: block; }
+  /* 16/12 chủ thiệp: máy thấp (< 860px cao) hộp quà ở giữa luôn đè váy cô dâu → đặt hộp lên bàn tiệc bên trái (mặt bàn y≈1150, tâm x≈210 trong khung tranh 941×1871), cùng công thức đặt tranh */
+  @container (max-height: 859px) { .f6p .booth { position: absolute; width: auto; margin: 0; left: calc(50% - var(--s) * 260.5); bottom: calc(100cqh - var(--s) * 1172 - min(0px, max(100cqh - var(--s) * 1871, 11cqh + 215px - var(--s) * 540)) + var(--up, 0px)); transform: translateX(-50%); } .f6p .gbox, .f6p .g3 { width: 84px; } }
 }
 .fw div { position: absolute; inset: 0; }
 .fw i { position: absolute; mix-blend-mode: screen; }
@@ -359,7 +361,7 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
   .js .scr.f6:not(.in) .bye-note span { opacity: 0; }
   .js .scr.f6.in .bye-note span { animation: wd .5s ease-out calc(.4s + var(--k) * .12s) backwards; }
 }
-@container (max-height: 700px) { .f6.gq :is(.bgp, .fw) { --up: 0px; } .f6:not(.gq) :is(.bgp, .fw) { --up: 0px; } .f6p { padding-bottom: 56px; } .bye { font-size: 24px; } .bye-note { font-size: 24px; margin-top: 18px; } .gbox, .g3 { width: 104px; } .fw > div:first-child { display: none; } } /* máy thấp: quả pháo hoa lớn nhất nổ đè lên câu lời chúc nên ẩn */
+@container (max-height: 700px) { .f6.gq :is(.bgp, .fw, .booth) { --up: 0px; } .f6:not(.gq) :is(.bgp, .fw) { --up: 0px; } .f6p { padding-bottom: 56px; } .bye { font-size: 24px; } .bye-note { font-size: 24px; margin-top: 18px; } .gbox, .g3 { width: 104px; } .fw > div:first-child { display: none; } } /* máy thấp: quả pháo hoa lớn nhất nổ đè lên câu lời chúc nên ẩn */
 @keyframes wd { from { opacity: 0; transform: translateY(5px); filter: blur(3px); } }
 .bye-note { margin: 28px 12px 0; /* 15/12 chủ thiệp: tách xa cụm SAVE THE DATE (trước 12px) */ font-size: 28px; line-height: 1.35; color: #fff; text-align: center; text-wrap: balance; text-shadow: 0 1px 10px rgba(20,14,40,.75), 0 0 2px rgba(20,14,40,.5); }
 .booth { flex: 1; min-height: 0; width: 100%; margin: 6px 0 4px; display: flex; justify-content: center; align-items: flex-end; } /* hộp quà căn giữa (13/12) */
