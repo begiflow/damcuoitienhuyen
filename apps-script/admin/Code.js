@@ -219,24 +219,29 @@ function tongHop() {
   var col = function (k) { var c = letter_(head.indexOf(k) + 1); return 'Guests!' + c + '2:' + c; };
   var id = col('guestID'), r = col('rsvp'), n = col('soNguoi'), m = col('ghiChu');
   var ten = col(head.indexOf('tenGoc') >= 0 ? 'tenGoc' : 'ten');
-  var xem = 'COUNTIF(Views!B2:B,' + id + ')';
   var sh = b.getSheetByName('TongHopHoiAm') || b.insertSheet('TongHopHoiAm');
   sh.clear();
-  sh.getRange(1, 1, 7, 2).setValues([
-    ['Tổng hợp hồi âm (tự tính từ tab Guests + Views, đừng sửa tay)', ''],
-    ['', ''],
-    ['Khách có link', '=COUNTIF(' + id + ',"?*")'],
-    ['Sẽ tới', '=COUNTIF(' + r + ',"co")'],
-    ['Tổng số người sẽ tới', '=SUMIF(' + r + ',"co",' + n + ')'],
-    ['Không tới', '=COUNTIF(' + r + ',"khong")'],
-    ['Chưa hồi âm', '=COUNTIFS(' + id + ',"?*",' + r + ',"")'],
+  // 16/12: Sheet để vùng Việt Nam (số 32,4) thì công thức dùng dấu ; chứ không phải dấu , → viết bằng dấu , ra #ERROR!.
+  // Thử 1 công thức nhỏ để biết Sheet nhận dấu nào; không dùng mảng {a,b} (dấu tách cột cũng đổi theo vùng).
+  sh.getRange('Z1').setFormula('=SUM(1,2)');
+  SpreadsheetApp.flush();
+  var S = sh.getRange('Z1').getDisplayValue() === '3' ? ',' : ';';
+  sh.getRange('Z1').clear();
+  var f = function () { return '=' + [].slice.call(arguments).join(''); };
+  var xem = 'COUNTIF(Views!B2:B' + S + id + ')';
+  sh.getRange(1, 1, 7, 1).setValues([['Tổng hợp hồi âm (tự tính từ tab Guests + Views, đừng sửa tay)'], [''], ['Khách có link'], ['Sẽ tới'], ['Tổng số người sẽ tới'], ['Không tới'], ['Chưa hồi âm']]);
+  sh.getRange(3, 2, 5, 1).setFormulas([
+    [f('COUNTIF(', id, S, '"?*")')],
+    [f('COUNTIF(', r, S, '"co")')],
+    [f('SUMIF(', r, S, '"co"', S, n, ')')],
+    [f('COUNTIF(', r, S, '"khong")')],
+    [f('COUNTIFS(', id, S, '"?*"', S, r, S, '"")')],
   ]);
-  sh.getRange(9, 1, 2, 5).setValues([
-    ['Đã xem thiệp, chưa hồi âm (nên nhắc)', '', 'Chưa mở thiệp', '', 'Lời nhắn của khách'],
-    ['=IFERROR(FILTER(' + ten + ',' + id + '<>"",' + r + '="",' + xem + '>0),"Không có")', '',
-     '=IFERROR(FILTER(' + ten + ',' + id + '<>"",' + r + '="",' + xem + '=0),"Không có")', '',
-     '=IFERROR(FILTER({' + ten + ',' + m + '},' + m + '<>""),"Chưa có")'],
-  ]);
+  sh.getRange(9, 1, 1, 5).setValues([['Đã xem thiệp, chưa hồi âm (nên nhắc)', '', 'Chưa mở thiệp', '', 'Lời nhắn của khách']]);
+  sh.getRange(10, 1).setFormula(f('IFERROR(FILTER(', ten, S, id, '<>""', S, r, '=""', S, xem, '>0)', S, '"Không có")'));
+  sh.getRange(10, 3).setFormula(f('IFERROR(FILTER(', ten, S, id, '<>""', S, r, '=""', S, xem, '=0)', S, '"Không có")'));
+  sh.getRange(10, 5).setFormula(f('IFERROR(FILTER(', ten, S, m, '<>"")', S, '"Chưa có")'));
+  sh.getRange(10, 6).setFormula(f('IFERROR(FILTER(', m, S, m, '<>"")', S, '"")'));
   sh.getRange('A1').setFontWeight('bold');
   sh.getRange(9, 1, 1, 5).setFontWeight('bold');
   sh.setColumnWidths(1, 6, 200);
