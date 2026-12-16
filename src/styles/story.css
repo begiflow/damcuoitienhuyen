@@ -231,7 +231,8 @@ img { display: block; }
 /* 15/12 căn dọc (chủ thiệp): khối ảnh nằm đúng giữa màn (mép trên màn → ảnh = ảnh → mép dưới màn = 22.5% màn),
    câu không tính vào phần căn, nằm ở 1/3 khoảng trống dưới ảnh (khoảng trống dưới = (100cqh − cao khối) / 2; chủ thiệp: giữa thì hơi thấp) */
 .scr.dump .body { padding: 0 20px; }
-.dbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; } /* 16/12 chủ thiệp: nền là ảnh cưới làm mờ (ảnh đã mờ sẵn nên chỉ cần bản nhỏ) */
+.dbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; pointer-events: none; } /* 16/12 chủ thiệp: nền là ảnh cưới làm mờ (ảnh đã mờ sẵn nên chỉ cần bản nhỏ) */
+.scr.dump .body::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(rgb(238 232 247 / .9), rgb(238 232 247 / .55) 55%, rgb(238 232 247 / 0)); pointer-events: none; } /* dòng tài khoản chữ mực: trên cùng mờ sang màu giấy như màn cuối */
 .scr.dump .mph { box-shadow: 0 6px 18px rgb(0 0 0 / .28); } .scr.dump .dump-note { color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .6), 0 0 14px rgb(0 0 0 / .45); } /* nền ảnh: ảnh nổi lên bằng bóng, câu chữ trắng trên cỏ tối */
 /* 15/12 màn ảnh cưới y chang mẫu chủ thiệp (đo trên ảnh mẫu, đơn vị u = bề ngang ảnh nhỏ): 2 cột ôm sát khe giữa, mép ngoài so le;
    trái trên 1u (2:3), trái dưới 1.155u (454:589), phải trên 1.122u (2:3, cao nhất), phải dưới 1u (2:3); cột trái hạ .455u; khe giữa 2 cột .082u, khe trên dưới .072u (gấp đôi mẫu 16px / 14px khi u = 393px, chủ thiệp 15/12).
