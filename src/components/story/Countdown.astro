@@ -22,6 +22,7 @@ const cd = units.map(([k, l]) => ({ k, l }));
     <p class="cdl" data-t={Date.parse(WEDDING.partyStart)} role="timer" aria-label="Thời gian còn lại tới giờ đón khách"><i>còn</i>
       {cd.map(({ k, l }) => <span><b data-u={k}>–</b> {l}</span>)}</p>
     <p class="dsub hw">{WEDDING.venue.name}</p>
+    <p class="daddr">{WEDDING.venue.address}</p>
     <p class="dtx">Đón khách lúc <b>{time}</b></p>
     <p class="ddate"><time datetime={`${year}-${month}-${day}`}>{WEDDING.dateDow} · {WEDDING.dateDots}</time></p>
     <p class="lunar">{WEDDING.lunar}</p>
