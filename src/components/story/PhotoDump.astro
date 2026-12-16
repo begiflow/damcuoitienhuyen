@@ -6,7 +6,7 @@ import p5 from '../../assets/photos/04-dump-5.jpg';
 import p6 from '../../assets/photos/04-dump-6.jpg';
 import p7 from '../../assets/photos/04-dump-7.jpg';
 import vid from '../../assets/photos/04-video.jpg';
-import nen from '../../assets/photos/04-dump-bg.jpg'; // 16/12 chủ thiệp: ảnh nền mờ (làm mờ sẵn bằng PIL, dựng sẵn 480×1040: cặp đôi ở 1/3 trên màn, phần dưới nối bằng dải cỏ mờ; 16/12 chủ thiệp: không blur, ảnh nét nhưng nhạt (giảm màu 35%, tương phản .75, phủ màu giấy 15%, độ sáng .8), 960×2080, ảnh nguồn phóng 2.5 (16/12: bớt cỏ cháy, không cần nối dải cỏ)) thay nền giấy
+import nen from '../../assets/photos/04-dump-bg.jpg'; // 16/12 chủ thiệp: ảnh nền mờ (làm mờ sẵn bằng PIL, dựng sẵn 480×1040: cặp đôi ở 1/3 trên màn, phần dưới nối bằng dải cỏ mờ; 16/12 chủ thiệp: không blur, ảnh nét nhưng nhạt (giảm màu 35%, tương phản .75, phủ màu giấy 15%, độ sáng .8), 960×2080, ảnh nguồn phóng 1.67 (16/12: 2.5 quá to, giảm 1.5 lần; đáy nối dải cỏ mờ)) thay nền giấy
 import { WEDDING } from '../../config/wedding';
 import type { Copy } from '../../lib/copy';
 import Screen from './Screen.astro';
@@ -28,7 +28,7 @@ const cells: { p: typeof p2; film?: boolean; r: [number, number, number, number]
   { p: p7, r: [0, 415, 279, 350], pos: '50% 50%' },             // trái dưới (to nhất): chú rể vén voan cô dâu (ảnh ngang, cắt 2 mép)
   { p: vid, film: !!yt, r: [298, 0, 281, 278], pos: '50% 42%' }, // giữa trên (gần vuông): chú rể dắt tay cô dâu
   { p: p1, r: [298, 296, 221, 304], pos: '50% 55%' },            // giữa: chú rể áo jean đi sau lưng (16/12 thay ảnh cầm voan)
-  { p: p5, r: [298, 618, 221, 204], fit: true },               // giữa dưới (hơi ngang): cô dâu hoa đỏ, không cắt (contain, nền ô cùng màu nền ảnh)
+  { p: p5, r: [298, 618, 221, 204], pos: '50% 30%', z: 1.06 }, // giữa dưới (hơi ngang): cô dâu hoa đỏ, cắt ngang + phóng 1.06 cho mặt bằng mặt chú rể ô phải (16/12)
   { p: p6, r: [538, 415, 203, 294], pos: '50% 35%' },            // phải: chú rể vest trắng
 ];
 const pc = (v: number, t: number) => `${+(v / t * 100).toFixed(2)}%`;
