@@ -21,7 +21,7 @@ export async function getStaticPaths() {
       const it = { id: guest.guestID, g, ten: fold(guest.ten), tenGoc: i.tenGoc, nhom, s: fold(`${g} ${i.tenGoc} ${guest.ten} ${nhom}`), done: inv.daLay.has(guest.guestID) };
       groups.set(nhom, [...(groups.get(nhom) ?? []), it]);
     }
-    // nhóm "Khác" cuối; trong nhóm khách chưa lấy link lên trước (lúc build theo tab LayLink, mở trang thì theo cả máy này)
+    // nhóm "Khác" cuối; trong nhóm khách chưa lấy link lên trước (lúc build theo tab LayLink, mở trang thì theo cả máy này + đọc lại tab LayLink)
     const list: Group[] = [...groups].map(([nhom, items]) => ({ nhom, items: items.sort((a, b) => +a.done - +b.done) }))
       .sort((a, b) => +(a.nhom === 'Khác') - +(b.nhom === 'Khác'));
     return { params: { key }, props: { nguoiMoi, key, list } };
@@ -120,11 +120,16 @@ const api = import.meta.env.PUBLIC_API_URL || '';
     d.getElementById('bar').style.width = (its.length ? n / its.length * 100 : 0) + '%';
     d.querySelectorAll('details').forEach(function (g) { g.querySelector('.c').textContent = g.querySelectorAll('.it.done').length; });
   };
-  // khách đã lấy link trên máy này (chưa kịp build lại) → đánh dấu + xuống cuối nhóm
-  its.forEach(function (it) {
-    try { if (localStorage.getItem('lay:' + it.dataset.id) && !it.classList.contains('done')) it.classList.add('done'), it.parentNode.appendChild(it); } catch (_) {}
-  });
+  // đánh dấu đã lấy + xuống cuối nhóm
+  var mark = function (it) { if (it && !it.classList.contains('done')) it.classList.add('done'), it.parentNode.appendChild(it); };
+  // khách đã lấy link trên máy này (chưa kịp build lại)
+  its.forEach(function (it) { try { if (localStorage.getItem('lay:' + it.dataset.id)) mark(it); } catch (_) {} });
   count();
+  // 16/12: đọc thẳng tab LayLink (lấy trên máy khác, chưa build lại); lỗi mạng hoặc API cũ thì giữ như trên
+  if (m.dataset.api) fetch(m.dataset.api + '?action=lay&key=' + encodeURIComponent(m.dataset.k)).then(function (r) { return r.json(); }).then(function (j) {
+    (j.daLay || []).forEach(function (id) { mark(its.filter(function (it) { return it.dataset.id === id; })[0]); });
+    count();
+  }).catch(function () {});
   // chữ thường (textContent), không đưa tên khách vào innerHTML (luật 8)
   var toast = function (title, body, bad) {
     var b = d.createElement('b'); b.textContent = title;

@@ -3,6 +3,7 @@
  * Script Properties: SHEET_ID (ID file Google Sheet), TOKEN (chuỗi bí mật, trùng SHEET_TOKEN trên Cloudflare).
  *
  * GET  ?action=guests&token=…              → build đọc danh sách khách (không trả sdt, nhom) + tab Config + tab XungHo + tab CauChu
+ * GET  ?action=lay&key=…                  → trang gửi thiệp đọc trực tiếp guestID đã lấy link của người mời có key này (16/12)
  * POST {action:"rsvp", guestID, attending, soNguoi, ghiChu}   (text/plain)
  * POST {action:"view", guestID}                               (sendBeacon)
  * POST {action:"lay", guestID, key}                          (trang gửi thiệp /gui/<key>: ghi 1 dòng tab LayLink)
@@ -22,6 +23,13 @@ var INVITE_COLS = ['guestID', 'nguoiMoi', 'tenGoc', 'nhom']; // chỉ cho trang 
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
+  // 16/12: trang gửi thiệp mở ra là đọc thẳng tab LayLink (không chờ build lại) để máy nào cũng thấy đúng số đã lấy.
+  // Chỉ trả guestID (đã có sẵn trong trang) của đúng người mời có key này.
+  if (p.action === 'lay') {
+    var who = readTab_('GuiThiep').filter(function (r) { return r.key && r.key === String(p.key || ''); })[0];
+    if (!who) return json_({ ok: false, error: 'bad_key' });
+    return json_({ ok: true, daLay: readTab_('LayLink').filter(function (r) { return r.nguoiMoi === who.nguoiMoi; }).map(function (r) { return r.guestID; }) });
+  }
   if (p.action !== 'guests') return json_({ ok: false, error: 'bad_action' });
   var token = prop_('TOKEN');
   if (!token || p.token !== token) return json_({ ok: false, error: 'unauthorized' });
