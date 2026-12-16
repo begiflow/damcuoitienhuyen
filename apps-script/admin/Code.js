@@ -562,7 +562,8 @@ function dongMoi_(s, who) {
   }
   var diCung = ten.indexOf(' & ') >= 0 ? '' : s.soDiCung === 1 ? 'người thương' : s.soDiCung >= 2 ? 'gia đình' : '';
   if (/^(gđ|gd)(\s|$)/.test(low)) diCung = 'gia đình';
-  return { ten: ten, xungHo: x, diCung: diCung, nguoiMoi: who, nhom: s.nhom, tenGoc: raw,
+  // 16/12: cột ten = nguyên tên gốc (thiệp hiện y như ghi, không tự thêm chữ gọi); biến ten ở trên chỉ để đoán đi cùng
+  return { ten: raw, xungHo: x, diCung: diCung, nguoiMoi: who, nhom: s.nhom, tenGoc: raw,
     duKien: s.duKien, soDiCung: s.soDiCung, flags: flags };
 }
 

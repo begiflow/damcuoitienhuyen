@@ -90,7 +90,7 @@ apps-script/admin/            # bound vào Sheet: menu Cập nhật khách từ 
 type XungHo = string;   // mã trong PRESETS (xungho.ts) hoặc tab XungHo của Sheet (12/12); mỗi mã thuộc 1 cụm (cột câu ở tab CauChu)
 type Guest = {
   guestID: string;      // /^[a-z0-9-]{4,40}$/, unique → sai thì fail build
-  ten: string;          // tên gọi: "Tuấn" (thiệp tự thêm chữ gọi → "anh Tuấn"); 16/12: ten đã mở đầu bằng chữ gọi ("anh Kha và chị Thọ", "bạn Cường và em Châu") thì giữ nguyên, không thêm (ghepTen trong xungho.ts)
+  ten: string;          // tên hiện trên thiệp, giữ nguyên như ghi ("anh Tuấn", "Pé Lan", "bạn Cường và em Châu"); 16/12: thiệp không tự thêm chữ gọi, xungHo chỉ quyết định câu chữ bên trong
   xungHo: XungHo;       // trống/không hợp lệ → 'ban' (khách người lớn mà trống xưng hô sẽ thành "bạn": dùng menu Đoán xưng hô)
   diCung: string;       // "" | "người thương" | "gia đình" (preset lễ: "người thương" hiện thành "gia đình")
   handle?: string;      // trống → tự sinh từ goi + ten ("anh.tuan"), ≤ 22 ký tự
