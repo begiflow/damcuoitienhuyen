@@ -562,16 +562,3 @@ input:checked + .num { border-color: var(--accent); background: var(--accent); c
 .f6.gq .f6p .acts { gap: 8px; margin-top: 8px; }
 .f6.gq .f6p .acts .btn { flex: 0 1 auto; min-height: 38px; padding: 0 14px; gap: 6px; font-size: 13px; letter-spacing: .03em; border-radius: 10px; }
 .f6.gq .f6p .acts .btn svg { width: 14px; height: 14px; }
-/* 16/12: máy thấp (≤ 820px cao) hộp quà xuống nằm giữa 2 nút cùng 1 hàng → không đè váy cô dâu; máy cao giữ hộp phía trên nút */
-@supports selector(:popover-open) { @container (max-height: 820px) {
-  .f6.gq .f6p { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; column-gap: 6px; padding-left: 12px; padding-right: 12px; }
-  .f6.gq .f6p .acts { display: contents; }
-  .f6.gq .f6p .booth { grid-column: 2; grid-row: 1; margin: 0; width: auto; }
-  .f6.gq .f6p .cal { grid-column: 1; grid-row: 1; justify-self: end; }
-  .f6.gq .f6p .acts > .btn:not(.cal) { grid-column: 3; grid-row: 1; justify-self: start; }
-  .f6.gq .f6p .acts .btn { margin-bottom: 24px; padding: 0 10px; }
-  .f6.gq .f6p .gbox, .f6.gq .f6p .g3 { width: 80px; }
-  .f6.gq .f6p .glbl { white-space: nowrap; letter-spacing: .08em; }
-  .f6.gq :is(.bgp, .fw) { --up: max(0px, min(174px - 20cqh, var(--s) * 815 - 11cqh - 235px)); }
-} }
-@container (max-height: 820px) and (max-width: 380px) { .f6.gq .f6p .acts .btn svg { display: none; } .f6.gq .f6p .acts .btn { font-size: 12.5px; } }
