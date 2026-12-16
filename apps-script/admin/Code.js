@@ -293,7 +293,10 @@ var CAN_COT = ['guestID', 'ten', 'xungHo', 'diCung', 'nguoiMoi', 'nhom', 'tenGoc
 
 // showGift theo cột "Trạng thái" ở tab gốc (13/12 chủ thiệp): "Có thể đi" / "Không đi" → có hộp quà (mừng từ xa);
 // "Chắc chắn đi" → không (mừng trực tiếp ở tiệc). Trạng thái trống hoặc chữ khác → giữ nguyên ô (khách mới: không quà).
-function qua_(duKien, cu) {
+// 16/12 cô dâu: mọi khách của Cô Dâu đều có hộp quà, không theo Trạng thái.
+var QUA_HET = ['Cô Dâu'];
+function qua_(duKien, cu, who) {
+  if (QUA_HET.indexOf(nfc_(who)) >= 0) return true;
   var t = String(duKien || '').toLowerCase();
   if (/chắc chắn/.test(t)) return false;
   if (/có thể|không/.test(t)) return true;
@@ -334,7 +337,7 @@ function dongBo_(accept) {
     r[c.nhom] = s.nhom;
     r[c.duKien] = s.duKien;
     r[c.soDiCung] = s.soDiCung;
-    r[c.showGift] = qua_(s.duKien, r[c.showGift]);
+    r[c.showGift] = qua_(s.duKien, r[c.showGift], r[c.nguoiMoi]);
     if (oldDi !== s.soDiCung) addFlag_(flags, 'đi cùng đổi ' + oldDi + '→' + s.soDiCung + ', kiểm diCung');
     delFlag_(flags, CO_LAI);
     r[c.canXem] = flags.join('; ');
@@ -409,7 +412,7 @@ function dongBo_(accept) {
       if (seen[k]) a.flags.push('có thể trùng người');
       seen[k] = true;
       a.canXem = a.flags.join('; ');
-      a.showGift = qua_(a.duKien, false);
+      a.showGift = qua_(a.duKien, false, a.nguoiMoi);
       return head.map(function (h) { return h in a ? a[h] : (h === 'daGui' ? false : ''); });
     });
     // Dòng cuối có dữ liệu thật (cột hộp kiểm làm getLastRow() tính cả dòng trống chỉ có FALSE)
