@@ -14,8 +14,8 @@ export const WEDDING = {
   dateOg: 'Thứ Bảy 23.01.2027',
   lunar: 'nhằm 16 tháng Chạp năm Bính Ngọ', // soát lại lịch vạn niên ở M4
   // Gợi ý trang phục (13/12, màn lịch trình dưới tiêu đề): hình = 6 áo/đầm dò từ ảnh mẫu chủ thiệp (components/story/dresscode.json); tên màu cho trình đọc màn hình
-  // 16/12 khách tưởng bắt nam mặc vest đen: hình áo đổi thành chấm màu, tiêu đề nói rõ là tông màu
-  dressTitle: 'Gợi ý tông màu trang phục',
+  // 16/12 khách tưởng bắt nam mặc vest đen: hình áo đổi thành chấm màu
+  dressTitle: 'Gợi ý trang phục',
   dressCode: ['đen', 'nâu', 'xanh dương nhạt', 'xanh ô liu', 'kem', 'cam đào'],
   // Giờ đón khách 16:30 (UTC+7; 8/12, trước là giờ khai tiệc 18:00): màn 2 hiện giờ này, đếm ngược tới giờ này,
   // mục timeline trùng giờ này được khoanh bút
