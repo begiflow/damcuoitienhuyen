@@ -1,11 +1,11 @@
 ---
 import { Picture } from 'astro:assets';
-import p1 from '../../assets/photos/04-dump-1.jpg';
 import p2 from '../../assets/photos/04-dump-2.jpg';
-import p3 from '../../assets/photos/04-dump-3.jpg';
 import p4 from '../../assets/photos/04-dump-4.jpg';
 import p5 from '../../assets/photos/04-dump-5.jpg';
 import p6 from '../../assets/photos/04-dump-6.jpg';
+import p7 from '../../assets/photos/04-dump-7.jpg';
+import vid from '../../assets/photos/04-video.jpg';
 import nen from '../../assets/photos/04-dump-bg.jpg'; // 16/12 chủ thiệp: ảnh nền mờ (làm mờ sẵn bằng PIL, 480px, Gaussian 9 (16/12 chủ thiệp: mờ hơn để ảnh nổi bật)) thay nền giấy
 import { WEDDING } from '../../config/wedding';
 import type { Copy } from '../../lib/copy';
@@ -19,17 +19,17 @@ const { c, i, total } = Astro.props;
 const { phimCuoi } = await loadConfig();
 // Phim mở nổi ngay trong thiệp (popover #phim): iframe không có src cho tới khi khách bấm (JS mục 7 gắn data-src)
 const yt = phimCuoi ? `https://www.youtube-nocookie.com/embed/${phimCuoi}?autoplay=1&playsinline=1&rel=0` : '';
-// 16/12 chủ thiệp xếp ảnh: giữa = cầm voan, giữa trên = áo jean, phải = vest trắng, trái dưới = cô dâu
+// 16/12 chủ thiệp xếp ảnh: giữa = cầm voan, phải = vest trắng, trái dưới = cô dâu; lấy lại ảnh dắt tay (04-video), bỏ ảnh nhẫn + áo jean (04-dump-1, -3 không còn dùng), thêm ảnh ngang vén voan (04-dump-7)
 // 16/12 bố cục 3 cột theo mẫu chủ thiệp (PREWEDDING shoot): trái 2 ô, giữa 3 ô, phải 1 ô; toạ độ đo trên ảnh mẫu (khối 741×822),
-// đổi ra % của khối: x y w h. Bỏ ảnh chú rể dắt tay cô dâu (04-video), thêm 3 ảnh studio (04-dump-4..6).
+// đổi ra % của khối: x y w h. Ảnh studio 04-dump-4..7.
 // pos = object-position để ô vuông / ngang cắt đúng chủ thể. Ô phim (khi có phimCuoi) là ô giữa trên.
-const cells: { p: typeof p1; film?: boolean; r: [number, number, number, number]; pos?: string }[] = [
-  { p: p2, r: [58, 111, 221, 278] },                            // trái trên: cổng cây
-  { p: p5, r: [0, 415, 279, 350], pos: '50% 35%' },             // trái dưới (to nhất): cô dâu hoa đỏ
-  { p: p1, film: !!yt, r: [298, 0, 281, 278], pos: '50% 62%' }, // giữa trên (gần vuông): chú rể áo jean đi sau lưng
-  { p: p4, r: [298, 296, 221, 304], pos: '50% 40%' },           // giữa: chú rể cầm voan cô dâu (studio)
-  { p: p3, r: [298, 618, 221, 204], pos: '50% 38%' },           // giữa dưới (hơi ngang): nhẫn
-  { p: p6, r: [538, 415, 203, 294], pos: '50% 35%' },           // phải: chú rể vest trắng
+const cells: { p: typeof p2; film?: boolean; r: [number, number, number, number]; pos?: string }[] = [
+  { p: p2, r: [58, 111, 221, 278] },                             // trái trên: cổng cây
+  { p: p5, r: [0, 415, 279, 350], pos: '50% 35%' },              // trái dưới (to nhất): cô dâu hoa đỏ
+  { p: vid, film: !!yt, r: [298, 0, 281, 278], pos: '50% 42%' }, // giữa trên (gần vuông): chú rể dắt tay cô dâu
+  { p: p4, r: [298, 296, 221, 304], pos: '50% 40%' },            // giữa: chú rể cầm voan cô dâu (studio)
+  { p: p7, r: [298, 618, 221, 204], pos: '56% 50%' },            // giữa dưới (hơi ngang): ảnh ngang vén voan
+  { p: p6, r: [538, 415, 203, 294], pos: '50% 35%' },            // phải: chú rể vest trắng
 ];
 const pc = (v: number, t: number) => `${+(v / t * 100).toFixed(2)}%`;
 const st = (x: { r: number[]; pos?: string }) => `left:${pc(x.r[0], 741)};top:${pc(x.r[1], 822)};width:${pc(x.r[2], 741)};height:${pc(x.r[3], 822)}` + (x.pos ? `;--pos:${x.pos}` : '');
