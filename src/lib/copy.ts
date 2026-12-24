@@ -110,7 +110,8 @@ export type CopyInput = { xungHo: XungHo; ten?: string; diCung?: string; handle?
 export function buildCopy({ xungHo, ten = '', diCung = '', handle = 'ban.be' }: CopyInput) {
   const p = PRESETS[xungHo], le = isLe(p);
   const v = vars(p);
-  const t = (k: Key, x: Record<string, string> = {}) => fill(OVR[k]?.[p.cum] ?? T[k][le ? 1 : 0], { ...v, ...x });
+  // 24/12 chủ thiệp: bỏ bản lễ của câu mặc định: cụm nào không có câu ở tab CauChu cũng dùng bản thân (T[k][0]); bản lễ chỉ còn giữ để tham khảo
+  const t = (k: Key, x: Record<string, string> = {}) => fill(OVR[k]?.[p.cum] ?? T[k][0], { ...v, ...x });
   // Tên khách hiện đúng như cột ten (16/12 chủ thiệp: "Pé Lan" mà câu trong thiệp vẫn gọi "chị"); không tự thêm chữ gọi
   const ai = ten;
   // Với người lớn, "người thương" thành "gia đình" (thầy Nghiêm & gia đình)
